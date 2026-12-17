@@ -9,7 +9,6 @@ use App\Models\Room;
 use App\Services\Game;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
-use Illuminate\Support\Collection;
 use Illuminate\Validation\ValidationException;
 
 use function Pest\Laravel\freezeSecond;
@@ -18,48 +17,6 @@ use function Pest\Laravel\travel;
 uses(LazilyRefreshDatabase::class);
 
 beforeEach(fn () => freezeSecond());
-
-/**
- * @return Collection<int, Player>
- */
-function seatPlayers(int $count, int $rounds = 3): Collection
-{
-    $host = app(Game::class)->open('Player 1', 'en', $rounds);
-
-    return collect(range(2, max(2, $count)))
-        ->take($count - 1)
-        ->map(fn (int $number) => app(Game::class)->join($host->room, "Player {$number}"))
-        ->prepend($host);
-}
-
-/**
- * @return Collection<int, Player>
- */
-function startGame(int $count, int $rounds = 3, array $question = []): Collection
-{
-    Question::factory()->count($rounds)->create($question);
-
-    return seatPlayers($count, $rounds)->tap(fn (Collection $players) => app(Game::class)->start($players[0]));
-}
-
-function positionOf(Room $room, string $text): int
-{
-    $answers = $room->fresh()->round()->answers();
-
-    return $text === 'truth'
-        ? $answers->where('is_truth', true)->value('position')
-        : $answers->where('text', $text)->value('position');
-}
-
-/**
- * Every phone stays connected while the time runs out.
- */
-function endPhase(Player $player): void
-{
-    travel(90)->seconds();
-    Player::query()->whereBelongsTo($player->room)->update(['last_seen_at' => now()]);
-    app(Game::class)->tick($player);
-}
 
 /**
  * @return array<int, int>
@@ -250,6 +207,23 @@ describe('writing', function () {
         'all wrote' => [['x', 'y', 'z'], ['truth', 'x', 'y', 'z']],
         'a fake matches a decoy' => [['Decoy A', 'y'], ['Decoy A', 'decoy b', 'truth', 'y']],
     ]);
+
+    it('stops a player from probing for the truth with one guess after another', function () {
+        [$ann] = startGame(3, question: ['answer' => 'umbrella'])->all();
+        $game = app(Game::class);
+
+        foreach (range(1, 5) as $try) {
+            expect(refusalOf(fn () => $game->write($ann, 'umbrella')))->toContain('Too close');
+        }
+
+        expect(refusalOf(fn () => $game->write($ann, 'something else')))->toBe('Too many tries. Sit this one out.');
+
+        endPhase($ann);
+        endPhase($ann);
+        endPhase($ann);
+
+        expect(refusalOf(fn () => $game->write($ann, 'something else')))->toBeNull();
+    });
 });
 
 describe('picking', function () {
@@ -309,6 +283,43 @@ describe('picking', function () {
     });
 });
 
+describe('reveal', function () {
+    it('opens the fakes that fooled most people first and the truth last', function () {
+        [$ann, $ben, $cem, $dan] = startGame(4)->all();
+        $game = app(Game::class);
+        $room = $ann->room;
+
+        foreach (['ann' => $ann, 'ben' => $ben, 'cem' => $cem, 'dan' => $dan] as $name => $player) {
+            $game->write($player, "by {$name}");
+        }
+
+        $game->pick($ann, positionOf($room, 'by cem'));
+        $game->pick($ben, positionOf($room, 'by cem'));
+        $game->pick($cem, positionOf($room, 'by dan'));
+        $game->pick($dan, positionOf($room, 'truth'));
+
+        $steps = $room->fresh()->round()->revealSteps()->map(fn ($answers) => $answers->pluck('text')->sort()->values()->all());
+
+        expect($steps->all())->toBe([['by cem'], ['by dan'], ['by ann', 'by ben'], [$room->fresh()->round()->question->answer]]);
+    });
+
+    it('takes longer when there is more to open', function () {
+        $secondsAfter = function (array $picks) {
+            $players = startGame(3);
+            $game = app(Game::class);
+            $room = $players[0]->room;
+
+            $players->each(fn (Player $player, int $index) => $game->write($player, "fake {$index}"));
+            $players->each(fn (Player $player, int $index) => $game->pick($player, positionOf($room, $picks[$index])));
+
+            return (int) now()->diffInSeconds($room->fresh()->phase_ends_at);
+        };
+
+        expect($secondsAfter(['truth', 'truth', 'truth']))->toBe(16)
+            ->and($secondsAfter(['fake 1', 'fake 2', 'fake 0']))->toBe(22);
+    });
+});
+
 describe('timing', function () {
     it('does not move on before the time is up', function () {
         [$ann] = startGame(3)->all();
@@ -319,7 +330,7 @@ describe('timing', function () {
         expect($ann->room->refresh()->phase)->toBe(Phase::Writing);
     });
 
-    it('gives 60 seconds to write, 20 plus 3 per answer to pick and 25 for the reveal', function () {
+    it('gives 60 seconds to write and 20 plus 3 per answer to pick', function () {
         [$ann] = startGame(3, question: ['decoys' => ['stored decoy', 'spare decoy']])->all();
         $room = $ann->room;
         $seconds = fn () => (int) now()->diffInSeconds($room->refresh()->phase_ends_at);
@@ -328,9 +339,6 @@ describe('timing', function () {
 
         endPhase($ann);
         expect($seconds())->toBe(29);
-
-        endPhase($ann);
-        expect($seconds())->toBe(25);
     });
 
     it('refuses a late answer or pick even when no phone has reported the end yet', function () {

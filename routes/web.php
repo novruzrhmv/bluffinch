@@ -5,6 +5,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
 Route::view('/', 'home')->name('home');
+Route::livewire('/start', 'pages::start')->name('start');
+Route::livewire('/join', 'pages::join')->name('join');
+Route::livewire('/r/{code}', 'pages::room')->name('room');
 
 Route::post('/locale', function (Request $request) {
     $validated = $request->validate([

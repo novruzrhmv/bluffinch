@@ -1,0 +1,198 @@
+[
+    {
+        "pack": "odd_laws",
+        "prompt": "İsveçrədə bu heyvandan yalnız birini saxlamaq qanunsuzdur: ____.",
+        "answer": "hind donuzu",
+        "aliases": [
+            "hind donuzları",
+            "dəniz donuzu",
+            "dəniz donuzcuğu",
+            "tutuquşu"
+        ],
+        "decoys": [
+            "qunduz",
+            "sağsağan"
+        ],
+        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212"
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "1986-cı il Britaniya qanununun bir maddəsi şübhəli şəraitdə bununla davranmaqdan bəhs edir: ____.",
+        "answer": "balıq",
+        "aliases": [
+            "balıqlar",
+            "qızılbalıq",
+            "somon",
+            "forel"
+        ],
+        "decoys": [
+            "pendir",
+            "çətir"
+        ],
+        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32"
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "1954-cü ildə Fransadakı bir şərab kəndinin meri bunların kəndə enməsini qadağan etdi: ____.",
+        "answer": "uçan boşqablar",
+        "aliases": [
+            "uçan boşqab",
+            "uçan nimçələr",
+            "ufo",
+            "nlo",
+            "yadplanetlilər",
+            "kosmik gəmilər"
+        ],
+        "decoys": [
+            "hava şarları",
+            "göyərçinlər"
+        ],
+        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Edinburq zooparkında yaşayan bu heyvan Norveç ordusunda general-mayordur: ____.",
+        "answer": "pinqvin",
+        "aliases": [
+            "kral pinqvini",
+            "kral pinqvin"
+        ],
+        "decoys": [
+            "morj",
+            "ağ ayı"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Arktika maralının gözündəki təbəqə qışda qızılı rəngdən bu rəngə keçir: ____.",
+        "answer": "mavi",
+        "aliases": [
+            "göy",
+            "tünd mavi",
+            "tünd göy",
+            "mavi rəng",
+            "göy rəng"
+        ],
+        "decoys": [
+            "gümüşü",
+            "çəhrayı"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Reindeer"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Vombatların nəcisi bu formada olur: ____.",
+        "answer": "kub",
+        "aliases": [
+            "kublar",
+            "kubik",
+            "zər",
+            "kvadrat"
+        ],
+        "decoys": [
+            "ürək",
+            "ulduz"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Wombat"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "1932-ci ildə Avstraliya pulemyotlu əsgərləri bunlara qarşı göndərdi və iş yaxşı getmədi: ____.",
+        "answer": "emular",
+        "aliases": [
+            "emu",
+            "emu quşları",
+            "dəvəquşu",
+            "dəvəquşular",
+            "dəvəquşuları",
+            "quşlar"
+        ],
+        "decoys": [
+            "kenqurular",
+            "dovşanlar"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Emu_War"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Şotlandiyanın rəsmi milli heyvanı budur: ____.",
+        "answer": "təkbuynuz",
+        "aliases": [
+            "təkbuynuzlu at",
+            "təkbuynuzlu",
+            "unikorn",
+            "yunikorn"
+        ],
+        "decoys": [
+            "dağ inəyi",
+            "kürən sincab"
+        ],
+        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1518-ci ildə Strasburqda 400-ə qədər adam həftələrlə bunu etdi və səbəbini dəqiq bilən yoxdur: ____.",
+        "answer": "rəqs etmək",
+        "aliases": [
+            "rəqs",
+            "rəqs etdi",
+            "rəqs etdilər",
+            "oynamaq"
+        ],
+        "decoys": [
+            "fit çalmaq",
+            "geri-geri yerimək"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Ucuz zəngli saatlar yayılmazdan əvvəl Britaniyada fəhlələri pulla oyadan adamlar var idi. Onlardan biri pəncərələrə bunu atırdı: ____.",
+        "answer": "quru noxud",
+        "aliases": [
+            "noxud",
+            "noxudlar",
+            "quru noxudlar"
+        ],
+        "decoys": [
+            "yaş corab",
+            "ilbiz qabığı"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Knocker-up"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "İlk veb-kameralardan biri Kembric Universitetində buna baxırdı: ____.",
+        "answer": "qəhvədan",
+        "aliases": [
+            "qəhvə",
+            "qəhvə aparatı",
+            "qəhvə maşını",
+            "qəhvə dəmləyən",
+            "kofe",
+            "kofe aparatı"
+        ],
+        "decoys": [
+            "yatan professor",
+            "avtomobil dayanacağı"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Bakı yaxınlığında, Xəzər dənizindəki neft şəhərciyinin bir hissəsi bunların üzərində qurulub: ____.",
+        "answer": "batırılmış gəmilər",
+        "aliases": [
+            "batmış gəmilər",
+            "gəmilər",
+            "gəmi",
+            "köhnə gəmilər"
+        ],
+        "decoys": [
+            "nəhəng neft çəlləkləri",
+            "köhnə futbol meydançası"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1"
+    }
+]

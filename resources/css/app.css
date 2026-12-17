@@ -18,6 +18,10 @@
 }
 
 @layer base {
+    html {
+        @apply motion-safe:scroll-smooth;
+    }
+
     :focus-visible {
         outline: 3px solid var(--ring);
         outline-offset: 3px;
@@ -25,17 +29,57 @@
 }
 
 @layer components {
+    .title {
+        @apply font-black tracking-tight;
+        word-spacing: 0.08em;
+    }
+
+    [tabindex='-1']:focus {
+        outline: none;
+    }
+
     .btn {
-        @apply flex min-h-14 cursor-pointer items-center justify-center rounded-lg border-3 border-ink px-2 text-xl font-bold transition-transform duration-150 ease-settle motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink disabled:active:scale-100 short:min-h-12;
+        @apply flex min-h-14 cursor-pointer items-center justify-center rounded-lg border-3 border-current px-2 text-xl font-bold transition-[scale,background-color] duration-150 ease-settle hover:bg-ink/15 motion-safe:active:scale-[0.98] short:min-h-12;
+    }
+
+    .btn-primary {
+        @apply border-ink bg-ink text-sun hover:bg-ink/90;
+    }
+
+    /* Livewire also disables buttons while a request runs. Those keep their look, so they do not flicker. */
+    .btn:disabled:not([data-loading], [data-loading] *) {
+        @apply cursor-not-allowed border-dashed bg-transparent active:scale-100;
+    }
+
+    .field {
+        @apply min-h-14 w-full rounded-lg border-3 border-ink bg-mist px-3 text-xl font-bold text-ink short:min-h-12;
+    }
+
+    .option {
+        @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-3 border-ink px-4 py-1.5 text-xl leading-tight font-bold transition-colors duration-150 ease-settle hover:bg-ink/15 has-checked:bg-ink has-checked:text-sun has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--ring) has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:bg-transparent;
+    }
+
+    /* Same letter case for every answer, so typing habits do not tell a fake from the truth. */
+    .answer {
+        @apply break-words lowercase first-letter:uppercase;
+    }
+
+    /* Keeps the main action in thumb reach when a list is longer than the screen. */
+    .action-bar {
+        @apply sticky bottom-0 -mx-1 bg-sun px-1 pt-3 pb-2;
+    }
+
+    .reveal-step {
+        animation: appear 300ms var(--ease-settle) both;
     }
 
     /* Height left over once the header and the sun plate have what they need. */
     .liar-plate {
-        --plate-height: max(10rem, 100dvh - 29.5rem);
+        --plate-height: max(10rem, 100dvh - 27.5rem);
         width: min(100% - 1rem, 28rem, var(--plate-height) * 420 / 390);
 
         @variant short {
-            --plate-height: max(10rem, 100dvh - 23.5rem);
+            --plate-height: max(10rem, 100dvh - 21.5rem);
         }
 
         @variant lg {
@@ -61,5 +105,11 @@
     54%,
     60% {
         transform: translateX(12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
     }
 }

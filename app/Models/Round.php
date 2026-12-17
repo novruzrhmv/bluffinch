@@ -6,10 +6,17 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 #[Fillable(['question_id', 'number'])]
 class Round extends Model
 {
+    public const REVEAL_STEP_SECONDS = 3;
+
+    private const SCORES_SECONDS = 10;
+
+    private const MAX_FAKES_OPENED_ALONE = 5;
+
     private const TRUTH_POINTS = 3;
 
     private const FOOLED_POINTS = 2;
@@ -48,6 +55,29 @@ class Round extends Model
     public function picks(): HasMany
     {
         return $this->hasMany(Pick::class);
+    }
+
+    /**
+     * The fakes that fooled most people open one at a time, then the other fakes together, then the truth.
+     *
+     * @return Collection<int, Collection<int, Answer>>
+     */
+    public function revealSteps(): Collection
+    {
+        [$truth, $fakes] = $this->answers()->with(['player', 'picks.player'])->get()
+            ->sortByDesc(fn (Answer $answer) => $answer->picks->count())
+            ->partition(fn (Answer $answer) => $answer->is_truth);
+
+        [$best, $others] = $fakes->values()->partition(
+            fn (Answer $answer, int $index) => $index < self::MAX_FAKES_OPENED_ALONE && $answer->picks->isNotEmpty(),
+        );
+
+        return $best->map(fn (Answer $answer) => collect([$answer]))->push($others, $truth)->filter->isNotEmpty()->values();
+    }
+
+    public function revealSeconds(): int
+    {
+        return $this->revealSteps()->count() * self::REVEAL_STEP_SECONDS + self::SCORES_SECONDS;
     }
 
     public function hasAnswerLike(string $text): bool

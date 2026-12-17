@@ -152,7 +152,7 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The main action on the sun plate. Defined in code, not yet shown enabled on a finished screen.",
+      "description": "The main action on the sun plate.",
       "html": "<div class=\"ds-sun\"><button class=\"ds-btn-primary\">Start a room</button></div>",
       "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-btn-primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: var(--color-ink); color: var(--color-sun); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.98); }"
     },
@@ -160,7 +160,7 @@
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary action on the sun plate. Defined in code, not yet shown enabled on a finished screen.",
+      "description": "Secondary action on the sun plate.",
       "html": "<div class=\"ds-sun\"><button class=\"ds-btn-outline\">Play now</button></div>",
       "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-btn-outline { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: transparent; color: var(--color-ink); } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-outline:active { transform: scale(0.98); }"
     },

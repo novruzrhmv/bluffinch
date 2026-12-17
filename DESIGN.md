@@ -107,7 +107,7 @@ Bluffinch looks like a plate from a bird identification book whose subjects are 
 
 Everything is flat and cut: five solid colours, filled shapes and one sturdy humanist sans. Two large plates divide the screen. The lagoon plate is where things are observed; the sun plate is where the player reads and acts. The world rejects the purple quiz show, and with it gradients, glass and cards.
 
-This file was recorded from one finished screen, the home page. The colours, type, plates, buttons and callout are evidence. Lobby, writing, voting, reveal and scoreboard screens are not built yet; where this file says something is not established, decide it on the first screen that needs it and record it here.
+The home page set the colours, type, plates, buttons and callout. Phase 2 added the working screens: start, join, lobby, writing, picking, reveal and final scores. They are plain on purpose and carry no birds yet. Where this file says something is not established, decide it on the first screen that needs it and record it here.
 
 **Key Characteristics:**
 - Two full-bleed plates, lagoon to observe and sun to act
@@ -164,7 +164,9 @@ Ratios between the shipped colours. Text needs 4.5, or 3 when large (24px and up
 **Character:** A humanist sans with a hand-cut feel. At its heaviest weight it is blunt and funny; at medium weight it is easy to read at arm's length.
 
 ### Hierarchy
-- **Display** (900, 3rem, 0.95): The one headline of a screen. It grows to 4.5rem on wide screens and drops to 2.25rem on short ones. Tight tracking is balanced by slightly wider word spacing (0.08em), and lines are balanced.
+- **Display** (900, 3rem, 0.95): The one headline of a screen. It grows to 4.5rem on wide screens and drops to 2.25rem on short ones. Lines are balanced.
+- **Title** (900, 1.5 to 2.25rem): The heading of a working screen or a group on it. Every 900 heading uses the `title` class, which balances tight tracking with slightly wider word spacing (0.08em). Without it words run together.
+- **Prompt** (700, 1.875rem, 1.25): The strange fact, on lagoon, at most 26 characters wide. 3rem on wide screens and 1.5rem on short ones. The missing part is a thick sun line.
 - **Wordmark** (900, 1.5rem, 1.333): The name Bluffinch in the header, set as text.
 - **Action** (700, 1.25rem, 1.4): Button labels.
 - **Body** (500, 1.125rem, 1.375): Explanatory text, kept to 34 characters wide. It is 1.25rem on wide screens and 1rem on short ones.
@@ -189,12 +191,12 @@ There are three conditions:
 
 Content keeps a 24px side margin on phones. On wide screens it is 40px on lagoon and 48px on sun. Text and controls on the sun plate never exceed 28rem. Inside the plate, the explanation follows the headline closely (12px), the status and controls form a separate group (20px above), and controls sit 12px apart, 8px on short screens. The bottom margin grows to clear the phone's home indicator.
 
-One full-width action comes first, with two secondary actions side by side beneath it. At 320px a half-width button has only about 108 to 110px for its label, roughly eleven characters; anything longer wraps to two lines.
+Actions are full width and stacked, the main one first. If two ever sit side by side, at 320px each button has only about 108 to 110px for its label, roughly eleven characters; anything longer wraps to two lines.
 
 A drawing sizes itself to the height left after the header and the sun plate. It is the part that shrinks, down to a floor of 10rem tall; the text and controls are not squeezed to make room for it.
 
 ### Named Rules
-**The Thumb Reach Rule.** On a phone, the main action of a screen sits in the lower plate. What the player looks at goes above it.
+**The Thumb Reach Rule.** On a phone, the main action of a screen sits in the lower plate. What the player looks at goes above it. When a list is longer than the screen, the action stays at the bottom edge on a strip of sun (`action-bar`) and the list slides under it.
 
 **The Drawing Yields Rule.** When height runs out, the illustration gives way first.
 
@@ -218,20 +220,46 @@ Pointer lines are straight, thin, mist coloured and round-ended, without arrowhe
 
 ## Components
 
-Only the pieces below exist. Text fields, answer lists, timers, player markers, score rows and dialogs are not established.
+Only the pieces below exist. Player portraits and dialogs are not established.
 
 ### Buttons
 
 Sturdy and plain, like labels stamped onto the plate.
 
 - **Shape:** Gently rounded (8px) with a 3px ink border, at least 56px tall, or 48px on short screens. Labels are centred in the action style.
-- **Primary:** Ink fill with sun text. One per group, full width. Defined in code, but not yet seen on a finished screen because every button on the home page is currently unavailable.
-- **Outline:** No fill, ink border and ink text. For secondary actions, also defined but not yet seen in its available state.
-- **Unavailable:** The border becomes dashed and the fill disappears, for both variants. The text stays full-strength ink. A notice above the group says why, and each button refers to it for screen readers.
+- **Primary:** Ink fill with sun text. One per screen, full width.
+- **Outline:** No fill. Border and text take the plate's text colour, so it works on both plates: ink on sun, mist on lagoon. For secondary actions.
+- **Unavailable:** The border becomes dashed and the fill disappears, for both variants. A button that is only waiting for the server keeps its normal look, so it does not flicker. The text stays full-strength ink. A notice above the group says why, and each button refers to it for screen readers.
 - **Press:** Shrinks slightly (to 98%) over 150ms. Unavailable buttons do not move, and neither does any button when the player prefers reduced motion.
-- **Hover:** Not established for buttons.
+- **Hover:** A faint ink wash (15%) on outline buttons. The primary fill lightens to 90%.
 - **Focus:** A 3px ring with a 3px gap, in the plate's text colour.
-- **Placement:** On sun. The ink border is too faint on lagoon (2.47), so a button there needs its own variant first.
+- **Placement:** The primary button belongs on sun only. Its ink fill is too faint on lagoon (2.47).
+
+### Fields
+
+Text fields and selects share one look: mist fill, 3px ink border, 8px corners, bold 1.25rem ink text, at least 56px tall or 48px on short screens. The label sits above in bold 1rem, or as a title when the field is the whole task. Help and errors sit below. An error is a bold sentence that says what to do, not a colour. The room code field is centred, wide-spaced and uppercase.
+
+### Answer Options
+
+- **Shape:** Full-width rows with the same border and corners as a button, at least 48px tall, text to the left. Long answers wrap.
+- **Chosen:** Ink fill with sun text.
+- **Your own:** Dashed border with the word "yours", and it cannot be chosen.
+- **Letter case:** Every answer is shown in lower case with a capital first letter (`answer` class), using the casing rules of the room's language. Typing habits must not tell a fake from the truth.
+
+### Timer
+
+A plain number at the top right of the lagoon plate, 2.25rem and 900, with even-width digits. No ring, bar or colour change. It is hidden during the reveal, where nobody has to hurry.
+
+### Reveal
+
+- **Order:** Fakes that fooled people open one at a time, the most convincing first. Other fakes open together, then the truth, then the scores. One step every 3 seconds.
+- **Fake:** The answer in 900, then one sentence with the author and who fell for it.
+- **Truth:** The same, on an ink block with sun text. It is the only filled block on the screen.
+- **Following along:** Each step scrolls itself into view, because a full room needs two screens.
+
+### Score Rows
+
+Name to the left, total to the right in 900 with even-width digits, points from this round as a small "+7" after the name. The player's own name is in 900. No dividers, medals or bars.
 
 ### Language Switch
 
@@ -256,7 +284,7 @@ The plan for the reveal uses pointer lines in the same way. Keep the form for po
 
 ### Motion
 
-One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) starts fast and settles softly. It drives the button press, the language switch and the pupil. Movement is written only for players who have not asked for reduced motion.
+One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) starts fast and settles softly. It drives the button press, the language switch, the pupil and the reveal. Movement, including smooth scrolling, is written only for players who have not asked for reduced motion. The reveal is a 300ms fade, so it stays for everyone.
 
 ## Do's and Don'ts
 
@@ -272,7 +300,7 @@ One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) starts fast and settles softl
 ### Don't:
 - **Don't** use gradients, glass, shadows or floating cards. Use plates and space.
 - **Don't** set text in sun or ink on lagoon. They measure 3.45 and 2.47.
-- **Don't** place the ink-bordered button on lagoon.
+- **Don't** place the primary button, or anything with an ink border, on lagoon.
 - **Don't** use coral for text or let it carry meaning against lagoon or sun.
 - **Don't** introduce a typeface without the full Azerbaijani set (ə ğ ı İ ö ş ü ç).
 - **Don't** use em dashes in visible text.

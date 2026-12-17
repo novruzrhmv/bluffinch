@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\Bird;
 use App\Enums\Pack;
 use App\Enums\Phase;
+use App\Events\RoomMoved;
 use App\Models\Answer;
 use App\Models\Player;
 use App\Models\Question;
@@ -13,6 +14,7 @@ use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -36,13 +38,13 @@ class Game
 
     private const MIN_ANSWERS = 4;
 
+    private const MAX_REFUSED_ANSWERS = 5;
+
     private const WRITE_SECONDS = 60;
 
     private const PICK_SECONDS = 20;
 
     private const PICK_SECONDS_PER_ANSWER = 3;
-
-    private const REVEAL_SECONDS = 25;
 
     /** No vowels, so codes never spell a word. No W, which Azerbaijani keyboards lack. */
     private const CODE_LETTERS = 'BCDFGHJKLMNPQRSTVXYZ';
@@ -139,21 +141,21 @@ class Game
             'max' => __('Keep it to :max characters.'),
         ]);
 
-        $this->move($player, function (Room $room, Player $player) use ($text) {
-            $this->refuseIf($room->phase !== Phase::Writing || $room->isTimeUp(), 'answer', __('Time is up.'));
+        $refusals = "refused-answers:{$player->id}:{$player->room()->value('current_round')}";
 
-            $round = $room->round();
+        $this->refuseIf(
+            RateLimiter::tooManyAttempts($refusals, self::MAX_REFUSED_ANSWERS),
+            'answer',
+            __('Too many tries. Sit this one out.'),
+        );
 
-            $this->refuseIf(
-                $round->answers()->whereBelongsTo($player)->exists(),
-                'answer',
-                __('You have already answered.'),
-            );
-            // One message for both cases, so it never confirms the truth.
-            $this->refuseIf($round->hasAnswerLike($text), 'answer', __('Too close to another answer. Try something else.'));
+        try {
+            $this->saveAnswer($player, $text);
+        } catch (ValidationException $refusal) {
+            RateLimiter::hit($refusals, self::WRITE_SECONDS);
 
-            $round->answers()->create(['player_id' => $player->id, 'text' => $text]);
-        });
+            throw $refusal;
+        }
     }
 
     /**
@@ -214,6 +216,25 @@ class Game
         });
     }
 
+    private function saveAnswer(Player $player, string $text): void
+    {
+        $this->move($player, function (Room $room, Player $player) use ($text) {
+            $this->refuseIf($room->phase !== Phase::Writing || $room->isTimeUp(), 'answer', __('Time is up.'));
+
+            $round = $room->round();
+
+            $this->refuseIf(
+                $round->answers()->whereBelongsTo($player)->exists(),
+                'answer',
+                __('You have already answered.'),
+            );
+            // One message for both cases, so it never confirms the truth.
+            $this->refuseIf($round->hasAnswerLike($text), 'answer', __('Too close to another answer. Try something else.'));
+
+            $round->answers()->create(['player_id' => $player->id, 'text' => $text]);
+        });
+    }
+
     /**
      * Writing to the room first makes simultaneous moves queue up on every database. A locking read would not do,
      * because SQLite ignores it.
@@ -225,11 +246,23 @@ class Game
      */
     private function inRoom(Room $room, Closure $action): mixed
     {
-        return DB::transaction(function () use ($room, $action) {
+        [$result, $news] = DB::transaction(function () use ($room, $action) {
             Room::query()->where('id', $room->id)->increment('revision');
 
-            return $action(Room::query()->findOrFail($room->id));
+            $room = Room::query()->findOrFail($room->id);
+            $before = $room->progress();
+            $result = $action($room);
+            $after = $room->progress();
+
+            return [$result, $after === $before ? null : new RoomMoved($room->channel, $after)];
         });
+
+        if ($news !== null) {
+            // Sent after the response, so a slow or stopped push server never holds up a player.
+            defer(fn () => event($news));
+        }
+
+        return $result;
     }
 
     /**
@@ -277,19 +310,9 @@ class Game
 
     private function isEveryoneDone(Room $room): bool
     {
-        $doneIds = match ($room->phase) {
-            Phase::Writing => $room->round()->answers()->pluck('player_id'),
-            Phase::Picking => $room->round()->picks()->pluck('player_id'),
-            default => null,
-        };
-
-        if ($doneIds === null) {
-            return false;
-        }
-
         $presentIds = $room->seatedPlayers()->get()->filter->isPresent()->modelKeys();
 
-        return $presentIds !== [] && $doneIds->intersect($presentIds)->count() === count($presentIds);
+        return $presentIds !== [] && $room->readyPlayerIds()->intersect($presentIds)->count() === count($presentIds);
     }
 
     private function beginRound(Room $room, int $number): void
@@ -325,11 +348,13 @@ class Game
 
     private function beginReveal(Room $room): void
     {
-        foreach ($room->round()->points() as $playerId => $points) {
+        $round = $room->round();
+
+        foreach ($round->points() as $playerId => $points) {
             Player::query()->where('id', $playerId)->increment('score', $points);
         }
 
-        $room->update(['phase' => Phase::Reveal, 'phase_ends_at' => now()->addSeconds(self::REVEAL_SECONDS)]);
+        $room->update(['phase' => Phase::Reveal, 'phase_ends_at' => now()->addSeconds($round->revealSeconds())]);
     }
 
     private function unusedCode(): string

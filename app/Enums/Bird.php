@@ -16,4 +16,22 @@ enum Bird: string
     case Robin = 'robin';
     case Toucan = 'toucan';
     case Woodpecker = 'woodpecker';
+
+    public function label(): string
+    {
+        return match ($this) {
+            self::Flamingo => __('Flamingo'),
+            self::Heron => __('Heron'),
+            self::Hoopoe => __('Hoopoe'),
+            self::Kingfisher => __('Kingfisher'),
+            self::Magpie => __('Magpie'),
+            self::Owl => __('Owl'),
+            self::Peacock => __('Peacock'),
+            self::Pelican => __('Pelican'),
+            self::Puffin => __('Puffin'),
+            self::Robin => __('Robin'),
+            self::Toucan => __('Toucan'),
+            self::Woodpecker => __('Woodpecker'),
+        };
+    }
 }

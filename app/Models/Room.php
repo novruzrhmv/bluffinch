@@ -7,6 +7,7 @@ use App\Enums\Phase;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 #[Fillable(['code', 'channel', 'locale', 'pack', 'round_count', 'current_round', 'phase', 'phase_ends_at'])]
 class Room extends Model
@@ -50,6 +51,33 @@ class Room extends Model
     public function round(): ?Round
     {
         return $this->rounds()->firstWhere('number', $this->current_round);
+    }
+
+    /**
+     * @return Collection<int, int> ids of the players who have finished the current phase
+     */
+    public function readyPlayerIds(): Collection
+    {
+        return match ($this->phase) {
+            Phase::Writing => $this->round()->answers()->whereNotNull('player_id')->pluck('player_id'),
+            Phase::Picking => $this->round()->picks()->pluck('player_id'),
+            default => collect(),
+        };
+    }
+
+    /**
+     * @return array{phase: string, round: int, ready: int, seated: int} all of it safe to show to anyone
+     */
+    public function progress(): array
+    {
+        $seatedIds = $this->seatedPlayers()->pluck('id');
+
+        return [
+            'phase' => $this->phase->value,
+            'round' => $this->current_round,
+            'ready' => $this->readyPlayerIds()->intersect($seatedIds)->count(),
+            'seated' => $seatedIds->count(),
+        ];
     }
 
     public function isTimeUp(): bool

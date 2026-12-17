@@ -53,10 +53,10 @@ what gave it away. Flat colour plates, cut-shape birds and fine pointer lines. I
 2. **Pick (20 s plus 3 s per answer).** All answers appear shuffled. Pick the one you believe. You cannot pick your own.
 3. **Tag (same timer, optional).** Name the friend you think wrote one of the answers. This is our twist:
    knowing your friends scores, not just knowing facts.
-4. **Reveal (about 25 s).** Up to 5 answers that fooled the most people open one at a time. The rest appear together.
+4. **Reveal (3 s per step, then 10 s for the scores).** Up to 5 answers that fooled the most people open one at a time. The rest appear together.
    The truth comes last.
 
-A full 12-player round takes at most about 2 min 20 s, so 6 rounds is about 14 minutes and 12 rounds about 28.
+A full 12-player round takes at most about 2 min 30 s, so 6 rounds is about 15 minutes and 12 rounds about 30.
 Phases end early when everyone has answered.
 
 **Scoring** (starting values, tune after playtest)
@@ -175,7 +175,7 @@ Tables, models, factories, phase changes, scoring.
 **Done when:** tests play full 3-player and 12-player games and cover every scoring row and edge case that applies to
 private rooms, including a double advance and a race for the last seat.
 
-### Phase 2: Playable but plain
+### Phase 2: Playable but plain (done)
 Create, join, lobby, round selection, write, pick, reveal, final scores. 12 checked sample questions per language.
 Limits on creating rooms, trying room codes and trying answers, so nobody can guess a code or probe for the truth.
 **Done when:** three browser sessions finish a game in each language, and the page never leaks the truth early.
@@ -205,6 +205,7 @@ installs on a real Android phone and iPhone.
 
 ### Phase 7: Launch
 Load test, production database, hosting with HTTPS and Reverb, error tracking, privacy page and terms.
+Set the trusted proxies, otherwise every visitor shares one address and the limits on rooms and codes hit everyone at once.
 **Done when:** the load test reaches the number of rooms we choose, and a game between phones on different networks
 finishes on the live URL.
 

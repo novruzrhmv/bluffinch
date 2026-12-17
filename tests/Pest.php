@@ -1,7 +1,14 @@
 <?php
 
+use App\Models\Player;
+use App\Models\Question;
+use App\Models\Room;
+use App\Services\Game;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Collection;
 use Tests\TestCase;
+
+use function Pest\Laravel\travel;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +51,44 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * @return Collection<int, Player>
+ */
+function seatPlayers(int $count, int $rounds = 3): Collection
 {
-    // ..
+    $host = app(Game::class)->open('Player 1', 'en', $rounds);
+
+    return collect(range(2, max(2, $count)))
+        ->take($count - 1)
+        ->map(fn (int $number) => app(Game::class)->join($host->room, "Player {$number}"))
+        ->prepend($host);
+}
+
+/**
+ * @return Collection<int, Player>
+ */
+function startGame(int $count, int $rounds = 3, array $question = []): Collection
+{
+    Question::factory()->count($rounds)->create($question);
+
+    return seatPlayers($count, $rounds)->tap(fn (Collection $players) => app(Game::class)->start($players[0]));
+}
+
+function positionOf(Room $room, string $text): int
+{
+    $answers = $room->fresh()->round()->answers();
+
+    return $text === 'truth'
+        ? $answers->where('is_truth', true)->value('position')
+        : $answers->where('text', $text)->value('position');
+}
+
+/**
+ * Every phone stays connected while the time runs out.
+ */
+function endPhase(Player $player): void
+{
+    travel(90)->seconds();
+    Player::query()->whereBelongsTo($player->room)->update(['last_seen_at' => now()]);
+    app(Game::class)->tick($player);
 }

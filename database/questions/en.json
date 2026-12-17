@@ -1,0 +1,187 @@
+[
+    {
+        "pack": "odd_laws",
+        "prompt": "In Switzerland, it is illegal to keep only one ____.",
+        "answer": "guinea pig",
+        "aliases": [
+            "guinea pigs",
+            "cavy",
+            "parrot",
+            "budgie"
+        ],
+        "decoys": [
+            "cuckoo clock",
+            "cow bell"
+        ],
+        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212"
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "One section of a 1986 British law is titled: Handling ____ in suspicious circumstances.",
+        "answer": "fish",
+        "aliases": [
+            "a fish",
+            "salmon",
+            "trout"
+        ],
+        "decoys": [
+            "cheese",
+            "umbrellas"
+        ],
+        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32"
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 1954, the mayor of a French wine village banned ____ from landing there.",
+        "answer": "flying saucers",
+        "aliases": [
+            "flying saucer",
+            "ufo",
+            "ufos",
+            "aliens",
+            "alien ships",
+            "spaceships",
+            "space ships"
+        ],
+        "decoys": [
+            "hot air balloons",
+            "pigeons"
+        ],
+        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "One of the major generals in the Norwegian Army is a ____ living in Edinburgh Zoo.",
+        "answer": "penguin",
+        "aliases": [
+            "king penguin"
+        ],
+        "decoys": [
+            "walrus",
+            "polar bear"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "In winter, a layer inside an Arctic reindeer's eyes turns from gold to ____.",
+        "answer": "blue",
+        "aliases": [
+            "dark blue",
+            "deep blue"
+        ],
+        "decoys": [
+            "silver",
+            "pink"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Reindeer"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Wombats are known for droppings shaped like ____.",
+        "answer": "cubes",
+        "aliases": [
+            "cube",
+            "a cube",
+            "dice",
+            "squares",
+            "blocks"
+        ],
+        "decoys": [
+            "doughnuts",
+            "hearts"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Wombat"
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "In 1932, Australia sent soldiers with machine guns against ____. It did not go well.",
+        "answer": "emus",
+        "aliases": [
+            "emu",
+            "birds",
+            "big birds"
+        ],
+        "decoys": [
+            "kangaroos",
+            "rabbits"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Emu_War"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "The official national animal of Scotland is the ____.",
+        "answer": "unicorn",
+        "aliases": [
+            "unicorns"
+        ],
+        "decoys": [
+            "highland cow",
+            "red squirrel"
+        ],
+        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "In 1518, up to 400 people in Strasbourg spent weeks ____, and nobody is sure why.",
+        "answer": "dancing",
+        "aliases": [
+            "dance",
+            "dancing in the street",
+            "dancing in the streets"
+        ],
+        "decoys": [
+            "whistling",
+            "walking backwards"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Before cheap alarm clocks, some people in Britain were paid to wake workers. One of them shot ____ at their windows.",
+        "answer": "dried peas",
+        "aliases": [
+            "peas",
+            "pea",
+            "dry peas"
+        ],
+        "decoys": [
+            "wet socks",
+            "snail shells"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Knocker-up"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "One of the first webcams, at the University of Cambridge, was pointed at a ____.",
+        "answer": "coffee pot",
+        "aliases": [
+            "coffeepot",
+            "coffee machine",
+            "coffee maker",
+            "pot of coffee"
+        ],
+        "decoys": [
+            "sleeping professor",
+            "parking space"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "An oil town in the Caspian Sea near Baku was built partly on top of ____.",
+        "answer": "sunken ships",
+        "aliases": [
+            "ships",
+            "sunk ships",
+            "old ships",
+            "shipwrecks",
+            "wrecks"
+        ],
+        "decoys": [
+            "giant oil barrels",
+            "an old football pitch"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1"
+    }
+]
