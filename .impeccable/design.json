@@ -1,0 +1,273 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T19:38:17.826Z",
+  "title": "Design System: Bluffinch",
+  "extensions": {
+    "colorMeta": {
+      "lagoon": {
+        "role": "primary",
+        "displayName": "Lagoon",
+        "canonical": "#0f6b66",
+        "tonalRamp": [
+          "#000e0d",
+          "#012c29",
+          "#024d49",
+          "#176f6a",
+          "#41928c",
+          "#66b5af",
+          "#8bdad3",
+          "#b5fff8"
+        ]
+      },
+      "sun": {
+        "role": "primary",
+        "displayName": "Sun",
+        "canonical": "#f7b32b",
+        "tonalRamp": [
+          "#120900",
+          "#332101",
+          "#583c02",
+          "#805902",
+          "#aa7802",
+          "#d79801",
+          "#febc3f",
+          "#ffecce"
+        ]
+      },
+      "coral": {
+        "role": "secondary",
+        "displayName": "Coral",
+        "canonical": "#f2583e",
+        "tonalRamp": [
+          "#1e0100",
+          "#4a0600",
+          "#7c1201",
+          "#b31e01",
+          "#de452c",
+          "#ff745c",
+          "#feb4a5",
+          "#fee9e5"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10243e",
+        "tonalRamp": [
+          "#000a20",
+          "#112540",
+          "#2e435f",
+          "#4c6381",
+          "#6c84a4",
+          "#8ea7c8",
+          "#b2cbee",
+          "#e4f0ff"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#ddf1ec",
+        "tonalRamp": [
+          "#020e0b",
+          "#192925",
+          "#354642",
+          "#546661",
+          "#758782",
+          "#97aaa5",
+          "#bbcec9",
+          "#e0f4ef"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one headline of a screen on phones. Word spacing 0.08em, balanced lines."
+      },
+      "display-wide": {
+        "displayName": "Display, wide",
+        "purpose": "The same headline from 64rem."
+      },
+      "display-short": {
+        "displayName": "Display, short",
+        "purpose": "The same headline on short screens."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The name Bluffinch in the header."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Button labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Explanatory text, up to 34 characters wide."
+      },
+      "notice": {
+        "displayName": "Notice",
+        "purpose": "A status sentence above the controls it explains."
+      },
+      "callout": {
+        "displayName": "Callout",
+        "purpose": "Labels on a drawing."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-settle",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Button press and the pupil glance."
+      },
+      {
+        "name": "press",
+        "value": "transform 150ms var(--ease-settle)",
+        "purpose": "Buttons shrink to 98% while pressed."
+      },
+      {
+        "name": "steal-a-glance",
+        "value": "7s var(--ease-settle) 1.4s infinite",
+        "purpose": "The liar's pupil. Only when reduced motion is not requested."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "short",
+        "value": "(max-height: 700px) and (width < 64rem)"
+      },
+      {
+        "name": "sm",
+        "value": "40rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The main action on the sun plate. Defined in code, not yet shown enabled on a finished screen.",
+      "html": "<div class=\"ds-sun\"><button class=\"ds-btn-primary\">Start a room</button></div>",
+      "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-btn-primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: var(--color-ink); color: var(--color-sun); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Outline Button",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Secondary action on the sun plate. Defined in code, not yet shown enabled on a finished screen.",
+      "html": "<div class=\"ds-sun\"><button class=\"ds-btn-outline\">Play now</button></div>",
+      "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-btn-outline { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: transparent; color: var(--color-ink); } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-outline:active { transform: scale(0.98); }"
+    },
+    {
+      "name": "Unavailable Button",
+      "kind": "button",
+      "refersTo": "button-disabled",
+      "description": "Any button that cannot be used yet, with a notice that says why.",
+      "html": "<div class=\"ds-sun\"><p id=\"ds-why\" class=\"ds-notice\">Rooms are not open yet.</p><button disabled aria-describedby=\"ds-why\" class=\"ds-btn-off\">Start a room</button></div>",
+      "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-notice { margin: 0 0 12px; font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 700; color: var(--color-ink); } .ds-btn-off { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: transparent; color: var(--color-ink); } .ds-btn-off:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-off:disabled { border-style: dashed; cursor: not-allowed; }"
+    },
+    {
+      "name": "Language Switch",
+      "kind": "nav",
+      "refersTo": "language-option",
+      "description": "Two language options in the header, on lagoon.",
+      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Language\"><button lang=\"en\" aria-label=\"English\" aria-pressed=\"true\">en</button><button lang=\"az\" aria-label=\"Azərbaycanca\" aria-pressed=\"false\">az</button></div>",
+      "css": ".ds-lang { display: flex; gap: 4px; padding: 20px 24px; background: var(--color-lagoon); } .ds-lang button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--color-mist); font-family: var(--font-sans); font-size: 18px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-lang button:hover { background: color-mix(in oklab, var(--color-ink) 25%, transparent); } .ds-lang button[aria-pressed=\"true\"] { background: var(--color-mist); color: var(--color-ink); } .ds-lang button:focus-visible { outline: 3px solid var(--color-mist); outline-offset: 3px; }"
+    },
+    {
+      "name": "Callout Plate",
+      "kind": "custom",
+      "description": "A cut-shape bird with short labels and fine pointer lines naming the signs of lying.",
+      "html": "<div class=\"ds-lagoon\"><div class=\"ds-plate\"><svg viewBox=\"0 0 420 390\" role=\"img\" aria-labelledby=\"ds-liar-plate-title\" xmlns=\"http://www.w3.org/2000/svg\" class=\"ds-plate-art\"><title id=\"ds-liar-plate-title\">A finch with three signs of lying, watched by a doubtful chick</title><defs><path id=\"ds-liar-body\" d=\"M274 112c38-2 64 22 66 54 2 34-6 52-12 74-12 50-54 92-112 96-54 4-96-24-112-60-8-22 4-38 20-50 28-22 56-34 78-58 16-18 30-54 72-56Z\" /><clipPath id=\"ds-liar-body-edge\"><use href=\"#ds-liar-body\" /></clipPath></defs><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g class=\"ds-stroke-sun\" fill=\"none\" stroke-width=\"7\"><path d=\"M206 322 200 366M240 320 238 366\" /><path d=\"M238 366 190 386M238 366l26 20\" /><path d=\"M200 366 250 386M200 366l-24 20\" /></g><g transform=\"rotate(-6 222 330)\"><path class=\"ds-fill-ink\" d=\"M112 276 22 306l16 12-22 18 34 2 92-32Z\" /><g transform=\"rotate(-16 285 165)\"><path class=\"ds-fill-sun\" d=\"M244 124c-16-10-27-24-31-43 17 3 29 10 37 20-2-16 1-31 10-45 11 13 16 27 15 42 7-9 16-15 28-18-1 18-9 33-24 44Z\" /></g><use class=\"ds-fill-coral\" href=\"#ds-liar-body\" /><path class=\"ds-fill-sun\" d=\"M338 198c4 54-36 132-122 138-28 2-52-6-70-18 56-2 116-38 136-90 10-22 30-32 56-30Z\" /><path class=\"ds-stroke-coral\" fill=\"none\" stroke-width=\"14\" clip-path=\"url(#ds-liar-body-edge)\" d=\"M130 246c30-46 96-46 122-10-10 40-54 64-100 58-30-4-56 2-78 12 16-20 38-40 56-60Z\" /><path class=\"ds-fill-ink\" d=\"M130 246c30-46 96-46 122-10-10 40-54 64-100 58-30-4-56 2-78 12 16-20 38-40 56-60Z\" /><path class=\"ds-stroke-sun\" fill=\"none\" stroke-width=\"6\" d=\"M150 266c26-18 52-22 78-14M158 284c22-8 42-12 62-12\" /><g transform=\"rotate(-16 285 165)\"><path class=\"ds-fill-ink\" d=\"M280 146c22-12 50-4 59 16l1 20c-20 6-44 0-60-14-6-8-6-16 0-22Z\" /><path class=\"ds-fill-sun\" d=\"M336 152l58 26-56 5Z\" /><path class=\"ds-fill-ink\" d=\"M338 183l42-3-44 17Z\" /><circle class=\"ds-fill-mist\" cx=\"309\" cy=\"161\" r=\"13\" /><circle class=\"ds-pupil ds-fill-ink\" cx=\"302\" cy=\"159\" r=\"6\" /></g></g><g transform=\"translate(-24 0)\"><path class=\"ds-stroke-sun\" fill=\"none\" stroke-width=\"5\" d=\"M92 374v13M108 374v13\" /><path class=\"ds-fill-mist\" d=\"M66 368c-4-30 14-52 40-51 24 1 37 20 33 40-4 18-20 24-40 24-16 0-31-2-33-13Z\" /><path class=\"ds-fill-ink\" d=\"M72 360c8-14 26-16 36-4-4 14-28 18-36 4Z\" /><path class=\"ds-fill-sun\" d=\"M136 334l21-9-16 23Z\" /><circle class=\"ds-fill-ink\" cx=\"121\" cy=\"339\" r=\"5\" /><path class=\"ds-stroke-ink\" fill=\"none\" stroke-width=\"4\" d=\"M111 331l18-2\" /></g><path class=\"ds-stroke-mist\" fill=\"none\" stroke-width=\"2.5\" d=\"M130 52 163 100M346 72 299 134M274 366 258 374\" /></g></svg><p class=\"ds-call ds-call-1\">Suddenly an expert</p><p class=\"ds-call ds-call-2\">Looks away</p><p class=\"ds-call ds-call-3\">Crossed toes</p></div></div>",
+      "css": ".ds-lagoon { background: var(--color-lagoon); padding: 24px 24px 0; } .ds-plate { position: relative; width: 100%; max-width: 28rem; margin: 0 auto; aspect-ratio: 420 / 390; } .ds-plate-art { display: block; width: 100%; height: 100%; } .ds-fill-lagoon { fill: var(--color-lagoon); } .ds-stroke-lagoon { stroke: var(--color-lagoon); } .ds-fill-sun { fill: var(--color-sun); } .ds-stroke-sun { stroke: var(--color-sun); } .ds-fill-coral { fill: var(--color-coral); } .ds-stroke-coral { stroke: var(--color-coral); } .ds-fill-ink { fill: var(--color-ink); } .ds-stroke-ink { stroke: var(--color-ink); } .ds-fill-mist { fill: var(--color-mist); } .ds-stroke-mist { stroke: var(--color-mist); } .ds-call { position: absolute; margin: 0; white-space: nowrap; color: var(--color-mist); font-family: var(--font-sans); font-size: 14px; line-height: 1.25; font-weight: 700; } .ds-call-1 { right: 57%; bottom: 88%; } .ds-call-2 { left: 69%; bottom: 83%; } .ds-call-3 { left: 67%; top: 93%; transform: translateY(-50%); } @media (prefers-reduced-motion: no-preference) { .ds-pupil { animation: ds-glance 7s var(--ease-settle) 1.4s infinite; } } @keyframes ds-glance { 0%, 50%, 64%, 100% { transform: translateX(0); } 54%, 60% { transform: translateX(12px); } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A Field Guide to Liars",
+    "overview": "Bluffinch looks like a plate from a bird identification book whose subjects are all lying. A bird stands on a flat field of colour, thin lines run from its body to short labels, and each label names a sign of bluffing. The drawing is the joke and the labels are dry. The controls are plain, large and within thumb reach.\n\nEverything is flat and cut: five solid colours, filled shapes and one sturdy humanist sans. Two large plates divide the screen. The lagoon plate is where things are observed; the sun plate is where the player reads and acts. The world rejects the purple quiz show, and with it gradients, glass and cards.\n\nThis file was recorded from one finished screen, the home page. The colours, type, plates, buttons and callout are evidence. Lobby, writing, voting, reveal and scoreboard screens are not built yet; where this file says something is not established, decide it on the first screen that needs it and record it here.",
+    "keyCharacteristics": [
+      "Two full-bleed plates, lagoon to observe and sun to act",
+      "Cut-shape birds in solid fills, no outline around the silhouette",
+      "Fine mist pointer lines from a short label to the thing it names",
+      "One type family at three weights, very heavy for the headline",
+      "Ink-bordered controls, with a dashed border for unavailable",
+      "English and Azerbaijani treated as equal from the first draft"
+    ],
+    "rules": [
+      {
+        "name": "The Plate Ink Rule",
+        "body": "The plate decides the text colour: mist on lagoon, ink on sun. Text, borders and focus rings follow the plate together.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plumage Exception Rule",
+        "body": "Coral and ink may sit directly on lagoon as parts of a bird. Anything a player must see to understand the screen uses mist on lagoon instead.",
+        "section": "colors"
+      },
+      {
+        "name": "The Second Signal Rule",
+        "body": "Colour never carries a state alone. Unavailable is a dashed border, the selected language is a filled shape with a pressed state, and a sign of lying has a written label.",
+        "section": "colors"
+      },
+      {
+        "name": "The Every Letter Rule",
+        "body": "A typeface is allowed only if it contains every Azerbaijani letter (ə ğ ı İ ö ş ü ç) in every weight used. A missing letter falls back to another font mid-word. Alegreya Sans was chosen because it passes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three Weights Rule",
+        "body": "Only 500, 700 and 900 are loaded. Set one of them on every piece of text; the browser default of 400 does not exist here.",
+        "section": "typography"
+      },
+      {
+        "name": "The Longer Language Rule",
+        "body": "Azerbaijani often runs longer than English, and sometimes English is the longer one. Check every label and button in both languages at 320px wide.",
+        "section": "typography"
+      },
+      {
+        "name": "The Thumb Reach Rule",
+        "body": "On a phone, the main action of a screen sits in the lower plate. What the player looks at goes above it.",
+        "section": "layout"
+      },
+      {
+        "name": "The Drawing Yields Rule",
+        "body": "When height runs out, the illustration gives way first.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Plate Rule",
+        "body": "A surface is one solid colour with a hard edge. Separate groups with space or a plate change, never with a shadow.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Cut Shape Rule",
+        "body": "Draw birds from solid fills in the five colours. No outline around the silhouette, no shading, no texture.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put mist text on lagoon and ink text on sun, and set the focus ring colour to match the plate.",
+      "Do check every label and button in English and Azerbaijani at 320px wide.",
+      "Do keep touch targets at least 44px, and main actions at least 48px tall.",
+      "Do pair every colour signal with a shape, a border style or words.",
+      "Do use a dashed ink border for unavailable actions and say why in a sentence nearby.",
+      "Do place callout labels as translated text, with a fine mist line to the feature.",
+      "Do put new looping or large movement behind the reduced-motion check."
+    ],
+    "donts": [
+      "Don't use gradients, glass, shadows or floating cards. Use plates and space.",
+      "Don't set text in sun or ink on lagoon. They measure 3.45 and 2.47.",
+      "Don't place the ink-bordered button on lagoon.",
+      "Don't use coral for text or let it carry meaning against lagoon or sun.",
+      "Don't introduce a typeface without the full Azerbaijani set (ə ğ ı İ ö ş ü ç).",
+      "Don't use em dashes in visible text.",
+      "Don't show or hint at the true answer or an author through colour, shape, order or motion before the reveal."
+    ]
+  }
+}

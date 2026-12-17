@@ -3,7 +3,63 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 
+@custom-variant short (@media (max-height: 700px) and (width < 64rem));
+
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-sans: 'Alegreya Sans', ui-sans-serif, system-ui, sans-serif;
+
+    --color-lagoon: #0f6b66;
+    --color-sun: #f7b32b;
+    --color-coral: #f2583e;
+    --color-ink: #10243e;
+    --color-mist: #ddf1ec;
+
+    --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+    :focus-visible {
+        outline: 3px solid var(--ring);
+        outline-offset: 3px;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply flex min-h-14 cursor-pointer items-center justify-center rounded-lg border-3 border-ink px-2 text-xl font-bold transition-transform duration-150 ease-settle motion-safe:active:scale-[0.98] disabled:cursor-not-allowed disabled:border-dashed disabled:bg-transparent disabled:text-ink disabled:active:scale-100 short:min-h-12;
+    }
+
+    /* Height left over once the header and the sun plate have what they need. */
+    .liar-plate {
+        --plate-height: max(10rem, 100dvh - 29.5rem);
+        width: min(100% - 1rem, 28rem, var(--plate-height) * 420 / 390);
+
+        @variant short {
+            --plate-height: max(10rem, 100dvh - 23.5rem);
+        }
+
+        @variant lg {
+            width: min(100% - 5rem, 80dvh * 420 / 390);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .liar-pupil {
+        animation: steal-a-glance 7s var(--ease-settle) 1.4s infinite;
+    }
+}
+
+@keyframes steal-a-glance {
+    0%,
+    50%,
+    64%,
+    100% {
+        transform: translateX(0);
+    }
+
+    54%,
+    60% {
+        transform: translateX(12px);
+    }
 }
