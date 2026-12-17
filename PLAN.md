@@ -81,6 +81,10 @@ is fun or needs a cap.
 | Too few answers | Fill up to 4 with the question's 2 stored decoys |
 | Connection drops | Seat and score stay. After 45 s unseen, the round stops waiting for them |
 | Host leaves or drops | Game continues; the longest-seated connected player is host. A dropped host gets it back on return |
+| Player leaves during a game | Their answers and points stay on the board. They cannot rejoin until the next game |
+| Host removes a player | That browser cannot take a seat in the room again |
+| Another game | Same room and code. Scores start at zero, seats of those who left are free |
+| Questions run out | Unseen ones always come first, then the ones seen least |
 | Join after start | Not allowed in version 1 |
 | Public game finds too few players | After 60 s, offer an invite link or keep waiting |
 
@@ -180,7 +184,7 @@ Create, join, lobby, round selection, write, pick, reveal, final scores. 12 chec
 Limits on creating rooms, trying room codes and trying answers, so nobody can guess a code or probe for the truth.
 **Done when:** three browser sessions finish a game in each language, and the page never leaks the truth early.
 
-### Phase 3: Complete private game
+### Phase 3: Complete private game (done)
 Tagging, double last round, play again without repeated questions, reconnect, host handover.
 **Done when:** a game survives a closed tab, a host leaving and Reverb being stopped.
 

@@ -12,7 +12,7 @@
             <h1 class="font-bold">{{ __('Room code') }}</h1>
             <p class="text-7xl leading-none font-black tracking-[0.08em] lg:text-9xl">{{ $room->code }}</p>
             <p class="mt-3 text-base break-all select-all">{{ Str::after($link, '://') }}</p>
-            <button type="button" class="btn mt-4 w-full max-w-md short:mt-3" x-on:click="share('{{ $link }}')">
+            <button type="button" x-show="navigator.share || navigator.clipboard" class="btn mt-4 w-full max-w-md short:mt-3" x-on:click="share('{{ $link }}')">
                 <span x-show="! copied">{{ __('Share the link') }}</span>
                 <span x-show="copied" x-cloak>{{ __('Link copied') }}</span>
             </button>
@@ -31,6 +31,8 @@
     </ul>
 
     <p class="mt-6 text-base">{{ __(':count rounds. Questions: :language.', ['count' => $room->round_count, 'language' => config("app.locales.{$room->locale}")]) }}</p>
+
+    @include('game.seat')
 
     <div class="action-bar mt-1">
         @if ($host->isNot($player))

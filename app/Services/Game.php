@@ -10,6 +10,7 @@ use App\Models\Answer;
 use App\Models\Player;
 use App\Models\Question;
 use App\Models\Room;
+use App\Models\Round;
 use Closure;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Arr;
@@ -118,6 +119,8 @@ class Game
             $questionIds = Question::query()
                 ->where('locale', $room->locale)
                 ->when($room->pack, fn ($query, Pack $pack) => $query->where('pack', $pack))
+                // Questions this room has not seen come first. Old ones return only when those run out.
+                ->orderBy(Round::query()->selectRaw('count(*)')->whereColumn('question_id', 'questions.id')->whereBelongsTo($room))
                 ->inRandomOrder()
                 ->limit($room->round_count)
                 ->pluck('id');
@@ -125,7 +128,11 @@ class Game
             $this->refuseIf($questionIds->count() < $room->round_count, 'start', __('This pack has too few questions.'));
 
             $room->rounds()->createMany(
-                $questionIds->map(fn (int $id, int $index) => ['question_id' => $id, 'number' => $index + 1]),
+                $questionIds->map(fn (int $id, int $index) => [
+                    'question_id' => $id,
+                    'game' => $room->game,
+                    'number' => $index + 1,
+                ]),
             );
 
             $this->beginRound($room, 1);
@@ -182,7 +189,7 @@ class Game
                         || $taggedPlayerId === $player->id
                         || ! $room->players()->whereKey($taggedPlayerId)->exists(),
                     'tag',
-                    __('Guess another player for an answer that is not yours.'),
+                    __('To catch a liar, choose an answer and its author.'),
                 );
             }
 
@@ -213,6 +220,23 @@ class Game
         $this->inRoom($player->room, function (Room $room) use ($host, $player) {
             $this->allowOnlyHost($room, $host);
             $this->unseat($room, $player);
+        });
+    }
+
+    /**
+     * Takes everyone who stayed back to the lobby, where the seats of those who left are free again.
+     */
+    public function playAgain(Player $player): void
+    {
+        $this->move($player, function (Room $room, Player $player) {
+            $this->allowOnlyHost($room, $player);
+            $this->refuseIf($room->phase !== Phase::Finished, 'start', __('This game is still going.'));
+
+            Player::query()->whereBelongsTo($room)->whereNotNull('left_at')->delete();
+            Player::query()->whereBelongsTo($room)->update(['score' => 0]);
+            Room::query()->where('id', $room->id)->increment('game', 1, ['phase' => Phase::Lobby, 'current_round' => 0]);
+
+            $room->refresh();
         });
     }
 

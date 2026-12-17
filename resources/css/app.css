@@ -59,9 +59,8 @@
         @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-3 border-ink px-4 py-1.5 text-xl leading-tight font-bold transition-colors duration-150 ease-settle hover:bg-ink/15 has-checked:bg-ink has-checked:text-sun has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--ring) has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:bg-transparent;
     }
 
-    /* Same letter case for every answer, so typing habits do not tell a fake from the truth. */
-    .answer {
-        @apply break-words lowercase first-letter:uppercase;
+    .quiet-btn {
+        @apply min-h-11 cursor-pointer content-center text-base font-bold underline underline-offset-4;
     }
 
     /* Keeps the main action in thumb reach when a list is longer than the screen. */

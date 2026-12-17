@@ -28,6 +28,14 @@ class Pick extends Model
     /**
      * @return BelongsTo<Player, $this>
      */
+    public function taggedPlayer(): BelongsTo
+    {
+        return $this->belongsTo(Player::class, 'tagged_player_id');
+    }
+
+    /**
+     * @return BelongsTo<Player, $this>
+     */
     public function player(): BelongsTo
     {
         return $this->belongsTo(Player::class);

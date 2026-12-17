@@ -2,12 +2,14 @@
 
 use App\Enums\Phase;
 use App\Events\RoomMoved;
+use App\Models\Answer;
 use App\Models\Player;
 use App\Models\Question;
 use App\Models\Room;
 use App\Services\Game;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Str;
 use Livewire\Features\SupportTesting\Testable;
 use Livewire\Livewire;
 
@@ -96,6 +98,20 @@ describe('entering a room', function () {
         expect($ann->room->players()->pluck('nickname')->all())->toBe(['Ann', 'Ben']);
     });
 
+    it('gives the seat back to a player who closed the page', function () {
+        $players = startGame(3);
+        phoneOf($players[1])->set('answer', 'a fake')->call('write');
+        endPhase($players[0]);
+
+        Livewire::test('pages::room', ['code' => $players[1]->room->code])
+            ->assertSee('Which one is true?')
+            ->set('position', positionOf($players[1]->room, 'truth'))
+            ->call('pick')
+            ->assertHasNoErrors();
+
+        expect($players[1]->room->fresh()->readyPlayerIds()->all())->toBe([$players[1]->id]);
+    });
+
     it('shows visitors nothing of a running game and ignores their moves', function () {
         $room = startGame(3)[0]->room->fresh();
 
@@ -121,9 +137,123 @@ describe('entering a room', function () {
         endPhase($players[0]);
         $reveal = phoneOf($players[1])->html();
 
-        expect($picking)->toContain('&lt;i&gt;fake 0&lt;/i&gt;')->not->toContain('<i>fake')
+        expect($picking)->toContain('&lt;i&gt;fake 0&lt;/i&gt;')->not->toContain('<i>')
             ->and($reveal)->toContain('&lt;b&gt;Ann&lt;/b&gt;')->not->toContain('<b>Ann')->not->toContain('<i>fake');
     });
+});
+
+describe('leaving', function () {
+    it('gives up the seat, so the player starts again as a visitor', function () {
+        [, $ben] = seatPlayers(3)->all();
+
+        phoneOf($ben)->call('leave')->assertRedirect(route('home'));
+
+        Livewire::test('pages::room', ['code' => $ben->room->code])->assertSee('Take a seat');
+        $this->assertModelMissing($ben);
+    });
+
+    it('leaves an open door when the last player goes, and the next one in becomes host', function () {
+        $ann = app(Game::class)->open('Ann', 'en');
+        phoneOf($ann)->call('leave');
+
+        Livewire::test('pages::room', ['code' => $ann->room->code])
+            ->assertDontSee('Host:')
+            ->set('nickname', 'Ben')->call('join')->assertHasNoErrors();
+
+        expect($ann->room->host()->nickname)->toBe('Ben');
+    });
+
+    it('keeps out a player the host removed', function () {
+        [$ann, $ben] = seatPlayers(3)->all();
+
+        phoneOf($ann)->call('remove', $ben->id)->assertDontSee('Player 2');
+
+        phoneOf($ben)->assertSee('The host removed you from this room.')->assertDontSee('Take a seat')
+            ->set('nickname', 'Back again')->call('join')->assertForbidden();
+        expect($ann->room->players()->count())->toBe(2);
+    });
+
+    it('offers and allows removing only to the host', function () {
+        [, $ben, $cem] = seatPlayers(3)->all();
+
+        phoneOf($ben)->assertDontSee('Remove a player')->call('remove', $cem->id)->assertOk();
+
+        $this->assertModelExists($cem);
+    });
+});
+
+describe('tagging', function () {
+    it('shows who caught whom and who was blamed for nothing', function () {
+        $players = startGame(4);
+        [$ann, $ben, $cem, $dan] = $players->all();
+        $players->each(fn (Player $player, int $index) => app(Game::class)->write($player, "fake {$index}"));
+        $room = $ann->room;
+        $truth = positionOf($room, 'truth');
+        $tag = fn (Player $player, Player $suspect) => phoneOf($player)
+            ->set('position', $truth)
+            ->set('taggedPosition', positionOf($room, 'fake 0'))
+            ->set('taggedPlayerId', $suspect->id)
+            ->call('pick')
+            ->assertHasNoErrors();
+
+        $tag($ben, $ann);
+        $tag($cem, $dan);
+        $tag($dan, $cem);
+
+        phoneOf($ann)->set('position', $truth)->set('taggedPosition', '')->set('taggedPlayerId', '')->call('pick')
+            ->assertHasNoErrors()
+            ->assertSeeInOrder([
+                'Fake 0', 'Caught by Player 2.', 'Blamed on Player 4 by Player 3.', 'Blamed on Player 3 by Player 4.',
+            ]);
+    });
+
+    it('asks for both halves of a guess and keeps the pick open', function () {
+        [$ann, $ben, $cem] = startGame(3)->all();
+        collect([$ann, $ben, $cem])->each(fn (Player $player, int $index) => app(Game::class)->write($player, "fake {$index}"));
+
+        phoneOf($ben)
+            ->set('position', positionOf($ann->room, 'truth'))
+            ->set('taggedPlayerId', $cem->id)
+            ->call('pick')
+            ->assertHasErrors('tag')
+            ->assertSee('Which one is true?');
+    });
+});
+
+it('shows every answer in the same letter case', function (string $locale, string $text, string $shown) {
+    expect((new Answer(['text' => $text]))->shown($locale))->toBe($shown);
+})->with([
+    ['en', 'old SOCKS', 'Old socks'],
+    ['en', 'IRIS', 'Iris'],
+    ['az', 'İLAN VƏ IŞIQ', 'İlan və ışıq'],
+    ['az', 'ilan', 'İlan'],
+    ['az', 'IŞIQ', 'Işıq'],
+    ['az', 'öküz', 'Öküz'],
+]);
+
+it('takes the whole table to another game', function () {
+    [$ann, $ben] = finishGame(3)->all();
+
+    $bensPhone = phoneOf($ben)->assertSee('Waiting for Player 1 to start another game.')->assertDontSee('Play again');
+    phoneOf($ann)->call('playAgain')->assertHasNoErrors()->assertSee('3 of 12 seats taken');
+
+    session(["seats.{$ben->room_id}" => $ben->id]);
+    $bensPhone->call('tick')->assertSee('Waiting for Player 1 to start.');
+});
+
+it('clears old choices on a phone that slept through a whole game', function () {
+    [$ann, $ben] = startGame(3)->all();
+    endPhase($ann);
+    $phone = phoneOf($ben)->set('position', 2)->set('taggedPlayerId', $ann->id);
+
+    foreach (range(1, 8) as $phase) {
+        endPhase($ann);
+    }
+    app(Game::class)->playAgain($ann);
+    app(Game::class)->start($ann);
+    endPhase($ann);
+
+    $phone->call('tick')->assertSee('Which one is true?')->assertSet('position', null)->assertSet('taggedPlayerId', null);
 });
 
 describe('secrets', function () {
@@ -147,19 +277,25 @@ describe('secrets', function () {
             app(Game::class)->write($player, "fake {$index}");
         }
 
+        // Typed in capitals, which would give a fake away if it were shown as written.
+        $room->fresh()->round()->answers()->where('text', 'fake 0')->first()->update(['text' => 'FAKE 0']);
+
         $phone = phoneOf($players[1]);
         $truth = positionOf($room, 'truth');
-        $fake = positionOf($room, 'fake 0');
+        $fake = positionOf($room, 'FAKE 0');
         $choices = choicesOn($phone);
         $round = $room->fresh()->round();
 
         expect($choices)->toHaveCount(4)
-            ->and(strtr($choices[$truth], [$round->question->answer => 'X', "\"option-{$truth}\"" => '', "value=\"{$truth}\"" => '']))
-            ->toBe(strtr($choices[$fake], ['fake 0' => 'X', "\"option-{$fake}\"" => '', "value=\"{$fake}\"" => '']));
+            ->and(strtr($choices[$truth], [Str::ucfirst(Str::lower($round->question->answer)) => 'X', "\"option-{$truth}\"" => '', "value=\"{$truth}\"" => '']))
+            ->toBe(strtr($choices[$fake], ['Fake 0' => 'X', "\"option-{$fake}\"" => '', "value=\"{$fake}\"" => '']));
 
-        $phone->assertDontSee($players[0]->nickname)->assertDontSee($players[2]->nickname);
+        $phone->assertDontSee('FAKE 0')->assertDontSee($round->question->answer);
 
-        expect(array_keys($phone->snapshot['data']))->toEqualCanonicalizing(['roomId', 'stage', 'nickname', 'answer', 'position']);
+        expect(implode($choices))->not->toContain($players[0]->nickname)->not->toContain($players[2]->nickname)
+            ->and(array_keys($phone->snapshot['data']))->toEqualCanonicalizing([
+                'roomId', 'stage', 'nickname', 'answer', 'position', 'taggedPosition', 'taggedPlayerId',
+            ]);
     });
 
     it('tells the public channel only how far the room is', function () {
@@ -170,13 +306,13 @@ describe('secrets', function () {
         app(Game::class)->write($players[0], 'a fake');
 
         Event::assertDispatched(RoomMoved::class, fn (RoomMoved $event) => $event->broadcastWith() === [
-            'phase' => 'writing', 'round' => 1, 'ready' => 1, 'seated' => 3,
+            'game' => 1, 'phase' => 'writing', 'round' => 1, 'ready' => 1, 'seated' => 3,
         ]);
 
         endPhase($players[1]);
 
         Event::assertDispatched(RoomMoved::class, fn (RoomMoved $event) => $event->broadcastWith() === [
-            'phase' => 'picking', 'round' => 1, 'ready' => 0, 'seated' => 3,
+            'game' => 1, 'phase' => 'picking', 'round' => 1, 'ready' => 0, 'seated' => 3,
         ]);
     });
 
@@ -214,7 +350,7 @@ it('plays a whole game through the pages', function (string $locale) {
         phoneOf($players[2])->call('pick')->assertHasErrors('pick')->set('position', $truth)->call('pick')->assertHasNoErrors()
             ->assertSeeHtmlInOrder([
                 "Ann {$number}", __('Fooled :names.', ['names' => 'Ben']),
-                $ann->room->fresh()->round()->question->answer, __('The truth. Found by :names.', ['names' => 'Ann, Cem']),
+                Str::ucfirst(Str::lower($ann->room->fresh()->round()->question->answer)), __('The truth. Found by :names.', ['names' => 'Ann, Cem']),
                 __('Scores'),
             ]);
 

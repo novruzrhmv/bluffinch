@@ -13,5 +13,11 @@
 
     @include('game.scores', ['points' => []])
 
-    <a href="{{ route('start') }}" class="btn btn-primary mt-7">{{ __('Start a room') }}</a>
+    @if ($room->host()->is($player))
+        <button type="button" wire:click="playAgain" class="btn btn-primary mt-7 w-full">{{ __('Play again') }}</button>
+    @else
+        <p class="mt-7 text-xl font-bold">{{ __('Waiting for :name to start another game.', ['name' => $room->host()->nickname]) }}</p>
+    @endif
+
+    @include('game.seat')
 </x-plates>

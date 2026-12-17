@@ -21,6 +21,17 @@ class Answer extends Model
     }
 
     /**
+     * Every answer is shown in the same letter case, so typing habits do not tell a fake from the truth.
+     */
+    public function shown(string $locale): string
+    {
+        $isAzerbaijani = $locale === 'az';
+        $text = Str::lower($isAzerbaijani ? strtr($this->text, ['I' => 'ı', 'İ' => 'i']) : $this->text);
+
+        return $isAzerbaijani && str_starts_with($text, 'i') ? 'İ'.substr($text, 1) : Str::ucfirst($text);
+    }
+
+    /**
      * @return array<string, string>
      */
     protected function casts(): array
@@ -54,5 +65,13 @@ class Answer extends Model
     public function picks(): HasMany
     {
         return $this->hasMany(Pick::class);
+    }
+
+    /**
+     * @return HasMany<Pick, $this> picks whose player guessed who wrote this answer
+     */
+    public function tags(): HasMany
+    {
+        return $this->hasMany(Pick::class, 'tagged_answer_id');
     }
 }

@@ -21,4 +21,5 @@
     @endif
 
     @include('game.ready-count')
+    @include('game.seat')
 </x-plates>

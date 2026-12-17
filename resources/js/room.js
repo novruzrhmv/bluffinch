@@ -14,12 +14,13 @@ document.addEventListener('alpine:init', () => {
         },
 
         moved(progress) {
-            const isSameStage = `${progress.phase}-${progress.round}` === this.$root.dataset.stage;
+            const { stage, seated } = this.$root.dataset;
+            const isSameStage = `${progress.game}-${progress.phase}-${progress.round}` === stage;
 
             // Pushes can arrive late. One about another phase says nothing about this one.
             this.ready = isSameStage ? progress.ready : 0;
 
-            if (!isSameStage || progress.phase === 'lobby') {
+            if (!isSameStage || progress.phase === 'lobby' || progress.seated !== Number(seated)) {
                 this.$wire.$refresh();
             }
         },

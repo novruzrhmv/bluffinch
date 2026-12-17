@@ -250,23 +250,23 @@ describe('picking', function () {
         ],
         'tag on own answer' => [
             fn (Game $game, Room $room, Player $ann, Player $ben) => $game->pick($ann, positionOf($room, 'two'), positionOf($room, 'one'), $ben->id),
-            'Guess another player for an answer that is not yours.',
+            'To catch a liar, choose an answer and its author.',
         ],
         'tag naming oneself' => [
             fn (Game $game, Room $room, Player $ann) => $game->pick($ann, positionOf($room, 'two'), positionOf($room, 'two'), $ann->id),
-            'Guess another player for an answer that is not yours.',
+            'To catch a liar, choose an answer and its author.',
         ],
         'tag without a name' => [
             fn (Game $game, Room $room, Player $ann) => $game->pick($ann, positionOf($room, 'two'), positionOf($room, 'two')),
-            'Guess another player for an answer that is not yours.',
+            'To catch a liar, choose an answer and its author.',
         ],
         'tag without an answer' => [
             fn (Game $game, Room $room, Player $ann, Player $ben) => $game->pick($ann, positionOf($room, 'two'), null, $ben->id),
-            'Guess another player for an answer that is not yours.',
+            'To catch a liar, choose an answer and its author.',
         ],
         'tag naming a player from another room' => [
             fn (Game $game, Room $room, Player $ann) => $game->pick($ann, positionOf($room, 'two'), positionOf($room, 'two'), $game->open('Stranger', 'en')->id),
-            'Guess another player for an answer that is not yours.',
+            'To catch a liar, choose an answer and its author.',
         ],
     ]);
 
@@ -467,6 +467,50 @@ describe('host', function () {
 
         expect(fn () => app(Game::class)->remove($ann, $stranger))->toThrow(AuthorizationException::class);
         $this->assertModelExists($stranger);
+    });
+});
+
+describe('another game', function () {
+    it('starts over with everyone who stayed and frees the seats of those who left', function () {
+        [$ann, $ben, $cem] = finishGame(3)->all();
+        $game = app(Game::class);
+        $game->leave($cem);
+
+        $game->playAgain($ann);
+        $game->join($ann->room, 'Player 3');
+
+        expect($ann->room->refresh())->phase->toBe(Phase::Lobby)->current_round->toBe(0)
+            ->and(scoresOf($ann->room))->toBe([0, 0, 0])
+            ->and($ann->room->seatedPlayers()->pluck('id')->all())->toContain($ann->id, $ben->id)->not->toContain($cem->id);
+
+        $game->start($ann);
+
+        expect($ann->room->refresh())->phase->toBe(Phase::Writing)->current_round->toBe(1)
+            ->and($ann->room->round()->answers()->count())->toBe(1);
+    });
+
+    it('asks unseen questions first and repeats old ones only when those run out', function () {
+        $ann = finishGame(3)[0];
+        $unseenIds = Question::factory()->count(6)->create()->modelKeys();
+        $playAgain = function (int $game) use ($ann) {
+            Room::query()->where('id', $ann->room_id)->update(['phase' => Phase::Finished, 'round_count' => 6]);
+            app(Game::class)->playAgain($ann);
+            app(Game::class)->start($ann);
+
+            return $ann->room->rounds()->where('game', $game)->pluck('question_id');
+        };
+
+        expect($playAgain(2)->all())->toEqualCanonicalizing($unseenIds)
+            ->and($playAgain(3)->unique())->toHaveCount(6);
+    });
+
+    it('waits for the last round and the host', function () {
+        [$ann, $ben] = startGame(3)->all();
+        $game = app(Game::class);
+
+        expect(refusalOf(fn () => $game->playAgain($ann)))->toBe('This game is still going.')
+            ->and(fn () => $game->playAgain($ben))->toThrow(AuthorizationException::class)
+            ->and($ann->room->refresh()->phase)->toBe(Phase::Writing);
     });
 });
 

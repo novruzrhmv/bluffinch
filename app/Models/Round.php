@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
-#[Fillable(['question_id', 'number'])]
+#[Fillable(['question_id', 'game', 'number'])]
 class Round extends Model
 {
     public const REVEAL_STEP_SECONDS = 3;
@@ -64,7 +64,7 @@ class Round extends Model
      */
     public function revealSteps(): Collection
     {
-        [$truth, $fakes] = $this->answers()->with(['player', 'picks.player'])->get()
+        [$truth, $fakes] = $this->answers()->with(['player', 'picks.player', 'tags.player', 'tags.taggedPlayer'])->get()
             ->sortByDesc(fn (Answer $answer) => $answer->picks->count())
             ->partition(fn (Answer $answer) => $answer->is_truth);
 

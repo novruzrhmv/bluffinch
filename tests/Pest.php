@@ -84,6 +84,16 @@ function positionOf(Room $room, string $text): int
 }
 
 /**
+ * @return Collection<int, Player>
+ */
+function finishGame(int $count): Collection
+{
+    return startGame($count)->each(function (Player $player) {
+        Player::query()->where('id', $player->id)->update(['score' => 5]);
+    })->tap(fn (Collection $players) => collect(range(1, 9))->each(fn () => endPhase($players[0])));
+}
+
+/**
  * Every phone stays connected while the time runs out.
  */
 function endPhase(Player $player): void

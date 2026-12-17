@@ -1,3 +1,4 @@
+@use('App\Models\Pick')
 @use('App\Models\Round')
 
 @php
@@ -19,10 +20,13 @@
     <ol class="mt-3 grid gap-4">
         @foreach ($steps as $step => $answers)
             @foreach ($answers as $answer)
-                @php($names = $answer->picks->pluck('player.nickname')->join(', '))
+                @php
+                    $names = $answer->picks->pluck('player.nickname')->join(', ');
+                    [$rightTags, $wrongTags] = $answer->tags->partition(fn (Pick $tag) => $tag->tagged_player_id === $answer->player_id);
+                @endphp
 
                 <li wire:key="revealed-{{ $answer->position }}" @class(['reveal-step scroll-mb-6 leading-tight', 'rounded-lg bg-ink px-4 py-3 text-sun' => $answer->is_truth]) style="animation-delay: {{ $delay($step) }}">
-                    <p class="answer text-xl font-black" lang="{{ $room->locale }}">{{ $answer->text }}</p>
+                    <p class="text-xl font-black break-words" lang="{{ $room->locale }}">{{ $answer->shown($room->locale) }}</p>
                     <p class="text-base">
                         @if ($answer->is_truth)
                             {{ $names === '' ? __('The truth. Nobody found it.') : __('The truth. Found by :names.', ['names' => $names]) }}
@@ -30,6 +34,12 @@
                             {{ $answer->player === null ? __('Planted by us.') : __('Written by :name.', ['name' => $answer->player->nickname]) }}
                             {{ $names === '' ? __('Fooled nobody.') : __('Fooled :names.', ['names' => $names]) }}
                         @endif
+                        @if ($rightTags->isNotEmpty())
+                            {{ __('Caught by :names.', ['names' => $rightTags->pluck('player.nickname')->join(', ')]) }}
+                        @endif
+                        @foreach ($wrongTags->groupBy('taggedPlayer.nickname') as $suspect => $tags)
+                            {{ __('Blamed on :name by :names.', ['name' => $suspect, 'names' => $tags->pluck('player.nickname')->join(', ')]) }}
+                        @endforeach
                     </p>
                 </li>
             @endforeach

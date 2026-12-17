@@ -244,7 +244,19 @@ Text fields and selects share one look: mist fill, 3px ink border, 8px corners, 
 - **Shape:** Full-width rows with the same border and corners as a button, at least 48px tall, text to the left. Long answers wrap.
 - **Chosen:** Ink fill with sun text.
 - **Your own:** Dashed border with the word "yours", and it cannot be chosen.
-- **Letter case:** Every answer is shown in lower case with a capital first letter (`answer` class), using the casing rules of the room's language. Typing habits must not tell a fake from the truth.
+- **Letter case:** Every answer is shown in lower case with a capital first letter, set on the server with the casing rules of the room's language. Typing habits must not tell a fake from the truth.
+
+### Guess Form
+
+The optional second half of the picking screen: a title, one sentence with the rule, and two labelled selects, answer and author. It sits below the options, so everyone passes it after reading them, and it is saved together with the pick. It lists every other player, never only those who wrote something.
+
+### Quiet Actions
+
+Leaving and removing use a bold underlined text button (`quiet-btn`, at least 44px tall), below or apart from the main action. They ask for confirmation in the browser's own dialog. Removing opens a list first, and only the host sees it.
+
+### Connection Notice
+
+A full-width ink strip with mist text at the top edge while the phone is offline. It says what is wrong and that the seat is kept. It disappears by itself.
 
 ### Timer
 
@@ -253,7 +265,7 @@ A plain number at the top right of the lagoon plate, 2.25rem and 900, with even-
 ### Reveal
 
 - **Order:** Fakes that fooled people open one at a time, the most convincing first. Other fakes open together, then the truth, then the scores. One step every 3 seconds.
-- **Fake:** The answer in 900, then one sentence with the author and who fell for it.
+- **Fake:** The answer in 900, then short sentences: the author, who fell for it, who caught the author, and who was blamed by mistake.
 - **Truth:** The same, on an ink block with sun text. It is the only filled block on the screen.
 - **Following along:** Each step scrolls itself into view, because a full room needs two screens.
 

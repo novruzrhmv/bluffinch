@@ -50,7 +50,7 @@ class Room extends Model
 
     public function round(): ?Round
     {
-        return $this->rounds()->firstWhere('number', $this->current_round);
+        return $this->rounds()->where('game', $this->game)->firstWhere('number', $this->current_round);
     }
 
     /**
@@ -66,13 +66,14 @@ class Room extends Model
     }
 
     /**
-     * @return array{phase: string, round: int, ready: int, seated: int} all of it safe to show to anyone
+     * @return array{game: int, phase: string, round: int, ready: int, seated: int} all of it safe to show to anyone
      */
     public function progress(): array
     {
         $seatedIds = $this->seatedPlayers()->pluck('id');
 
         return [
+            'game' => $this->game,
             'phase' => $this->phase->value,
             'round' => $this->current_round,
             'ready' => $this->readyPlayerIds()->intersect($seatedIds)->count(),

@@ -1,9 +1,9 @@
 <?php
 
-use App\Enums\Phase;
 use App\Models\Player;
 use App\Models\Room;
 use App\Services\Game;
+use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Computed;
@@ -25,6 +25,10 @@ new class extends Component
     public string $answer = '';
 
     public ?int $position = null;
+
+    public ?int $taggedPosition = null;
+
+    public ?int $taggedPlayerId = null;
 
     public function mount(string $code): void
     {
@@ -60,7 +64,8 @@ new class extends Component
 
     public function join(Game $game): void
     {
-        abort_if($this->player !== null, 403);
+        // A seat that was taken away stays in the session, so a removed player cannot walk back in.
+        abort_if(session()->has("seats.{$this->roomId}"), 403);
 
         $player = $game->join($this->room, $this->nickname);
 
@@ -80,7 +85,35 @@ new class extends Component
 
     public function pick(Game $game): void
     {
-        $this->play(fn (Player $player) => $game->pick($player, $this->position ?? 0));
+        $this->play(fn (Player $player) => $game->pick(
+            $player,
+            $this->position ?? 0,
+            $this->taggedPosition ?? null,
+            $this->taggedPlayerId ?? null,
+        ));
+    }
+
+    public function playAgain(Game $game): void
+    {
+        $this->play(fn (Player $player) => $game->playAgain($player));
+    }
+
+    public function leave(Game $game): void
+    {
+        $this->play(function (Player $player) use ($game) {
+            $game->leave($player);
+            session()->forget("seats.{$this->roomId}");
+            $this->redirectRoute('home');
+        });
+    }
+
+    public function remove(Game $game, int $playerId): void
+    {
+        $target = $this->room->seatedPlayers()->find($playerId);
+
+        if ($target !== null) {
+            $this->play(fn (Player $player) => $game->remove($player, $target));
+        }
     }
 
     public function tick(Game $game): void
@@ -90,11 +123,11 @@ new class extends Component
 
     public function rendering(): void
     {
-        $stage = "{$this->room->phase->value}-{$this->room->current_round}";
+        $stage = "{$this->room->game}-{$this->room->phase->value}-{$this->room->current_round}";
 
         if ($stage !== $this->stage) {
             $this->stage = $stage;
-            $this->reset('answer', 'position');
+            $this->reset('answer', 'position', 'taggedPosition', 'taggedPlayerId');
             $this->resetErrorBag();
         }
     }
@@ -108,6 +141,8 @@ new class extends Component
             if ($this->player !== null) {
                 $move($this->player);
             }
+        } catch (AuthorizationException) {
+            // The host came back a moment ago. The fresh screen shows who it is now.
         } finally {
             unset($this->room, $this->player);
         }
@@ -135,8 +170,13 @@ new class extends Component
             wire:key="seat-{{ $player->id }}"
             x-data="room('{{ $room->channel }}')"
             data-stage="{{ $stage }}"
-            @if ($room->phase !== Phase::Finished) wire:poll.20s="tick" @endif
+            data-seated="{{ $room->seatedPlayers()->count() }}"
+            wire:poll.20s="tick"
+            x-on:visibilitychange.document="document.hidden || $wire.tick()"
+            x-on:online.window="$wire.tick()"
         >
+            <p wire:offline role="status" class="sticky top-0 z-10 w-full bg-ink px-6 py-2 text-base font-bold text-mist">{{ __('No connection. Your seat is kept.') }}</p>
+
             <div wire:key="screen-{{ $stage }}-{{ $isReady ? 'ready' : 'open' }}" x-init="arrive($el)">
                 @include("game.{$room->phase->value}")
             </div>
