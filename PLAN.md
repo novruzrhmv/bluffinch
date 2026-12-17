@@ -78,9 +78,9 @@ is fun or needs a cap.
 |---|---|
 | Fake equals the truth or another player's fake | Rejected with one neutral message, so it does not confirm the truth |
 | Player runs out of time | No fake that round, but they can still pick |
-| Too few answers | Fill with the question's stored decoys |
+| Too few answers | Fill up to 4 with the question's 2 stored decoys |
 | Connection drops | Seat and score stay. After 45 s unseen, the round stops waiting for them |
-| Host leaves | Game continues; the longest-seated player becomes host |
+| Host leaves or drops | Game continues; the longest-seated connected player is host. A dropped host gets it back on return |
 | Join after start | Not allowed in version 1 |
 | Public game finds too few players | After 60 s, offer an invite link or keep waiting |
 
@@ -120,19 +120,20 @@ reach the browser before the reveal.
 
 **Safe under simultaneous actions**
 
-- Phase changes are conditional updates ("set to pick where phase is still write"), so a round cannot advance or
-  score twice.
-- Taking a seat is a conditional increment ("where seats taken is under 12"), so two people cannot take the last seat.
+- Every move in a room first writes to that room's row, so moves queue up. A round cannot advance or score twice, and
+  two people cannot take the last seat. This works the same on SQLite, MySQL and PostgreSQL.
+- Answers are picked by their place in the shuffled list, never by database id. The truth is stored first, so its id
+  would give it away.
 
 | Table | Holds |
 |---|---|
 | `questions` | pack, language, prompt, answer, accepted aliases, decoys, source URL |
-| `rooms` | code, channel ID, public or private, language, pack, round count, host, seats taken, phase, phase end time |
-| `players` | room, nickname, bird, score, last seen |
+| `rooms` | code, channel ID, public or private (phase 4), language, pack, round count, current round, phase, phase end time |
+| `players` | room, nickname, bird, score, last seen, left at |
 | `rounds` | room, number, question |
 | `answers` | round, author (empty for truth and decoys), text, normalized text, is truth, position |
 | `picks` | round, player, picked answer, tagged answer, tagged player |
-| `reports` | room, reporter, reported player, answer |
+| `reports` (phase 4) | room, reporter, reported player, answer |
 
 Unique indexes: `answers (round, normalized text)` blocks duplicates of the truth and other fakes,
 `picks (round, player)` blocks double voting, `reports (room, reporter, reported)` blocks report spam.
@@ -158,7 +159,7 @@ Unique indexes: `answers (round, normalized text)` blocks duplicates of the trut
 - No chat. Nicknames and fake answers are the only free text, both length-limited and escaped.
 - Blocked-word list for English and Azerbaijani, applied to both.
 - Report button on every player and answer, plus a simple page where you review reports.
-- Rate limits on room codes, joining and room creation. Rooms are deleted after 24 hours; reported text is kept for review.
+- Rate limits on room codes, joining, room creation and rejected answers. Rooms are deleted after 24 hours; reported text is kept for review.
 - Limit: without accounts, a banned person can return in a new browser.
 
 ## 5. Build phases
@@ -169,13 +170,14 @@ Each phase ends with something we can check. We do not start the next until it p
 Install Livewire, Reverb and its browser client, set the app name, replace the welcome page, add both language files.
 **Done when:** home page loads in both languages, a test push reaches two browsers, and the test suite passes.
 
-### Phase 1: Game rules, no interface
+### Phase 1: Game rules, no interface (done)
 Tables, models, factories, phase changes, scoring.
 **Done when:** tests play full 3-player and 12-player games and cover every scoring row and edge case that applies to
 private rooms, including a double advance and a race for the last seat.
 
 ### Phase 2: Playable but plain
 Create, join, lobby, round selection, write, pick, reveal, final scores. 12 checked sample questions per language.
+Limits on creating rooms, trying room codes and trying answers, so nobody can guess a code or probe for the truth.
 **Done when:** three browser sessions finish a game in each language, and the page never leaks the truth early.
 
 ### Phase 3: Complete private game

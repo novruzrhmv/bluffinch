@@ -10,5 +10,21 @@
     "Rooms are not open yet.": "Otaqlar hələ açıq deyil.",
     "Start a room": "Otaq aç",
     "Suddenly an expert": "Birdən ekspert olub",
-    "Your friends are lying.": "Dostların yalan danışır."
+    "Your friends are lying.": "Dostların yalan danışır.",
+    "Enter a nickname.": "Ləqəbini yaz.",
+    "Keep it to :max characters.": "Ən çoxu :max simvol yaz.",
+    "This game has already started.": "Bu oyun artıq başlayıb.",
+    "This room is full.": "Bu otaq doludur.",
+    "Someone here already has that name.": "Bu ad artıq tutulub.",
+    "You need at least :count players.": "Ən azı :count oyunçu lazımdır.",
+    "This pack has too few questions.": "Bu paketdə kifayət qədər sual yoxdur.",
+    "Write an answer first.": "Əvvəlcə cavab yaz.",
+    "Time is up.": "Vaxt bitdi.",
+    "You have already answered.": "Artıq cavab vermisən.",
+    "Too close to another answer. Try something else.": "Başqa cavaba çox oxşayır. Başqa şey yaz.",
+    "You have already picked.": "Artıq seçim etmisən.",
+    "Pick one of the answers.": "Cavablardan birini seç.",
+    "You cannot pick your own answer.": "Öz cavabını seçə bilməzsən.",
+    "Guess another player for an answer that is not yours.": "Sənin olmayan cavab üçün başqa oyunçunu təxmin et.",
+    "You are no longer in this game.": "Artıq bu oyunda deyilsən."
 }
