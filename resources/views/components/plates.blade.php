@@ -1,7 +1,8 @@
-@props(['top', 'drawing' => false])
+@props(['top', 'drawing' => false, 'pinned' => false])
 
 <div {{ $attributes->class('flex min-h-dvh flex-col lg:grid lg:grid-cols-[7fr_5fr]') }}>
-    <div @class(['flex flex-col lg:sticky lg:top-0 lg:h-dvh', 'grow' => $drawing])>
+    {{-- A pinned plate stays in view on phones while the list on the sun plate scrolls under it. --}}
+    <div @class(['flex flex-col lg:sticky lg:top-0 lg:h-dvh', 'grow' => $drawing, 'sticky top-0 z-10 h-[min(50dvh,4.5rem+(100vw-3rem)*5/7)] bg-lagoon' => $pinned])>
         {{ $top }}
     </div>
 

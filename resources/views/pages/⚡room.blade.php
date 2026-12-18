@@ -182,7 +182,7 @@ new class extends Component
             data-stage="{{ $stage }}"
             data-seated="{{ $room->seatedPlayers()->count() }}"
             wire:poll.20s="tick"
-            x-on:visibilitychange.document="document.hidden || $wire.tick()"
+            x-on:visibilitychange.document="document.hidden || ($wire.tick(), stayAwake())"
             x-on:online.window="$wire.tick()"
         >
             <p wire:offline role="status" class="sticky top-0 z-10 w-full bg-ink px-6 py-2 text-base font-bold text-mist">{{ __('No connection. Your seat is kept.') }}</p>

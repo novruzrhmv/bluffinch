@@ -276,6 +276,15 @@ A plain number at the top right of the lagoon plate, 2.25rem and 900, with even-
 - **Fake:** The answer in 900, then short sentences: the author, who fell for it, who caught the author, and who was blamed by mistake.
 - **Truth:** The same, on an ink block with sun text. It is the only filled block on the screen.
 - **Following along:** Each step scrolls itself into view, because a full room needs two screens.
+- **Stage:** The lagoon plate above the list shows the same step as a field plate, on the same clock. A fake shows its author's bird large on the right, facing the answer, and the birds it fooled small on the left, each group with a pointer line to a label. The truth shows the prompt with the answer underlined in sun and the birds that found it. Fakes that fooled nobody share one plate. A fake planted by the game has no author bird. On phones the plate stays pinned at the top while the list scrolls under it. The stage is hidden from screen readers, because the list says the same.
+
+### Player Portraits
+
+Twelve busts, one per bird a player can be given, drawn on a 64-unit square by the Cut Shape Rule. Each faces right and stands on the bottom edge, so a row of them reads as a flock.
+
+- **Where:** Beside the name in the seats list and score rows, large on the reveal stage, and standing on the final plate for each winner.
+- **On sun:** A portrait sits on a small lagoon tile, so coral and sun feathers keep their contrast.
+- **Description:** Portraits are decoration. The bird's name is written next to the player's name.
 
 ### Score Rows
 
@@ -300,11 +309,23 @@ The signature of the system: a drawing with short labels and pointer lines that 
 - **Description:** The drawing has one translated title for screen readers, and the labels are readable text.
 - **Motion:** The liar's pupil rests at the back of the eye and slides toward the beak and back, once every 7 seconds after a short delay. It is small, it happens inside the drawing, and it is absent when the player prefers reduced motion.
 
-The plan for the reveal uses pointer lines in the same way. Keep the form for pointing at something real on screen, not as ornament.
+The reveal stage uses pointer lines in the same way. Keep the form for pointing at something real on screen, not as ornament.
+
+### Sound
+
+Off until the player turns it on, because a phone at a party should not make noise uninvited. The choice is kept on that phone.
+
+- **Switch:** A "Sound" option styled like the language switch, announced as pressed when on. It sits in the header of game screens and in the round row of question screens. Pages outside a room have no switch, because they make no sound.
+- **Moments:** A new question, the start of picking, each fake on the reveal, a rising three-note phrase for the truth, a short tick in each of the last five seconds of a countdown, and a phrase at the end of a game.
+- **Making it:** Short triangle-wave notes made in the browser, so the game ships no audio files. A phone that reconnects mid-reveal stays quiet about steps it missed.
+
+### Install
+
+The game can be added to the home screen. The icon is the finch from the home plate, cropped to its head on lagoon, with a version padded for round masks. Without a connection a page shows a short notice in both languages and reloads by itself when the phone is back online. The screen stays awake while a player sits in a room, where the phone supports it.
 
 ### Motion
 
-One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) starts fast and settles softly. It drives the button press, the language switch, the pupil and the reveal. Movement, including smooth scrolling, is written only for players who have not asked for reduced motion. The reveal is a 300ms fade, so it stays for everyone.
+One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) starts fast and settles softly. It drives the button press, the language switch, the pupil and the reveal. Movement, including smooth scrolling, is written only for players who have not asked for reduced motion. The reveal is a 300ms fade, so it stays for everyone. On the reveal stage the birds rise from the bottom edge and the pointer lines draw themselves, only with motion allowed; the plates themselves fade for everyone.
 
 ## Do's and Don'ts
 

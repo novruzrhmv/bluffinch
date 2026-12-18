@@ -6,6 +6,10 @@
         <meta name="theme-color" content="#0f6b66">
         <meta name="description" content="{{ __('A party game of strange facts and convincing lies, for 3 to 12 players.') }}">
         <title>{{ config('app.name') }}</title>
+        <link rel="manifest" href="/manifest.webmanifest">
+        <link rel="icon" href="/favicon.ico" sizes="48x48">
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png">
         @fonts
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
@@ -18,6 +22,7 @@
         FORM: Bird identification plate, position 4 of 7, seed 79359bc6.
         FINISH: reviewed with verdict "ship", system recorded in DESIGN.md
         --}}
+        <x-bird-sprite />
         {{ $slot }}
     </body>
 </html>

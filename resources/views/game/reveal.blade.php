@@ -8,14 +8,16 @@
     // Elapsed time keeps a phone that reconnects in step with the others.
     $elapsed = $round->revealSeconds() - $milliseconds / 1000;
     $delay = fn (int $step) => round($step * Round::REVEAL_STEP_SECONDS - $elapsed, 1).'s';
+    [$before, $after] = explode('____', $round->question->prompt);
 @endphp
 
-<x-plates x-on:animationstart="$event.target.scrollIntoView({ block: 'nearest' })">
+<x-plates pinned x-on:animationstart="revealed($event)">
     <x-slot:top>
         @include('game.question')
     </x-slot:top>
 
     <h1 tabindex="-1" class="text-2xl title">{{ __('Who fooled whom') }}</h1>
+    <p class="mt-1 text-base" lang="{{ $room->locale }}">{{ $before }}<span class="inline-block w-[3ch] border-b-2 border-ink"><span class="sr-only" lang="{{ app()->getLocale() }}">{{ __('blank') }}</span></span>{{ $after }}</p>
 
     <ol wire:ignore class="mt-3 grid gap-4">
         @foreach ($steps as $step => $answers)
@@ -25,7 +27,7 @@
                     [$rightTags, $wrongTags] = $answer->tags->partition(fn (Pick $tag) => $tag->tagged_player_id === $answer->player_id);
                 @endphp
 
-                <li wire:key="revealed-{{ $answer->position }}" @class(['reveal-step scroll-mb-6 leading-tight', 'rounded-lg bg-ink px-4 py-3 text-sun' => $answer->is_truth]) style="animation-delay: {{ $delay($step) }}">
+                <li wire:key="revealed-{{ $answer->position }}" data-answer="{{ $answer->is_truth ? 'truth' : 'fake' }}" @class(['reveal-step scroll-mb-6 leading-tight', 'rounded-lg bg-ink px-4 py-3 text-sun' => $answer->is_truth]) style="animation-delay: {{ $delay($step) }}">
                     <p class="text-xl font-black break-words" lang="{{ $room->locale }}">{{ $answer->shown($room->locale) }}</p>
                     <p class="text-base">
                         @if ($answer->is_truth)

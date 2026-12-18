@@ -122,5 +122,12 @@
     "Reported by :count, :date.": "Şikayət sayı: :count, :date.",
     "Delete the reports about :name?": ":name haqqında şikayətlər silinsin?",
     "Done, delete": "Oxundu, sil",
-    "Nothing to read.": "Oxunmamış şikayət yoxdur."
+    "Nothing to read.": "Oxunmamış şikayət yoxdur.",
+    "Nobody found it": "Heç kim tapmadı",
+    ":count found it": ":count nəfər tapdı",
+    ":name wrote it": ":name yazıb",
+    "Fooled :count": ":count nəfəri aldatdı",
+    "Fooled nobody": "Heç kim aldanmadı",
+    "The rest of the fakes": "Qalan yalanlar",
+    "Sound": "Səs"
 }

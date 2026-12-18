@@ -256,6 +256,19 @@ it('clears old choices on a phone that slept through a whole game', function () 
     $phone->call('tick')->assertSee('Which one is true?')->assertSet('position', null)->assertSet('taggedPlayerId', null);
 });
 
+describe('the reveal stage', function () {
+    it('points at who wrote each fake and how many fell for it, then at who found the truth', function () {
+        $players = startGame(3);
+        [$ann, $ben, $cem] = $players->all();
+        $players->each(fn (Player $player, int $index) => app(Game::class)->write($player, "fake {$index}"));
+        app(Game::class)->pick($ben, positionOf($ann->room, 'fake 0'));
+        app(Game::class)->pick($cem, positionOf($ann->room, 'fake 0'));
+        endPhase($ann);
+
+        phoneOf($ann)->assertSeeInOrder(['Player 1 wrote it', 'Fooled 2', 'Fooled nobody', 'Nobody found it']);
+    });
+});
+
 describe('secrets', function () {
     it('never sends the truth while players write', function () {
         $ben = startGame(3)[1];

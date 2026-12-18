@@ -6,7 +6,7 @@
 
 <x-plates>
     <x-slot:top>
-        <x-site-header />
+        <x-site-header sound />
 
         <div class="px-[max(1.5rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-6 pb-7 short:pt-3 short:pb-5 lg:my-auto lg:px-10">
             <h1 class="font-bold">{{ __('Room code') }}</h1>

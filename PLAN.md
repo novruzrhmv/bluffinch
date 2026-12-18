@@ -216,6 +216,8 @@ local databases also load drafts, so they can be playtested first. Progress: 42 
 Bird characters, reveal animation with pointer lines, sound effects with mute, reduced-motion support, install and offline page.
 **Done when:** it is comfortable one-handed on a small phone with 12 answers, passes contrast and keyboard checks, and
 installs on a real Android phone and iPhone.
+Progress: everything is built and checked in a desktop browser at phone sizes. Left: installing on a real Android phone
+and iPhone.
 
 ### Phase 7: Launch
 Load test, production database, hosting with HTTPS and Reverb, error tracking, privacy page and terms.

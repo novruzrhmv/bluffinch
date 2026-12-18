@@ -87,9 +87,54 @@
     }
 }
 
+/* Each plate of the reveal stage shows from its step until the next one. The last one stays. */
+.stage-plate {
+    animation:
+        appear 300ms var(--ease-settle) var(--at) both,
+        vanish 300ms var(--ease-settle) var(--until) forwards;
+
+    &:last-child {
+        animation: appear 300ms var(--ease-settle) var(--at) both;
+    }
+}
+
 @media (prefers-reduced-motion: no-preference) {
     .liar-pupil {
         animation: steal-a-glance 7s var(--ease-settle) 1.4s infinite;
+    }
+
+    /* The liar rises from the edge, the birds it fooled follow, then the lines point them out. */
+    .stage-rise {
+        transform-box: fill-box;
+        animation: rise 600ms var(--ease-settle) calc(var(--at) + 100ms) both;
+    }
+
+    .stage-flock {
+        animation-delay: calc(var(--at) + 350ms);
+    }
+
+    .stage-line {
+        stroke-dasharray: 1;
+        animation: draw 400ms var(--ease-settle) calc(var(--at) + 800ms) both;
+    }
+}
+
+@keyframes rise {
+    from {
+        transform: translateY(100%);
+    }
+}
+
+@keyframes draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes vanish {
+    to {
+        opacity: 0;
+        visibility: hidden;
     }
 }
 

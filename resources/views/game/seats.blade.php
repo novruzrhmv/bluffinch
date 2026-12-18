@@ -4,9 +4,12 @@
 
 <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
     @foreach ($players as $seated)
-        <li wire:key="player-{{ $seated->id }}" class="min-w-0 leading-tight">
-            <p class="truncate text-xl font-bold">{{ $seated->nickname }}</p>
-            <p class="text-base">{{ $seated->bird->label() }}@if ($seated->is($player)), {{ __('you') }}@elseif ($seated->is($host)), {{ __('host') }}@endif</p>
+        <li wire:key="player-{{ $seated->id }}" class="flex min-w-0 items-center gap-2.5 leading-tight">
+            <x-bird :bird="$seated->bird" class="size-11 bg-lagoon" />
+            <div class="min-w-0">
+                <p class="truncate text-xl font-bold">{{ $seated->nickname }}</p>
+                <p class="text-base">{{ $seated->bird->label() }}@if ($seated->is($player)), {{ __('you') }}@elseif ($seated->is($host)), {{ __('host') }}@endif</p>
+            </div>
         </li>
     @endforeach
 </ul>
