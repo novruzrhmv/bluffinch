@@ -112,7 +112,9 @@ Measured on this machine with a 12-player room, 13 answers, one PHP process and 
 
 ## 4. Technical design
 
-Laravel 13, Livewire 4, Reverb, Tailwind 4, Pest. SQLite locally, MySQL or PostgreSQL in production.
+Laravel 13, Livewire 4, Reverb, Tailwind 4, Pest. SQLite locally and in production: on one server it needs no
+database server and a backup is one file. It waits up to 5 s for a lock and uses WAL, which the load test showed it
+needs. Moving to MySQL or PostgreSQL later is a settings change; the queries work on all three.
 
 **The server owns the game.** Phones only show state and send actions. The truth and the authors never
 reach the browser before the reveal.
@@ -221,9 +223,11 @@ and iPhone.
 
 ### Phase 7: Launch
 Load test, production database, hosting with HTTPS and Reverb, error tracking, privacy page and terms.
-The privacy page needs a rule for how long reports are kept; today they stay until a reviewer deletes them.
-Set the trusted proxies, otherwise every visitor shares one address and the limits on rooms and codes hit everyone at once.
-**Done when:** the load test reaches the number of rooms we choose, and a game between phones on different networks
+Unreviewed reports are deleted after 30 days, and the privacy page says so.
+Behind nginx and PHP on one server PHP sees each visitor's own address, so no trusted proxies are set. A CDN or load
+balancer in front would need them, otherwise every visitor shares one address and the room limits hit everyone at once.
+`deploy/` holds the server setup and its guide; `tests/Load/load-test.mjs` plays 20 rooms of 12 phones.
+**Done when:** the load test reaches 20 rooms at once, and a game between phones on different networks
 finishes on the live URL.
 
 ## 6. Not in version 1
@@ -243,7 +247,10 @@ push notifications.
 | Look | Field guide, set in Alegreya Sans, which has every Azerbaijani letter | Yours, chosen from five sketches |
 | Name | Bluffinch. Quick web search found no game with it; trademark and domain not checked | Yours, check trademark and domain before launch |
 | Minimum age for public games | 16, one number in `Game::PUBLIC_MIN_AGE` | My default, covers the highest EU age for consent. Yours to confirm |
-| Hosting | Must support a long-running Reverb server | Open until phase 7 |
+| Hosting | One Ubuntu server you run: nginx, PHP-FPM, Reverb under Supervisor, cron | Yours |
+| Error tracking | Log files only, kept 14 days | Yours |
+| Reports | Deleted after 30 days if nobody reviews them | Yours |
+| Load target | 20 rooms of 12 at once | Yours |
 
 ## 8. Risks
 

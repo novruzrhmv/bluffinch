@@ -87,6 +87,11 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    // Named on the privacy and terms pages as who runs the game and how to reach them.
+    'operator' => env('APP_OPERATOR'),
+
+    'contact_email' => env('APP_CONTACT_EMAIL'),
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*

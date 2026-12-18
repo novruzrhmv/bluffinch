@@ -14,5 +14,7 @@
             <a href="{{ route('join') }}" class="btn">{{ __('Enter a code') }}</a>
             <a href="{{ route('play') }}" class="btn">{{ __('Play now') }}</a>
         </div>
+
+        <p class="mt-4 flex gap-6 short:mt-2"><a href="{{ route('privacy') }}" class="quiet-btn">{{ __('Privacy') }}</a><a href="{{ route('terms') }}" class="quiet-btn">{{ __('Terms') }}</a></p>
     </x-plates>
 </x-layouts::app>

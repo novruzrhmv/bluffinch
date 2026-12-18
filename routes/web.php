@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
 Route::view('/', 'home')->name('home');
+Route::view('/privacy', 'privacy')->name('privacy');
+Route::view('/terms', 'terms')->name('terms');
 Route::livewire('/start', 'pages::start')->name('start');
 Route::livewire('/join', 'pages::join')->name('join');
 Route::livewire('/play', 'pages::play')->name('play');

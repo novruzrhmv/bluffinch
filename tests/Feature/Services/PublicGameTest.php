@@ -129,6 +129,18 @@ describe('finding a game', function () {
         expect(Room::query()->pluck('locale')->all())->toBe(['az'])
             ->and(Report::query()->sole()->nickname)->toBe('Player 3');
     });
+
+    it('deletes reports nobody reviewed within the days the privacy page promises', function () {
+        [$ann, $ben, $cem] = seatStrangers(3);
+        app(Game::class)->report($ann, $cem);
+        travel(Report::KEPT_DAYS - 1)->days();
+        app(Game::class)->report($ben, $cem);
+
+        travel(1)->days();
+        artisan('model:prune')->assertSuccessful();
+
+        expect(Report::query()->sole()->reporter_id)->toBe($ben->id);
+    });
 });
 
 describe('a game without a host', function () {

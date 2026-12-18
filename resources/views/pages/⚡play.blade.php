@@ -67,5 +67,7 @@ new class extends Component
                 <x-field-error for="start" />
             </div>
         </form>
+
+        <p class="mt-4 flex gap-6 short:mt-2"><a href="{{ route('privacy') }}" class="quiet-btn">{{ __('Privacy') }}</a><a href="{{ route('terms') }}" class="quiet-btn">{{ __('Terms') }}</a></p>
     </x-plates>
 </div>

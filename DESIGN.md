@@ -286,6 +286,10 @@ Twelve busts, one per bird a player can be given, drawn on a 64-unit square by t
 - **On sun:** A portrait sits on a small lagoon tile, so coral and sun feathers keep their contrast.
 - **Description:** Portraits are decoration. The bird's name is written next to the player's name.
 
+### Reading Pages
+
+Privacy and terms use the plain page: title on lagoon, text on sun in short sections with bold headings and plain bullets, and a quiet link back to the game. They are linked as two quiet links under the actions on the home and Play now pages.
+
 ### Score Rows
 
 Name to the left, total to the right in 900 with even-width digits, points from this round as a small "+7" after the name. The player's own name is in 900. No dividers, medals or bars.
