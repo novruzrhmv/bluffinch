@@ -208,6 +208,8 @@ languages never mix.
 ### Phase 5: Questions
 120 original questions per language, 240 in total, in 4 packs: Odd Laws, Animal Oddities, Lost Words, Small Histories.
 Lost Words is written separately for each language, since wordplay does not translate. Claude drafts.
+A question reaches players only once a person sets `"approved": true` in `database/questions/{locale}.json`;
+local databases also load drafts, so they can be playtested first. Progress: 42 English drafts, 12 Azerbaijani, none approved yet.
 **Done when:** every question has a source, two decoys and human approval, with Azerbaijani read by a fluent speaker.
 
 ### Phase 6: Look, motion, sound, PWA

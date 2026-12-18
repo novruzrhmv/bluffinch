@@ -13,7 +13,8 @@
             "cuckoo clock",
             "cow bell"
         ],
-        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212"
+        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212",
+        "approved": false
     },
     {
         "pack": "odd_laws",
@@ -28,7 +29,8 @@
             "cheese",
             "umbrellas"
         ],
-        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32"
+        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32",
+        "approved": false
     },
     {
         "pack": "odd_laws",
@@ -47,7 +49,194 @@
             "hot air balloons",
             "pigeons"
         ],
-        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos"
+        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "An 1847 British law punished shaking rugs in the street, except ____ shaken before 8am.",
+        "answer": "doormats",
+        "aliases": [
+            "doormat",
+            "door mats",
+            "door mat",
+            "welcome mats",
+            "welcome mat",
+            "front door mats",
+            "mats"
+        ],
+        "decoys": [
+            "bath towels",
+            "bedsheets"
+        ],
+        "source_url": "https://www.legislation.gov.uk/ukpga/Vict/10-11/89/section/28",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Until 2016, a 1948 Japanese law banned ____ in nightclubs after midnight.",
+        "answer": "dancing",
+        "aliases": [
+            "dance",
+            "dances",
+            "boogying",
+            "boogieing",
+            "boogie",
+            "dancing after midnight",
+            "dancing to music"
+        ],
+        "decoys": [
+            "karaoke",
+            "whistling"
+        ],
+        "source_url": "https://www.thejournal.ie/dancing-after-midnight-japan-2167132-Jun2015/",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Since 2009, Greece has banned visitors from wearing ____ at ancient monuments like the Acropolis.",
+        "answer": "high heels",
+        "aliases": [
+            "heels",
+            "high heel",
+            "high-heels",
+            "high-heeled shoes",
+            "high heel shoes",
+            "stilettos",
+            "stilettoes",
+            "stiletto heels",
+            "stiletto",
+            "spike heels"
+        ],
+        "decoys": [
+            "baseball caps",
+            "socks with sandals"
+        ],
+        "source_url": "https://huffingtonpost.co.uk/entry/uk-holidaymakers-warned-about-footwear-fines-abroad_uk_64d227cce4b03c1d73908dc8",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Under a 2017 Sardinian law, tourists can be fined up to €3,000 for taking ____ home from the beach.",
+        "answer": "sand",
+        "aliases": [
+            "beach sand",
+            "white sand",
+            "pink sand",
+            "bags of sand",
+            "sand and shells",
+            "shells",
+            "seashells",
+            "sea shells",
+            "pebbles",
+            "stones",
+            "rocks",
+            "beach rocks"
+        ],
+        "decoys": [
+            "seawater",
+            "jellyfish"
+        ],
+        "source_url": "https://www.euronews.com/2021/06/05/tourists-fined-3-000-for-stealing-sand-shells-from-italian-beach",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "A since-repealed 1946 Western Australian law let inspectors stop cars suspected of carrying over 50 kg of ____.",
+        "answer": "potatoes",
+        "aliases": [
+            "potato",
+            "spuds",
+            "spud",
+            "taters",
+            "fresh potatoes"
+        ],
+        "decoys": [
+            "pumpkins",
+            "carrots"
+        ],
+        "source_url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_22620.htm/$FILE/Marketing%20of%20Potatoes%20Act%201946%20-%20%5B05-k0-01%5D.html",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 2005, Turkmenistan banned ____ at concerts, on TV and even at weddings.",
+        "answer": "lip-syncing",
+        "aliases": [
+            "lip-synching",
+            "lip syncing",
+            "lip synching",
+            "lipsyncing",
+            "lipsynching",
+            "lip-sync",
+            "lip sync",
+            "miming",
+            "playback",
+            "playback music",
+            "recorded music",
+            "backing tracks",
+            "singing to recordings",
+            "miming to recordings"
+        ],
+        "decoys": [
+            "air guitar",
+            "slow dancing"
+        ],
+        "source_url": "https://www.foxnews.com/story/turkmen-president-bans-lip-synching",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Until 2018, Canada's Criminal Code made it a crime to publish crime ____.",
+        "answer": "comics",
+        "aliases": [
+            "comic",
+            "comic books",
+            "comic book",
+            "crime comics",
+            "comic strips",
+            "comic magazines",
+            "graphic novels",
+            "comic-books"
+        ],
+        "decoys": [
+            "board games",
+            "radio plays"
+        ],
+        "source_url": "https://globalnews.ca/news/3506330/criminal-code-changes-illegal-comics-duel-witchfraft",
+        "approved": false
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "A Florida law says no deed or neighbourhood covenant may ban homeowners from putting up ____.",
+        "answer": "clotheslines",
+        "aliases": [
+            "clothesline",
+            "clothes lines",
+            "clothes line",
+            "washing lines",
+            "washing line",
+            "drying lines",
+            "solar panels",
+            "solar collectors",
+            "solar water heaters",
+            "wind turbines",
+            "flags",
+            "american flags",
+            "us flags",
+            "flagpoles",
+            "hurricane shutters",
+            "satellite dishes",
+            "tv antennas",
+            "ev chargers",
+            "electric car chargers"
+        ],
+        "decoys": [
+            "garden gnomes",
+            "pink flamingos"
+        ],
+        "source_url": "https://m.flsenate.gov/Statutes/163.04",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -60,7 +249,8 @@
             "walrus",
             "polar bear"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav"
+        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -74,7 +264,8 @@
             "silver",
             "pink"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Reindeer"
+        "source_url": "https://en.wikipedia.org/wiki/Reindeer",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -91,7 +282,8 @@
             "doughnuts",
             "hearts"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Wombat"
+        "source_url": "https://en.wikipedia.org/wiki/Wombat",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -106,7 +298,411 @@
             "kangaroos",
             "rabbits"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Emu_War"
+        "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Some sea otters ____ with a buddy while they sleep, which they may find comforting.",
+        "answer": "hold hands",
+        "aliases": [
+            "hold paws",
+            "holding hands",
+            "holding paws",
+            "hold each other's paws",
+            "hold each others paws",
+            "link paws",
+            "linking paws",
+            "join hands",
+            "join paws",
+            "clasp paws",
+            "clasp hands",
+            "grip paws",
+            "hand holding",
+            "paw holding",
+            "cuddle",
+            "snuggle",
+            "float together",
+            "raft up",
+            "raft together"
+        ],
+        "decoys": [
+            "sing duets",
+            "swap whiskers"
+        ],
+        "source_url": "https://seattleaquarium.org/animal/sea-otter",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Tracked common swifts stayed in the air for up to ____ without landing once.",
+        "answer": "ten months",
+        "aliases": [
+            "10 months",
+            "ten month",
+            "10 month",
+            "about ten months",
+            "about 10 months",
+            "ten straight months",
+            "10 straight months",
+            "almost a year",
+            "nearly a year",
+            "most of a year"
+        ],
+        "decoys": [
+            "three weeks",
+            "four months"
+        ],
+        "source_url": "https://www.lunduniversity.lu.se/article/watch-bird-can-stay-ten-months-air-without-landing",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "In a lab study, bumblebees kept ____ again and again just for fun, with no reward.",
+        "answer": "rolling balls",
+        "aliases": [
+            "rolling wooden balls",
+            "rolling little balls",
+            "rolling tiny balls",
+            "rolling balls around",
+            "rolling a ball",
+            "rolling the balls",
+            "ball rolling",
+            "pushing balls",
+            "pushing balls around",
+            "rolling marbles",
+            "playing with balls",
+            "playing ball",
+            "playing"
+        ],
+        "decoys": [
+            "stacking pebbles",
+            "surfing raindrops"
+        ],
+        "source_url": "https://www.qmul.ac.uk/news/latest-news/2022/se/first-ever-study-shows-bumble-bees-play.html",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Cambridge scientists trained sheep to recognise ____ from photos on a screen.",
+        "answer": "celebrity faces",
+        "aliases": [
+            "celebrities",
+            "faces of celebrities",
+            "celebrities' faces",
+            "celebrities faces",
+            "famous faces",
+            "famous people",
+            "famous people's faces",
+            "human faces",
+            "people's faces",
+            "peoples faces",
+            "faces",
+            "barack obama",
+            "obama",
+            "emma watson",
+            "jake gyllenhaal",
+            "fiona bruce",
+            "their handler",
+            "their handlers"
+        ],
+        "decoys": [
+            "famous paintings",
+            "company logos"
+        ],
+        "source_url": "https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "The saiga, a steppe antelope, has a huge floppy nose that filters out ____ in summer.",
+        "answer": "dust",
+        "aliases": [
+            "the dust",
+            "dust particles",
+            "airborne dust",
+            "summer dust",
+            "dusty air",
+            "dust storms",
+            "sand",
+            "sand and dust",
+            "dirt",
+            "grit",
+            "particles"
+        ],
+        "decoys": [
+            "mosquitoes",
+            "bad smells"
+        ],
+        "source_url": "https://ptes.org/conservation-partnership/saiga-antelope-gallery/saiga-are-distinctive-thanks-to-their-bizarre-swollen-nose-which-filters-dust-in-summer-and-warms-air-in-winter/",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "In 2007, tardigrades became the first animals known to survive exposure to ____.",
+        "answer": "outer space",
+        "aliases": [
+            "space",
+            "open space",
+            "the vacuum of space",
+            "vacuum of space",
+            "space vacuum",
+            "the space vacuum",
+            "vacuum",
+            "a vacuum",
+            "outer-space",
+            "orbit",
+            "earth orbit",
+            "low earth orbit",
+            "cosmic radiation",
+            "space radiation"
+        ],
+        "decoys": [
+            "molten lava",
+            "jet exhaust"
+        ],
+        "source_url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Hippos ooze a reddish fluid from their skin that works as both antibiotic and ____.",
+        "answer": "sunscreen",
+        "aliases": [
+            "sun screen",
+            "sun-screen",
+            "sunblock",
+            "sun block",
+            "sunblocker",
+            "sun cream",
+            "suncream",
+            "sun lotion",
+            "sun protection",
+            "uv protection",
+            "uv shield",
+            "uv blocker",
+            "uv filter"
+        ],
+        "decoys": [
+            "lip gloss",
+            "bubble bath"
+        ],
+        "source_url": "https://www.nature.com/news/2004/040524/full/news040524-7.html",
+        "approved": false
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Greenland sharks can live 272 years or more. Scientists found out by radiocarbon-dating their ____.",
+        "answer": "eye lenses",
+        "aliases": [
+            "eye lens",
+            "lenses",
+            "lens",
+            "eye lens nuclei",
+            "eye lens nucleus",
+            "lens nuclei",
+            "lens nucleus",
+            "eye lens proteins",
+            "eye proteins",
+            "the lenses of their eyes",
+            "eyes",
+            "eye",
+            "eyeballs",
+            "eye balls"
+        ],
+        "decoys": [
+            "tooth enamel",
+            "earwax"
+        ],
+        "source_url": "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
+        "approved": false
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In English dialect, a 'gongoozler' is someone who ____.",
+        "answer": "stares idly at canal boats",
+        "aliases": [
+            "watches canal boats",
+            "watches boats on a canal",
+            "watches the boats go by",
+            "stares at boats",
+            "stares at canals",
+            "stares at activity on a canal",
+            "idly watches boats",
+            "watches canal locks",
+            "stares at things for ages",
+            "stares at anything for ages",
+            "stares at anything unusual",
+            "gawps at canal boats"
+        ],
+        "decoys": [
+            "plays the gong in a brass band",
+            "hoards free hotel soaps"
+        ],
+        "source_url": "https://www.oed.com/dictionary/gongoozler_n?tab=meaning_and_use",
+        "approved": false
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Long before Harry Potter, 'dumbledore' was an English dialect word for ____.",
+        "answer": "a bumblebee",
+        "aliases": [
+            "bumblebee",
+            "a bumble bee",
+            "bumble bee",
+            "a bee",
+            "bee",
+            "a humble-bee",
+            "a big bee",
+            "a cockchafer",
+            "cockchafer",
+            "a beetle",
+            "beetle",
+            "a may bug",
+            "a maybug",
+            "a dung beetle",
+            "a dandelion"
+        ],
+        "decoys": [
+            "a door that won't shut properly",
+            "a sleepy village vicar"
+        ],
+        "source_url": "https://www.merriam-webster.com/dictionary/dumbledore",
+        "approved": false
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In old Edinburgh, people yelled 'gardyloo!' just before ____.",
+        "answer": "emptying slops out of the window",
+        "aliases": [
+            "throwing dirty water out the window",
+            "throwing dirty water out of the window",
+            "throwing slops out the window",
+            "emptying slops into the street",
+            "tipping slops out the window",
+            "pouring dirty water out the window",
+            "emptying the chamber pot out the window",
+            "emptying a chamber pot",
+            "throwing waste out the window",
+            "throwing sewage into the street",
+            "throwing dirty water into the street",
+            "chucking the toilet out the window"
+        ],
+        "decoys": [
+            "firing the one o'clock gun",
+            "kissing a stranger at midnight"
+        ],
+        "source_url": "https://dsl.ac.uk/entry/snd/gardyloo",
+        "approved": false
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In Scots, to 'hurkle-durkle' is to ____.",
+        "answer": "lie in bed when you should be up",
+        "aliases": [
+            "stay in bed when you should be up",
+            "stay in bed too long",
+            "lie in bed too long",
+            "lounge in bed",
+            "laze in bed",
+            "have a lie-in",
+            "lie in",
+            "sleep in",
+            "lounge about when you should be up",
+            "lounge about instead of getting up",
+            "stay in bed instead of getting up",
+            "refuse to get out of bed",
+            "be idle",
+            "laze about"
+        ],
+        "decoys": [
+            "stumble home from the pub",
+            "argue with a seagull"
+        ],
+        "source_url": "https://dsl.ac.uk/entry/snd/hurkle_v1_n1",
+        "approved": false
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In Scots, to 'tartle' is to ____.",
+        "answer": "hesitate before recognising someone",
+        "aliases": [
+            "hesitate when recognising someone",
+            "hesitate to recognise someone",
+            "be unsure if you recognise someone",
+            "not be sure who someone is",
+            "struggle to recognise someone",
+            "half recognise someone",
+            "fail to place a face",
+            "be unsure who someone is",
+            "forget someone's name",
+            "forget a person's name",
+            "blank on someone's name",
+            "hesitate",
+            "dither",
+            "hesitate over a deal",
+            "boggle like a horse"
+        ],
+        "decoys": [
+            "giggle at a funeral",
+            "trip over your own feet"
+        ],
+        "source_url": "https://dsl.ac.uk/entry/snd/tartle_v1_n1",
+        "approved": false
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Scots has a verb, 'jirble', meaning to ____.",
+        "answer": "spill a drink by sloshing it",
+        "aliases": [
+            "spill a drink",
+            "spill your drink",
+            "slosh a drink and spill it",
+            "slosh a drink about",
+            "slosh liquid about",
+            "spill liquid by sloshing it",
+            "spill by shaking a glass",
+            "slop a drink",
+            "slop liquid",
+            "spill a little",
+            "pour unsteadily",
+            "pour in dribs and drabs",
+            "dribble a drink",
+            "tipple",
+            "sip a drink bit by bit"
+        ],
+        "decoys": [
+            "jiggle a stuck door handle",
+            "hum with your mouth full"
+        ],
+        "source_url": "https://dsl.ac.uk/entry/snd/jirble",
+        "approved": false
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "'Pandiculation' is the proper word for ____.",
+        "answer": "stretching when sleepy or just woken",
+        "aliases": [
+            "stretching",
+            "a big stretch",
+            "stretching your limbs",
+            "stretching your body",
+            "stretching out",
+            "stretching after waking up",
+            "stretching when you wake up",
+            "stretching in the morning",
+            "stretching when tired",
+            "stretching when sleepy",
+            "stretching and yawning",
+            "yawning and stretching",
+            "stretching and stiffening"
+        ],
+        "decoys": [
+            "flipping pancakes too high",
+            "sniffing old library books"
+        ],
+        "source_url": "https://www.merriam-webster.com/medical/pandiculation",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -119,7 +715,8 @@
             "highland cow",
             "red squirrel"
         ],
-        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal"
+        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -134,7 +731,8 @@
             "whistling",
             "walking backwards"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -149,7 +747,8 @@
             "wet socks",
             "snail shells"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Knocker-up"
+        "source_url": "https://en.wikipedia.org/wiki/Knocker-up",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -165,7 +764,8 @@
             "sleeping professor",
             "parking space"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -182,6 +782,211 @@
             "giant oil barrels",
             "an old football pitch"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1"
+        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1",
+        "approved": false
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "A Byzantine chronicler wrote that the first silkworm eggs were smuggled into Byzantium inside ____.",
+        "answer": "a walking stick",
+        "aliases": [
+            "walking stick",
+            "walking-stick",
+            "a walking-stick",
+            "walking sticks",
+            "walking cane",
+            "a cane",
+            "cane",
+            "canes",
+            "hollow cane",
+            "a hollow cane",
+            "bamboo cane",
+            "bamboo canes",
+            "hollow bamboo",
+            "staff",
+            "a staff",
+            "hollow staff",
+            "stick",
+            "a stick",
+            "hollow stick",
+            "a hollow walking stick"
+        ],
+        "decoys": [
+            "his boot heels",
+            "a hollow lute"
+        ],
+        "source_url": "https://www.historians.org/resource/legendary-silk-heists/",
+        "approved": false
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Herodotus wrote that the Persians debated their most serious decisions while ____.",
+        "answer": "drunk",
+        "aliases": [
+            "while drunk",
+            "being drunk",
+            "tipsy",
+            "intoxicated",
+            "inebriated",
+            "drinking",
+            "drinking wine",
+            "wine-drunk",
+            "full of wine",
+            "hammered",
+            "sloshed",
+            "wasted",
+            "plastered",
+            "under the influence",
+            "merry"
+        ],
+        "decoys": [
+            "barefoot",
+            "blindfolded"
+        ],
+        "source_url": "https://cts.perseids.org/read/greekLit/tlg0016/tlg001/perseus-eng2/1.133.2-1.133.4",
+        "approved": false
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Marco Polo wrote of an oil spring, thought to be Baku's, whose oil was rubbed on camels to cure ____.",
+        "answer": "itch and scabs",
+        "aliases": [
+            "itch",
+            "itching",
+            "itchiness",
+            "itchy skin",
+            "scab",
+            "scabs",
+            "scabies",
+            "mange",
+            "the mange",
+            "itch or scab",
+            "itch and scab",
+            "skin disease",
+            "skin diseases",
+            "skin problems",
+            "skin conditions",
+            "rash",
+            "rashes",
+            "a rash",
+            "sores",
+            "skin sores"
+        ],
+        "decoys": [
+            "bad breath",
+            "grumpy moods"
+        ],
+        "source_url": "https://en.wikipedia.org/wiki/Petroleum_industry_in_Azerbaijan",
+        "approved": false
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Until the 1770s, people usually rubbed out their pencil mistakes using ____.",
+        "answer": "bread",
+        "aliases": [
+            "balled-up bread",
+            "balled up bread",
+            "a ball of bread",
+            "bread balls",
+            "breadcrumbs",
+            "bread crumbs",
+            "crumbs",
+            "bread dough",
+            "dough",
+            "stale bread",
+            "rolled-up bread",
+            "a bread roll",
+            "bread rolls",
+            "white bread"
+        ],
+        "decoys": [
+            "cheese",
+            "potato"
+        ],
+        "source_url": "https://www.smithsonianmag.com/smart-news/happy-159th-birthday-modern-pencil-180962656/",
+        "approved": false
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "In 18th-century Britain, you could rent ____ for an evening, just to show off at your dinner party.",
+        "answer": "a pineapple",
+        "aliases": [
+            "pineapple",
+            "pineapples",
+            "a pine",
+            "pines",
+            "ananas",
+            "pineapple fruit",
+            "exotic fruit",
+            "tropical fruit",
+            "fruit"
+        ],
+        "decoys": [
+            "a peacock",
+            "a parrot"
+        ],
+        "source_url": "https://foundlingmuseum.org.uk/?p=11279",
+        "approved": false
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "In 1913, an Ohio couple sent their baby son to his grandmother by ____, for just 15 cents.",
+        "answer": "parcel post",
+        "aliases": [
+            "post",
+            "the post",
+            "by post",
+            "mail",
+            "the mail",
+            "by mail",
+            "us mail",
+            "u.s. mail",
+            "postal service",
+            "the postal service",
+            "post office",
+            "the post office",
+            "mail service",
+            "parcel",
+            "as a parcel",
+            "package",
+            "as a package",
+            "postage"
+        ],
+        "decoys": [
+            "milk wagon",
+            "pneumatic tube"
+        ],
+        "source_url": "https://www.smithsonianmag.com/smart-news/brief-history-children-sent-through-mail-180959372/",
+        "approved": false
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Russians who paid Peter the Great's 1698 beard tax were handed ____ to prove they had paid.",
+        "answer": "a token",
+        "aliases": [
+            "token",
+            "tokens",
+            "beard token",
+            "a beard token",
+            "copper token",
+            "a copper token",
+            "silver token",
+            "a silver token",
+            "metal token",
+            "tax token",
+            "coin",
+            "a coin",
+            "a copper coin",
+            "medal",
+            "a medal",
+            "receipt",
+            "a receipt"
+        ],
+        "decoys": [
+            "a stamped comb",
+            "a beard ribbon"
+        ],
+        "source_url": "https://www.smithsonianmag.com/smart-news/why-tsar-peter-great-established-beard-tax-180964693/",
+        "approved": false
     }
 ]

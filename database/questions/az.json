@@ -13,7 +13,8 @@
             "qunduz",
             "sağsağan"
         ],
-        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212"
+        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212",
+        "approved": false
     },
     {
         "pack": "odd_laws",
@@ -29,7 +30,8 @@
             "pendir",
             "çətir"
         ],
-        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32"
+        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32",
+        "approved": false
     },
     {
         "pack": "odd_laws",
@@ -47,7 +49,8 @@
             "hava şarları",
             "göyərçinlər"
         ],
-        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos"
+        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -61,7 +64,8 @@
             "morj",
             "ağ ayı"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav"
+        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -78,7 +82,8 @@
             "gümüşü",
             "çəhrayı"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Reindeer"
+        "source_url": "https://en.wikipedia.org/wiki/Reindeer",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -94,7 +99,8 @@
             "ürək",
             "ulduz"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Wombat"
+        "source_url": "https://en.wikipedia.org/wiki/Wombat",
+        "approved": false
     },
     {
         "pack": "animal_oddities",
@@ -112,7 +118,8 @@
             "kenqurular",
             "dovşanlar"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Emu_War"
+        "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -128,7 +135,8 @@
             "dağ inəyi",
             "kürən sincab"
         ],
-        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal"
+        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -144,7 +152,8 @@
             "fit çalmaq",
             "geri-geri yerimək"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518"
+        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -159,7 +168,8 @@
             "yaş corab",
             "ilbiz qabığı"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Knocker-up"
+        "source_url": "https://en.wikipedia.org/wiki/Knocker-up",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -177,7 +187,8 @@
             "yatan professor",
             "avtomobil dayanacağı"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+        "approved": false
     },
     {
         "pack": "small_histories",
@@ -193,6 +204,7 @@
             "nəhəng neft çəlləkləri",
             "köhnə futbol meydançası"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1"
+        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1",
+        "approved": false
     }
 ]

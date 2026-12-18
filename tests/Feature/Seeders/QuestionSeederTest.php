@@ -5,6 +5,7 @@ use App\Models\Question;
 use App\Services\Game;
 use Database\Seeders\QuestionSeeder;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
+use Illuminate\Support\Facades\File;
 
 uses(LazilyRefreshDatabase::class);
 
@@ -18,6 +19,25 @@ test('every language has enough questions for the longest game, also after seedi
 
     foreach (array_keys(config('app.locales')) as $locale) {
         expect(Question::query()->where('locale', $locale)->count())->toBeGreaterThanOrEqual(Game::MAX_ROUNDS);
+    }
+});
+
+test('gives players only approved questions, while drafts can be tried locally', function () {
+    $questions = collect(array_keys(config('app.locales')))
+        ->flatMap(fn (string $locale) => File::json(database_path("questions/{$locale}.json")));
+
+    app()->detectEnvironment(fn () => 'production');
+    app(QuestionSeeder::class)->run();
+
+    expect(Question::query()->count())->toBe($questions->where('approved', true)->count())
+        ->and($questions->pluck('approved')->every(fn ($approved) => is_bool($approved)))->toBeTrue();
+});
+
+test('no language has the same prompt twice', function () {
+    foreach (array_keys(config('app.locales')) as $locale) {
+        $prompts = collect(File::json(database_path("questions/{$locale}.json")))->pluck('prompt')->map(Answer::normalize(...));
+
+        expect($prompts->duplicates()->all())->toBe([], $locale);
     }
 });
 
