@@ -247,7 +247,7 @@ push notifications.
 | Look | Field guide, set in Alegreya Sans, which has every Azerbaijani letter | Yours, chosen from five sketches |
 | Name | Bluffinch. Quick web search found no game with it; trademark and domain not checked | Yours, check trademark and domain before launch |
 | Minimum age for public games | 16, one number in `Game::PUBLIC_MIN_AGE` | My default, covers the highest EU age for consent. Yours to confirm |
-| Hosting | One Ubuntu server you run: nginx, PHP-FPM, Reverb under Supervisor, cron | Yours |
+| Hosting | The shared CentOS server behind Cloudflare, on its storage volume: nginx, a PHP-FPM pool, Reverb as a systemd service, cron. Pushes to main deploy through GitHub Actions | Yours |
 | Error tracking | Log files only, kept 14 days | Yours |
 | Reports | Deleted after 30 days if nobody reviews them | Yours |
 | Load target | 20 rooms of 12 at once | Yours |

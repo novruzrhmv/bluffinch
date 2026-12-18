@@ -1,4 +1,6 @@
 # /etc/cron.d/bluffinch
-# The scheduler deletes old rooms and reports. The backup keeps 14 daily copies of the database; copy them off the server too.
-* * * * * bluffinch cd /var/www/bluffinch && php artisan schedule:run >> /dev/null 2>&1
-30 3 * * * bluffinch cd /var/www/bluffinch && mkdir -p storage/backups && sqlite3 database/database.sqlite ".backup storage/backups/bluffinch-$(date +\%F).sqlite" && find storage/backups -name '*.sqlite' -mtime +14 -delete
+# The scheduler deletes old rooms and reports. The backup keeps 14 daily copies of the database on the volume; copy them off the server too.
+SHELL=/bin/sh
+PATH=/usr/local/bin:/usr/bin:/bin
+* * * * * bluffinch cd /usr/internet/bluffinch.yusifli.com/htdocs && php artisan schedule:run >> /dev/null 2>&1
+30 3 * * * bluffinch cd /usr/internet/bluffinch.yusifli.com && mkdir -p backups && sqlite3 htdocs/database/database.sqlite ".backup backups/bluffinch-$(date +\%F).sqlite" && find backups -name '*.sqlite' -mtime +14 -delete

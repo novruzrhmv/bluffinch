@@ -1,37 +1,46 @@
-# Running Bluffinch on your own server
+# Running Bluffinch
 
-One Ubuntu 24.04 server runs everything: nginx, PHP, the Reverb live-push server and an SQLite database file.
-A 2 GB server is the starting point for 20 rooms at once; the load test below tells you whether yours keeps up.
+Bluffinch runs on the shared CentOS server behind Cloudflare, next to the other sites, and copies their layout:
 
-## 1. Install
+- `/usr/internet/bluffinch.yusifli.com` links to `/mnt/HC_Volume_107078586/bluffinch` on the storage volume, because the
+  root disk is nearly full. It is the home of the `bluffinch` user, who owns everything in it.
+- `htdocs/` is a git checkout of `main`. The SQLite database is `htdocs/database/database.sqlite`.
+- `logs/` holds nginx's and PHP's logs, `backups/` the nightly database copies. Laravel logs to `htdocs/storage/logs`.
+- PHP runs in its own pool, Reverb on 127.0.0.1:8081 as a systemd service. Cloudflare ends HTTPS; nginx serves port 80.
 
-```sh
-sudo apt update
-sudo apt install nginx php8.3-fpm php8.3-cli php8.3-sqlite3 php8.3-mbstring php8.3-xml php8.3-curl php8.3-zip \
-    unzip git sqlite3 supervisor certbot python3-certbot-nginx
-curl -sS https://getcomposer.org/installer | sudo php -- --install-dir=/usr/local/bin --filename=composer
-curl -fsSL https://deb.nodesource.com/setup_22.x | sudo bash - && sudo apt install nodejs
-sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable
-```
+## Deploying
 
-Reverb listens on 127.0.0.1:8080 only, so that port stays closed to the outside.
-
-## 2. Code and settings
+Every push to `main` runs the tests on GitHub Actions and then `deploy/deploy.sh` on the server over SSH, as the
+`bluffinch` user. By hand, on the server:
 
 ```sh
-sudo adduser --disabled-password --gecos '' bluffinch
-sudo mkdir -p /var/www/bluffinch && sudo chown bluffinch: /var/www/bluffinch
 sudo -iu bluffinch
-git clone <your repository> /var/www/bluffinch && cd /var/www/bluffinch
-cp .env.example .env && composer install --no-dev && php artisan key:generate
+cd htdocs && ./deploy/deploy.sh
 ```
 
-Then change these lines in `.env`. Make the two Reverb values with `openssl rand -hex 16` each.
+The script stops if debug pages are on or the privacy page would name nobody. It loads newly approved questions and
+restarts Reverb. Changes to `.env` take effect on the next deploy.
+
+The workflow needs these repository secrets: `DEPLOY_SSH_KEY` (a private key whose public half is in the bluffinch user's
+`.ssh/authorized_keys`), `DEPLOY_KNOWN_HOSTS` (the server's host key line), `DEPLOY_HOST` and `DEPLOY_PORT`.
+
+## First-time setup, as root
+
+```sh
+useradd -m -d /mnt/HC_Volume_107078586/bluffinch -s /bin/bash -c "Tenant account for bluffinch.yusifli.com" bluffinch
+chmod 755 /mnt/HC_Volume_107078586/bluffinch
+ln -s /mnt/HC_Volume_107078586/bluffinch /usr/internet/bluffinch.yusifli.com
+sudo -iu bluffinch git clone https://github.com/novruzrhmv/bluffinch.git htdocs
+sudo -iu bluffinch mkdir logs
+```
+
+Then, as bluffinch, `cp .env.example .env`, set the lines below, run `composer install --no-dev` and
+`php artisan key:generate`. Make the Reverb id, key and secret with `openssl rand -hex 16` each.
 
 ```ini
 APP_ENV=production
 APP_DEBUG=false
-APP_URL=https://bluffinch.example
+APP_URL=https://bluffinch.yusifli.com
 APP_OPERATOR="Who runs the game, as the privacy page should name them"
 APP_CONTACT_EMAIL=an address you read
 
@@ -40,63 +49,52 @@ LOG_DAILY_DAYS=14
 LOG_LEVEL=warning
 SESSION_SECURE_COOKIE=true
 
+REVERB_APP_ID=<random>
 REVERB_APP_KEY=<random>
 REVERB_APP_SECRET=<random>
 REVERB_HOST=127.0.0.1
-REVERB_PORT=8080
+REVERB_PORT=8081
 REVERB_SCHEME=http
-VITE_REVERB_HOST=
+VITE_REVERB_HOST=bluffinch.yusifli.com
 VITE_REVERB_PORT=443
 VITE_REVERB_SCHEME=https
 ```
 
-The game talks to Reverb directly on the server; phones reach it through nginx on the same domain.
-The privacy page promises that logs are deleted after 14 days, so keep `LOG_DAILY_DAYS` and nginx's own log rotation
-(14 days on Ubuntu) at 14 or lower.
-
-## 3. Services
-
-Replace `bluffinch.example` in `nginx.conf` first.
+Run `./deploy/deploy.sh` once, then put the services in place, as root:
 
 ```sh
-sudo cp deploy/nginx.conf /etc/nginx/sites-available/bluffinch
-sudo ln -s /etc/nginx/sites-available/bluffinch /etc/nginx/sites-enabled/
-sudo rm /etc/nginx/sites-enabled/default
-sudo cp deploy/php-fpm.conf /etc/php/8.3/fpm/pool.d/bluffinch.conf
-sudo cp deploy/supervisor.conf /etc/supervisor/conf.d/bluffinch.conf
-sudo cp deploy/cron /etc/cron.d/bluffinch
-sudo systemctl restart php8.3-fpm && sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d bluffinch.example
+cd /usr/internet/bluffinch.yusifli.com/htdocs/deploy
+cp php-fpm.conf /etc/php-fpm.d/bluffinch.conf
+cp nginx.conf /etc/nginx/sites-available/bluffinch.yusifli.com.conf
+cp bluffinch-reverb.service /etc/systemd/system/
+cp cron /etc/cron.d/bluffinch
+cp logrotate /etc/logrotate.d/bluffinch
+php-fpm -t && nginx -t && systemctl reload php-fpm nginx
+systemctl daemon-reload && systemctl enable --now bluffinch-reverb
+sudo -iu bluffinch bash -c 'cd htdocs && php artisan reviewer:add you@example.com'   # who may open /reports
 ```
 
-## 4. Deploy
+The reloads are graceful, but they touch every site on the server: check the others still answer afterwards.
 
-As the bluffinch user, the first time and after every change:
+To take Bluffinch off the server, delete those five files, reload php-fpm and nginx, and
+`systemctl disable --now bluffinch-reverb`.
+
+## Load test
+
+From your own computer:
 
 ```sh
-bash /var/www/bluffinch/deploy/deploy.sh
-sudo supervisorctl reread && sudo supervisorctl update   # the first time only
-php artisan reviewer:add you@example.com                 # the first time only, for /reports
+node tests/Load/load-test.mjs --url=https://bluffinch.yusifli.com --ws=wss://bluffinch.yusifli.com --key=<REVERB_APP_KEY> --rooms=2 --players=10
 ```
 
-The script stops if debug pages are on or the privacy page would name nobody. It loads newly approved questions and
-restarts Reverb. Changes to `.env` take effect on the next deploy.
-
-## 5. Before launch
-
-1. Approve at least 3 English questions, deploy, and check the count the script prints.
-2. Run the load test from your own computer. It opens 20 rooms of 12 players and plays 3 rounds in each:
-   ```sh
-   node tests/Load/load-test.mjs --url=https://bluffinch.example --ws=wss://bluffinch.example --key=<REVERB_APP_KEY>
-   ```
-   It ends with PASSED when every room finished, no request failed, no connection dropped and 95% of requests took
-   under a second. One address may open 20 rooms an hour; to run it again sooner, run `php artisan cache:clear` on the server.
-3. Play one game with phones on different networks, for example one on Wi-Fi and one on mobile data.
+It ends with PASSED when every room finished, no request failed, no connection dropped and 95% of requests took under a
+second. One address may open 20 rooms an hour; to run it again sooner, run `php artisan cache:clear` on the server.
 
 ## Day to day
 
-- **Errors:** `tail -f /var/www/bluffinch/storage/logs/laravel-$(date +%F).log`. Reverb writes to `storage/logs/reverb.log`.
-- **Backups:** a copy of the database lands in `storage/backups` every night and 14 are kept. Copy them off the server.
+- **Errors:** `htdocs/storage/logs/laravel-<date>.log`. Reverb: `journalctl -u bluffinch-reverb`.
+- **Backups:** a copy of the database lands in `backups/` every night and 14 are kept. Copy them off the server too.
 - **Reports:** open `/reports` regularly. Unreviewed reports are deleted after 30 days.
-- **A CDN or load balancer in front:** every player would then share its address and the room limits would hit everyone.
-  Add `$middleware->trustProxies(at: [...its addresses...]);` in `bootstrap/app.php` first.
+- **Visitor addresses:** nginx takes each player's address from Cloudflare's header
+  (`/etc/nginx/conf.d/00-cloudflare-real-ip.conf`), so the room limits count players, not Cloudflare. Don't add
+  `trustProxies` in `bootstrap/app.php`: anyone could then claim any address.

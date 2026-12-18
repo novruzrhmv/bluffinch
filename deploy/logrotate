@@ -1,0 +1,15 @@
+# /etc/logrotate.d/bluffinch
+# The privacy page promises that logs are gone after 14 days. Laravel trims its own; this covers nginx's and PHP's.
+/usr/internet/bluffinch.yusifli.com/logs/*.log {
+    su bluffinch bluffinch
+    daily
+    rotate 13
+    missingok
+    notifempty
+    compress
+    sharedscripts
+    postrotate
+        /bin/kill -USR1 `cat /run/nginx.pid 2>/dev/null` 2>/dev/null || true
+        /bin/kill -USR1 `cat /run/php-fpm/php-fpm.pid 2>/dev/null` 2>/dev/null || true
+    endscript
+}
