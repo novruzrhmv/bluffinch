@@ -55,6 +55,19 @@ it('gives the last seat to one of four players who join at the same moment', fun
         ->and($room->players()->count())->toBe(12);
 });
 
+it('seats thirteen strangers who arrive at the same moment in one full game and one new room', function () {
+    Question::factory()->count(6)->create();
+
+    $results = playTogether($this->database, array_map(
+        fn (int $number) => ['play', 'en', "Player {$number}"],
+        range(1, 13),
+    ));
+
+    expect(array_unique($results))->toBe(['done'])
+        ->and(Room::query()->oldest('id')->withCount('players')->pluck('players_count')->all())->toBe([12, 1])
+        ->and(Room::query()->oldest('id')->pluck('phase')->all())->toBe([Phase::Writing, Phase::Lobby]);
+});
+
 it('ends a phase and scores it once when every phone reports the end at the same moment', function () {
     Question::factory()->count(3)->create();
     $game = app(Game::class);

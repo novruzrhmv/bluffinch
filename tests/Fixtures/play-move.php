@@ -20,6 +20,7 @@ if ($startsAt > microtime(true)) {
 try {
     match ($move) {
         'join' => $app->make(Game::class)->join(Room::query()->findOrFail($id), $argv[4]),
+        'play' => $app->make(Game::class)->playNow($argv[4], $id),
         'tick' => $app->make(Game::class)->tick(Player::query()->findOrFail($id)),
     };
 

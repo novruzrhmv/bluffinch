@@ -252,11 +252,19 @@ The optional second half of the picking screen: a title, one sentence with the r
 
 ### Quiet Actions
 
-Leaving and removing use a bold underlined text button (`quiet-btn`, at least 44px tall), below or apart from the main action. They ask for confirmation in the browser's own dialog. Removing opens a list first, and only the host sees it.
+Leaving and removing use a bold underlined text button (`quiet-btn`, at least 44px tall), below or apart from the main action. They ask for confirmation in the browser's own dialog. Removing opens a list first, and only the host of a private room sees it.
 
 ### Connection Notice
 
 A full-width ink strip with mist text at the top edge while the phone is offline. It says what is wrong and that the seat is kept. It disappears by itself.
+
+### Public Lobby
+
+While a public room waits, the lagoon plate says what is happening in a title, with one sentence about how many people it needs and an outline "Invite someone" button. Once the clock runs, the title gives way to a short label and the seconds left in 900, 4.5rem, 8rem on wide screens. The sun plate lists the seats like a private lobby, without a host or a start button.
+
+### Reports
+
+"Report a player" is a quiet action on every screen of a public game, the reveal included. It opens a list of the other players like "Remove a player". The confirmation says what is sent and what happens next. A reported player's row turns into a plain sentence, so nobody reports twice.
 
 ### Timer
 

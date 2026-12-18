@@ -17,21 +17,21 @@ enum Bird: string
     case Toucan = 'toucan';
     case Woodpecker = 'woodpecker';
 
-    public function label(): string
+    public function label(?string $locale = null): string
     {
         return match ($this) {
-            self::Flamingo => __('Flamingo'),
-            self::Heron => __('Heron'),
-            self::Hoopoe => __('Hoopoe'),
-            self::Kingfisher => __('Kingfisher'),
-            self::Magpie => __('Magpie'),
-            self::Owl => __('Owl'),
-            self::Peacock => __('Peacock'),
-            self::Pelican => __('Pelican'),
-            self::Puffin => __('Puffin'),
-            self::Robin => __('Robin'),
-            self::Toucan => __('Toucan'),
-            self::Woodpecker => __('Woodpecker'),
+            self::Flamingo => __('Flamingo', locale: $locale),
+            self::Heron => __('Heron', locale: $locale),
+            self::Hoopoe => __('Hoopoe', locale: $locale),
+            self::Kingfisher => __('Kingfisher', locale: $locale),
+            self::Magpie => __('Magpie', locale: $locale),
+            self::Owl => __('Owl', locale: $locale),
+            self::Peacock => __('Peacock', locale: $locale),
+            self::Pelican => __('Pelican', locale: $locale),
+            self::Puffin => __('Puffin', locale: $locale),
+            self::Robin => __('Robin', locale: $locale),
+            self::Toucan => __('Toucan', locale: $locale),
+            self::Woodpecker => __('Woodpecker', locale: $locale),
         };
     }
 }

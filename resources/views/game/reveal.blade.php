@@ -10,14 +10,14 @@
     $delay = fn (int $step) => round($step * Round::REVEAL_STEP_SECONDS - $elapsed, 1).'s';
 @endphp
 
-<x-plates wire:ignore x-on:animationstart="$event.target.scrollIntoView({ block: 'nearest' })">
+<x-plates x-on:animationstart="$event.target.scrollIntoView({ block: 'nearest' })">
     <x-slot:top>
         @include('game.question')
     </x-slot:top>
 
     <h1 tabindex="-1" class="text-2xl title">{{ __('Who fooled whom') }}</h1>
 
-    <ol class="mt-3 grid gap-4">
+    <ol wire:ignore class="mt-3 grid gap-4">
         @foreach ($steps as $step => $answers)
             @foreach ($answers as $answer)
                 @php
@@ -46,7 +46,9 @@
         @endforeach
     </ol>
 
-    <div class="reveal-step mt-7 scroll-mb-6" style="animation-delay: {{ $delay($steps->count()) }}">
+    <div wire:ignore class="reveal-step mt-7 scroll-mb-6" style="animation-delay: {{ $delay($steps->count()) }}">
         @include('game.scores', ['points' => $round->points()])
     </div>
+
+    @include('game.seat')
 </x-plates>

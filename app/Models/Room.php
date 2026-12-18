@@ -5,19 +5,24 @@ namespace App\Models;
 use App\Enums\Pack;
 use App\Enums\Phase;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\MassPrunable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Collection;
 
-#[Fillable(['code', 'channel', 'locale', 'pack', 'round_count', 'current_round', 'phase', 'phase_ends_at'])]
+#[Fillable(['code', 'channel', 'is_public', 'queue', 'locale', 'pack', 'round_count', 'current_round', 'phase', 'phase_ends_at'])]
 class Room extends Model
 {
+    use MassPrunable;
+
     /**
      * @return array<string, string>
      */
     protected function casts(): array
     {
         return [
+            'is_public' => 'boolean',
             'pack' => Pack::class,
             'phase' => Phase::class,
             'phase_ends_at' => 'datetime',
@@ -79,6 +84,14 @@ class Room extends Model
             'ready' => $this->readyPlayerIds()->intersect($seatedIds)->count(),
             'seated' => $seatedIds->count(),
         ];
+    }
+
+    /**
+     * @return Builder<static> rooms nobody has touched for a day
+     */
+    public function prunable(): Builder
+    {
+        return static::query()->where('updated_at', '<=', now()->subDay());
     }
 
     public function isTimeUp(): bool

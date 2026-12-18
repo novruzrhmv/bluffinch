@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Phase;
 use App\Models\Player;
 use App\Models\Room;
 use App\Services\Game;
@@ -116,6 +117,15 @@ new class extends Component
         }
     }
 
+    public function report(Game $game, int $playerId): void
+    {
+        $target = $this->room->seatedPlayers()->find($playerId);
+
+        if ($target !== null) {
+            $this->play(fn (Player $player) => $game->report($player, $target));
+        }
+    }
+
     public function tick(Game $game): void
     {
         $this->play(fn (Player $player) => $game->tick($player));
@@ -178,7 +188,7 @@ new class extends Component
             <p wire:offline role="status" class="sticky top-0 z-10 w-full bg-ink px-6 py-2 text-base font-bold text-mist">{{ __('No connection. Your seat is kept.') }}</p>
 
             <div wire:key="screen-{{ $stage }}-{{ $isReady ? 'ready' : 'open' }}" x-init="arrive($el)">
-                @include("game.{$room->phase->value}")
+                @include($room->is_public && $room->phase === Phase::Lobby ? 'game.queue' : "game.{$room->phase->value}")
             </div>
         </div>
     @endif

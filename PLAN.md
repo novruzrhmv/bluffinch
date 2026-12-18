@@ -39,13 +39,15 @@ what gave it away. Flat colour plates, cut-shape birds and fine pointer lines. I
 
 | | Private room | Public game |
 |---|---|---|
-| Join | 4-letter code or shared link | "Play now" button |
+| Join | 4-letter code or shared link | "Play now" button. One open room per language, so an invite link to "Play now" brings friends to the same room while it waits |
 | Rounds | Host picks 3 to 12, default 6 | Always 6 |
 | Pack | Host picks, or mixed | Mixed |
 | Language | Host picks | Matched by language |
 | Start | Host presses start | 30 s countdown once 3 players are in, at once when 12 are in |
 | Tagging | On | Off, strangers cannot guess each other's style |
-| Removing a player | Host | Reports from at least half of the other players |
+| Removing a player | Host | Reports from at least half of the other players still around, and never fewer than 2. The name is replaced by the bird's |
+| Blocked words | Off, friends know each other | On, for nicknames and answers |
+| Minimum age | None | 16, stated on the "Play now" page |
 
 **One round**
 
@@ -86,7 +88,8 @@ is fun or needs a cap.
 | Another game | Same room and code. Scores start at zero, seats of those who left are free |
 | Questions run out | Unseen ones always come first, then the ones seen least |
 | Join after start | Not allowed in version 1 |
-| Public game finds too few players | After 60 s, offer an invite link or keep waiting |
+| Public game finds too few players | The invite button shows for as long as the room waits. A phone unseen for 45 s loses its seat in the lobby |
+| Reported player in a public game | Out for the rest of that game, their seat and bird stay taken. The same browser can play the next public game |
 
 ## 3. Is Livewire fast enough?
 
@@ -132,15 +135,16 @@ reach the browser before the reveal.
 | Table | Holds |
 |---|---|
 | `questions` | pack, language, prompt, answer, accepted aliases, decoys, source URL |
-| `rooms` | code, channel ID, public or private (phase 4), language, pack, round count, current round, phase, phase end time |
+| `rooms` | code, channel ID, public or private, open public language (`queue`), language, pack, round count, current round, phase, phase end time |
 | `players` | room, nickname, bird, score, last seen, left at |
 | `rounds` | room, number, question |
 | `answers` | round, author (empty for truth and decoys), text, normalized text, is truth, position |
 | `picks` | round, player, picked answer, tagged answer, tagged player |
-| `reports` (phase 4) | room, reporter, reported player, answer |
+| `reports` | reporter, reported player, the reported nickname and all their answers in that game. Plain ids, no foreign keys, so reports outlive the rooms |
 
 Unique indexes: `answers (round, normalized text)` blocks duplicates of the truth and other fakes,
-`picks (round, player)` blocks double voting, `reports (room, reporter, reported)` blocks report spam.
+`picks (round, player)` blocks double voting, `reports (reported, reporter)` blocks report spam,
+`rooms (queue)` allows one open public room per language, so strangers can never be split or overfill a room.
 
 **Two languages**
 
@@ -161,9 +165,13 @@ Unique indexes: `answers (round, normalized text)` blocks duplicates of the trut
 **Safety with strangers**
 
 - No chat. Nicknames and fake answers are the only free text, both length-limited and escaped.
-- Blocked-word list for English and Azerbaijani, applied to both.
-- Report button on every player and answer, plus a simple page where you review reports.
-- Rate limits on room codes, joining, room creation and rejected answers. Rooms are deleted after 24 hours; reported text is kept for review.
+- Blocked-word list for English and Azerbaijani (`config/blocked_words.php`), applied to nicknames and answers in public games.
+  Matching ignores case, Azerbaijani letters, look-alike digits and spaced or stretched letters.
+- "Report a player" on every screen of a public game. The reported name and answers go to `/reports`, a page behind a
+  password made with `php artisan reviewer:add <email>`. "Done" deletes them.
+- Rate limits on room codes, public seats (60 an hour per address), room creation, the report page's password and
+  rejected answers. Rooms are deleted a day after their last move by `model:prune`, which needs the scheduler running
+  (a cron entry in production); reported text is kept until it is reviewed.
 - Limit: without accounts, a banned person can return in a new browser.
 
 ## 5. Build phases
@@ -192,7 +200,7 @@ Tagging, double last round, play again without repeated questions, reconnect, ho
 Two games, one small (4 or 5 people) and one large (10 or more). Is it funny? Are the timers right? Is a 12-answer list
 too long on a phone? Does anyone use tagging? Change the rules here, before spending effort on content and art.
 
-### Phase 4: Public matchmaking and safety
+### Phase 4: Public matchmaking and safety (done)
 "Play now", lobby countdown, blocked words, reports, review page.
 **Done when:** tests fill a room with 12 simultaneous joins without overfilling, a reported player is removed, and
 languages never mix.
@@ -209,6 +217,7 @@ installs on a real Android phone and iPhone.
 
 ### Phase 7: Launch
 Load test, production database, hosting with HTTPS and Reverb, error tracking, privacy page and terms.
+The privacy page needs a rule for how long reports are kept; today they stay until a reviewer deletes them.
 Set the trusted proxies, otherwise every visitor shares one address and the limits on rooms and codes hit everyone at once.
 **Done when:** the load test reaches the number of rooms we choose, and a game between phones on different networks
 finishes on the live URL.
@@ -229,7 +238,7 @@ push notifications.
 | Interface | Livewire with Reverb, plus Laravel Echo and Pusher JS in the browser | Approved and installed |
 | Look | Field guide, set in Alegreya Sans, which has every Azerbaijani letter | Yours, chosen from five sketches |
 | Name | Bluffinch. Quick web search found no game with it; trademark and domain not checked | Yours, check trademark and domain before launch |
-| Minimum age for public games | Not set | Open until phase 4 |
+| Minimum age for public games | 16, one number in `Game::PUBLIC_MIN_AGE` | My default, covers the highest EU age for consent. Yours to confirm |
 | Hosting | Must support a long-running Reverb server | Open until phase 7 |
 
 ## 8. Risks

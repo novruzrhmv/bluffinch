@@ -7,7 +7,9 @@ use Illuminate\Validation\Rule;
 Route::view('/', 'home')->name('home');
 Route::livewire('/start', 'pages::start')->name('start');
 Route::livewire('/join', 'pages::join')->name('join');
+Route::livewire('/play', 'pages::play')->name('play');
 Route::livewire('/r/{code}', 'pages::room')->name('room');
+Route::livewire('/reports', 'pages::reports')->middleware(['throttle:30,1', 'auth.basic'])->name('reports');
 
 Route::post('/locale', function (Request $request) {
     $validated = $request->validate([

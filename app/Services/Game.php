@@ -9,6 +9,7 @@ use App\Events\RoomMoved;
 use App\Models\Answer;
 use App\Models\Player;
 use App\Models\Question;
+use App\Models\Report;
 use App\Models\Room;
 use App\Models\Round;
 use Closure;
@@ -36,6 +37,12 @@ class Game
     public const MAX_NICKNAME_LENGTH = 16;
 
     public const MAX_ANSWER_LENGTH = 60;
+
+    public const PUBLIC_MIN_AGE = 16;
+
+    private const PUBLIC_START_SECONDS = 30;
+
+    private const MIN_REPORTS_TO_REMOVE = 2;
 
     private const MIN_ANSWERS = 4;
 
@@ -75,34 +82,46 @@ class Game
 
     public function join(Room $room, string $nickname): Player
     {
-        $nickname = Str::squish($nickname);
-
-        Validator::validate(['nickname' => $nickname], ['nickname' => ['required', 'max:'.self::MAX_NICKNAME_LENGTH]], [
-            'required' => __('Enter a nickname.'),
-            'max' => __('Keep it to :max characters.'),
-        ]);
+        $nickname = $this->validNickname($nickname);
 
         return $this->inRoom($room, function (Room $room) use ($nickname) {
-            $this->refuseIf($room->phase !== Phase::Lobby, 'nickname', __('This game has already started.'));
+            // Strangers sit down through playNow() only, which checks names and removed players.
+            throw_if($room->is_public, AuthorizationException::class);
 
-            $players = $room->players()->get();
-            $name = Answer::normalize($nickname);
-
-            $this->refuseIf($players->count() >= self::MAX_PLAYERS, 'nickname', __('This room is full.'));
-            $this->refuseIf(
-                $players->contains(fn (Player $player) => Answer::normalize($player->nickname) === $name),
-                'nickname',
-                __('Someone here already has that name.'),
-            );
-
-            $freeBirds = Arr::reject(Bird::cases(), fn (Bird $bird) => $players->contains('bird', $bird));
-
-            return $room->players()->create([
-                'nickname' => $nickname,
-                'bird' => Arr::random($freeBirds),
-                'last_seen_at' => now(),
-            ]);
+            return $this->seat($room, $nickname);
         });
+    }
+
+    /**
+     * Seats a stranger in the one open public room of this language, or opens it.
+     *
+     * @param  array<int, int>  $seatIds  seats this browser already had, so it cannot fill a game or walk back in
+     */
+    public function playNow(string $nickname, string $locale, array $seatIds = []): Player
+    {
+        Validator::validate(['locale' => $locale], ['locale' => Rule::in(array_keys(config('app.locales')))]);
+
+        $nickname = $this->validNickname($nickname);
+
+        $this->refuseIf(BlockedWords::areIn($nickname, $locale), 'nickname', __('That word is not allowed in public games.'));
+
+        do {
+            $room = Room::query()->firstOrCreate(['queue' => $locale], fn () => [
+                'code' => $this->unusedCode(),
+                'channel' => Str::random(40),
+                'is_public' => true,
+                'locale' => $locale,
+                'round_count' => self::DEFAULT_ROUNDS,
+                'phase' => Phase::Lobby,
+            ]);
+
+            // Null when the game began between finding the room and sitting down. The next room takes this player.
+            $player = $this->inRoom($room, fn (Room $room) => $room->queue === null
+                ? null
+                : $this->seatStranger($room, $nickname, $seatIds));
+        } while ($player === null);
+
+        return $player;
     }
 
     public function start(Player $player): void
@@ -116,26 +135,7 @@ class Game
                 __('You need at least :count players.', ['count' => self::MIN_PLAYERS]),
             );
 
-            $questionIds = Question::query()
-                ->where('locale', $room->locale)
-                ->when($room->pack, fn ($query, Pack $pack) => $query->where('pack', $pack))
-                // Questions this room has not seen come first. Old ones return only when those run out.
-                ->orderBy(Round::query()->selectRaw('count(*)')->whereColumn('question_id', 'questions.id')->whereBelongsTo($room))
-                ->inRandomOrder()
-                ->limit($room->round_count)
-                ->pluck('id');
-
-            $this->refuseIf($questionIds->count() < $room->round_count, 'start', __('This pack has too few questions.'));
-
-            $room->rounds()->createMany(
-                $questionIds->map(fn (int $id, int $index) => [
-                    'question_id' => $id,
-                    'game' => $room->game,
-                    'number' => $index + 1,
-                ]),
-            );
-
-            $this->beginRound($room, 1);
+            $this->beginGame($room);
         });
     }
 
@@ -147,6 +147,12 @@ class Game
             'required' => __('Write an answer first.'),
             'max' => __('Keep it to :max characters.'),
         ]);
+
+        $this->refuseIf(
+            $player->room->is_public && BlockedWords::areIn($text, $player->room->locale),
+            'answer',
+            __('That word is not allowed in public games.'),
+        );
 
         $refusals = "refused-answers:{$player->id}:{$player->room()->value('current_round')}";
 
@@ -184,7 +190,8 @@ class Game
 
             if ($taggedPosition !== null || $taggedPlayerId !== null) {
                 $this->refuseIf(
-                    $tagged === null
+                    $room->is_public
+                        || $tagged === null
                         || $tagged->player_id === $player->id
                         || $taggedPlayerId === $player->id
                         || ! $room->players()->whereKey($taggedPlayerId)->exists(),
@@ -220,6 +227,37 @@ class Game
         $this->inRoom($player->room, function (Room $room) use ($host, $player) {
             $this->allowOnlyHost($room, $host);
             $this->unseat($room, $player);
+        });
+    }
+
+    /**
+     * Strangers have no host to keep order, so enough reports take a player out.
+     */
+    public function report(Player $player, Player $reported): void
+    {
+        $this->move($player, function (Room $room, Player $player) use ($reported) {
+            throw_unless($room->is_public, AuthorizationException::class);
+
+            $seated = $room->seatedPlayers()->get();
+            $reported = $seated->except($player->id)->find($reported->id);
+
+            if ($reported === null) {
+                return;
+            }
+
+            Report::query()->firstOrCreate(['reporter_id' => $player->id, 'reported_id' => $reported->id], [
+                'nickname' => $reported->nickname,
+                'answers' => $reported->answers()->pluck('text'),
+            ]);
+
+            $others = $seated->except($reported->id);
+            $reports = Report::query()->where('reported_id', $reported->id)->whereIn('reporter_id', $others->modelKeys())->count();
+
+            if ($reports >= max(self::MIN_REPORTS_TO_REMOVE, $others->filter->isPresent()->count() / 2)) {
+                // The row stays even in a lobby, which keeps this browser out. The name goes, since it may be the problem, and
+                // the bird's name in the room's language takes its place.
+                $reported->update(['left_at' => now(), 'nickname' => $reported->bird->label($room->locale)]);
+            }
         });
     }
 
@@ -305,25 +343,106 @@ class Game
         });
     }
 
+    private function validNickname(string $nickname): string
+    {
+        $nickname = Str::squish($nickname);
+
+        Validator::validate(['nickname' => $nickname], ['nickname' => ['required', 'max:'.self::MAX_NICKNAME_LENGTH]], [
+            'required' => __('Enter a nickname.'),
+            'max' => __('Keep it to :max characters.'),
+        ]);
+
+        return $nickname;
+    }
+
+    private function seat(Room $room, string $nickname): Player
+    {
+        $this->refuseIf($room->phase !== Phase::Lobby, 'nickname', __('This game has already started.'));
+
+        $players = $room->players()->get();
+        $name = Answer::normalize($nickname);
+
+        $this->refuseIf($players->count() >= self::MAX_PLAYERS, 'nickname', __('This room is full.'));
+        $this->refuseIf(
+            $players->contains(fn (Player $player) => Answer::normalize($player->nickname) === $name),
+            'nickname',
+            __('Someone here already has that name.'),
+        );
+
+        $freeBirds = Arr::reject(Bird::cases(), fn (Bird $bird) => $players->contains('bird', $bird));
+
+        return $room->players()->create([
+            'nickname' => $nickname,
+            'bird' => Arr::random($freeBirds),
+            'last_seen_at' => now(),
+        ]);
+    }
+
+    /**
+     * @param  array<int, int>  $seatIds
+     */
+    private function seatStranger(Room $room, string $nickname, array $seatIds): Player
+    {
+        $this->dropAbsent($room);
+
+        $player = $room->players()->whereKey($seatIds)->first();
+
+        $this->refuseIf(
+            $player?->left_at !== null,
+            'nickname',
+            __('Other players removed you from this game. Try again when the next one opens.'),
+        );
+
+        $player ??= $this->seat($room, $nickname);
+        $this->advanceIfReady($room);
+
+        return $player;
+    }
+
+    private function dropAbsent(Room $room): void
+    {
+        $room->seatedPlayers()->get()->reject->isPresent()->each->delete();
+    }
+
+    /**
+     * Nobody starts a public game by hand, so its lobby keeps its own clock.
+     */
+    private function keepLobbyClock(Room $room): void
+    {
+        $this->dropAbsent($room);
+
+        // Removed players still take up a bird, so they count as filling the room but not as someone to play with.
+        $isFull = $room->players()->count() >= self::MAX_PLAYERS;
+
+        $room->update([
+            'queue' => $isFull ? null : $room->queue,
+            'phase_ends_at' => match (true) {
+                $room->seatedPlayers()->count() < self::MIN_PLAYERS => null,
+                $isFull => now(),
+                default => $room->phase_ends_at ?? now()->addSeconds(self::PUBLIC_START_SECONDS),
+            },
+        ]);
+    }
+
     private function unseat(Room $room, Player $player): void
     {
-        if ($room->phase === Phase::Lobby) {
-            $player->delete();
+        $room->phase === Phase::Lobby ? $player->delete() : $player->update(['left_at' => now()]);
 
-            return;
-        }
-
-        $player->update(['left_at' => now()]);
         $this->advanceIfReady($room);
     }
 
     private function advanceIfReady(Room $room): void
     {
+        if ($room->is_public && $room->phase === Phase::Lobby) {
+            $this->keepLobbyClock($room);
+        }
+
         if (! $room->isTimeUp() && ! $this->isEveryoneDone($room)) {
             return;
         }
 
         match ($room->phase) {
+            Phase::Lobby => $this->beginGame($room),
             Phase::Writing => $this->beginPicking($room),
             Phase::Picking => $this->beginReveal($room),
             Phase::Reveal => $room->current_round < $room->round_count
@@ -337,6 +456,31 @@ class Game
         $presentIds = $room->seatedPlayers()->get()->filter->isPresent()->modelKeys();
 
         return $presentIds !== [] && $room->readyPlayerIds()->intersect($presentIds)->count() === count($presentIds);
+    }
+
+    private function beginGame(Room $room): void
+    {
+        $questionIds = Question::query()
+            ->where('locale', $room->locale)
+            ->when($room->pack, fn ($query, Pack $pack) => $query->where('pack', $pack))
+            // Questions this room has not seen come first. Old ones return only when those run out.
+            ->orderBy(Round::query()->selectRaw('count(*)')->whereColumn('question_id', 'questions.id')->whereBelongsTo($room))
+            ->inRandomOrder()
+            ->limit($room->round_count)
+            ->pluck('id');
+
+        $this->refuseIf($questionIds->count() < $room->round_count, 'start', __('This pack has too few questions.'));
+
+        $room->rounds()->createMany(
+            $questionIds->map(fn (int $id, int $index) => [
+                'question_id' => $id,
+                'game' => $room->game,
+                'number' => $index + 1,
+            ]),
+        );
+
+        $room->update(['queue' => null]);
+        $this->beginRound($room, 1);
     }
 
     private function beginRound(Room $room, int $number): void
@@ -392,7 +536,7 @@ class Game
 
     private function allowOnlyHost(Room $room, Player $player): void
     {
-        throw_unless($room->host()?->is($player), AuthorizationException::class);
+        throw_unless(! $room->is_public && $room->host()?->is($player), AuthorizationException::class);
     }
 
     private function refuseIf(bool $condition, string $field, string $message): void

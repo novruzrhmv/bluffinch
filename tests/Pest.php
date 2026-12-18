@@ -74,6 +74,24 @@ function startGame(int $count, int $rounds = 3, array $question = []): Collectio
     return seatPlayers($count, $rounds)->tap(fn (Collection $players) => app(Game::class)->start($players[0]));
 }
 
+/**
+ * @return Collection<int, Player>
+ */
+function seatStrangers(int $count, string $locale = 'en'): Collection
+{
+    return collect(range(1, $count))->map(fn (int $number) => app(Game::class)->playNow("Player {$number}", $locale));
+}
+
+/**
+ * @return Collection<int, Player>
+ */
+function startPublicGame(int $count): Collection
+{
+    Question::factory()->count(Game::DEFAULT_ROUNDS)->create();
+
+    return seatStrangers($count)->tap(fn (Collection $players) => $count < Game::MAX_PLAYERS && endPhase($players[0]));
+}
+
 function positionOf(Room $room, string $text): int
 {
     $answers = $room->fresh()->round()->answers();

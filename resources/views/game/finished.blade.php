@@ -13,7 +13,9 @@
 
     @include('game.scores', ['points' => []])
 
-    @if ($room->host()->is($player))
+    @if ($room->is_public)
+        <a href="{{ route('play', ['locale' => $room->locale]) }}" class="btn btn-primary mt-7">{{ __('Play again') }}</a>
+    @elseif ($room->host()->is($player))
         <button type="button" wire:click="playAgain" class="btn btn-primary mt-7 w-full">{{ __('Play again') }}</button>
     @else
         <p class="mt-7 text-xl font-bold">{{ __('Waiting for :name to start another game.', ['name' => $room->host()->nickname]) }}</p>
