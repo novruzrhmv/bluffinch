@@ -9,6 +9,9 @@ new class extends Component
 {
     private const ROOMS_PER_HOUR = 20;
 
+    /** A full room takes about this long a round. Most rounds end sooner, once everyone is ready. */
+    public const MINUTES_PER_ROUND = 2.5;
+
     public string $nickname = '';
 
     public int $rounds = Game::DEFAULT_ROUNDS;
@@ -17,6 +20,7 @@ new class extends Component
 
     public function mount(): void
     {
+        $this->nickname = session('nickname', '');
         $this->locale = app()->getLocale();
     }
 
@@ -31,7 +35,7 @@ new class extends Component
         $player = $game->open($this->nickname, $this->locale, $this->rounds);
 
         RateLimiter::hit($opened, 3600);
-        session(["seats.{$player->room_id}" => $player->id]);
+        session(["seats.{$player->room_id}" => $player->id, 'nickname' => $player->nickname]);
 
         $this->redirectRoute('room', ['code' => $player->room->code]);
     }
@@ -42,31 +46,41 @@ new class extends Component
     <x-plates>
         <x-slot:top>
             <x-site-header />
-            <x-plate-title>{{ __('Start a room') }}</x-plate-title>
+            <x-plate-title shape="circle">{{ __('Start a room') }}</x-plate-title>
         </x-slot:top>
 
-        <form wire:submit="open" class="grid gap-5">
+        <form wire:submit="open" class="grid gap-6 short:gap-4">
             <x-nickname-field />
 
-            <div class="grid grid-cols-[1fr_2fr] gap-3">
-                <div>
-                    <label for="rounds" class="text-base font-bold">{{ __('Rounds') }}</label>
-                    <select id="rounds" wire:model="rounds" class="field mt-1">
-                        @foreach (range(Game::MIN_ROUNDS, Game::MAX_ROUNDS) as $count)
-                            <option value="{{ $count }}">{{ $count }}</option>
-                        @endforeach
-                    </select>
+            <fieldset aria-describedby="rounds-length">
+                <legend class="text-base font-semibold">{{ __('Rounds') }}</legend>
+                <div class="mt-1.5 grid grid-cols-5 gap-1.5">
+                    @foreach (range(Game::MIN_ROUNDS, Game::MAX_ROUNDS) as $count)
+                        <label wire:key="rounds-{{ $count }}" class="chip">
+                            <input type="radio" name="rounds" value="{{ $count }}" wire:model="rounds" class="sr-only">
+                            {{ $count }}
+                        </label>
+                    @endforeach
                 </div>
+                <p
+                    id="rounds-length"
+                    x-data
+                    x-text="@js(__('Up to about :minutes minutes.')).replace(':minutes', Math.ceil($wire.rounds * {{ $this::MINUTES_PER_ROUND }}))"
+                    class="mt-2 text-base"
+                >{{ __('Up to about :minutes minutes.', ['minutes' => (int) ceil($rounds * $this::MINUTES_PER_ROUND)]) }}</p>
+            </fieldset>
 
-                <div>
-                    <label for="locale" class="text-base font-bold">{{ __('Questions in') }}</label>
-                    <select id="locale" wire:model="locale" class="field mt-1">
-                        @foreach (config('app.locales') as $code => $name)
-                            <option value="{{ $code }}">{{ $name }}</option>
-                        @endforeach
-                    </select>
+            <fieldset>
+                <legend class="text-base font-semibold">{{ __('Questions in') }}</legend>
+                <div class="mt-1.5 grid grid-cols-2 gap-1.5">
+                    @foreach (config('app.locales') as $code => $name)
+                        <label wire:key="locale-{{ $code }}" class="option text-lg">
+                            <input type="radio" name="locale" value="{{ $code }}" wire:model="locale" class="sr-only">
+                            <span lang="{{ $code }}">{{ $name }}</span>
+                        </label>
+                    @endforeach
                 </div>
-            </div>
+            </fieldset>
 
             <button class="btn btn-primary">{{ __('Open the room') }}</button>
         </form>

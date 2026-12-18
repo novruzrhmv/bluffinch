@@ -93,10 +93,19 @@ describe('finding a game', function () {
         seatStrangers(2);
         travel(46)->seconds();
 
-        $ann = app(Game::class)->playNow('Player 1', 'en');
+        $cem = app(Game::class)->playNow('Cem', 'en');
 
-        expect($ann->room->fresh())->phase->toBe(Phase::Lobby)->phase_ends_at->toBeNull()
-            ->and($ann->room->players()->count())->toBe(1);
+        expect($cem->room->fresh())->phase->toBe(Phase::Lobby)->phase_ends_at->toBeNull()
+            ->and($cem->room->players()->pluck('id')->all())->toBe([$cem->id]);
+    });
+
+    it('keeps the seat of a lone player who went off to invite a friend', function () {
+        [$ann] = seatStrangers(1);
+        travel(46)->seconds();
+
+        $ben = app(Game::class)->playNow('Ben', 'en');
+
+        expect($ben->room->seatedPlayers()->pluck('id')->all())->toBe([$ann->id, $ben->id]);
     });
 
     it('gives a browser its own seat back instead of a second one', function () {

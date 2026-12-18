@@ -15,6 +15,7 @@ use Livewire\Livewire;
 
 use function Pest\Laravel\freezeSecond;
 use function Pest\Laravel\get;
+use function Pest\Laravel\travel;
 
 uses(LazilyRefreshDatabase::class);
 
@@ -96,6 +97,24 @@ describe('entering a room', function () {
             ->assertForbidden();
 
         expect($ann->room->players()->pluck('nickname')->all())->toBe(['Ann', 'Ben']);
+    });
+
+    it('counts opening the page as being seen, so a reload does not cost the seat', function () {
+        $ann = app(Game::class)->open('Ann', 'en');
+        travel(40)->seconds();
+
+        phoneOf($ann);
+        travel(10)->seconds();
+
+        expect($ann->fresh()->isPresent())->toBeTrue();
+    });
+
+    it('fills in the nickname used last time, so a second room takes one tap', function () {
+        Livewire::test('pages::start')->set('nickname', 'Ann')->call('open');
+        Livewire::test('pages::start')->assertSet('nickname', 'Ann');
+
+        $ben = app(Game::class)->open('Ben', 'en');
+        Livewire::test('pages::room', ['code' => $ben->room->code])->assertSet('nickname', 'Ann');
     });
 
     it('gives the seat back to a player who closed the page', function () {
@@ -241,6 +260,23 @@ it('takes the whole table to another game', function () {
     $bensPhone->call('tick')->assertSee('Waiting for Player 1 to start.');
 });
 
+it('gives tied players the same place, so the list never ranks one above the other', function () {
+    [$ann, $ben, $cem] = finishGame(3)->all();
+    Player::query()->whereKey([$ann->id, $ben->id])->update(['score' => 5]);
+    Player::query()->whereKey($cem->id)->update(['score' => 2]);
+
+    preg_match_all('/wire:key="score-(\d+)".*?>(\d+)<\/span>/s', phoneOf($cem)->html(), $places);
+
+    expect(array_combine($places[1], $places[2]))->toEqual([$ann->id => '1', $ben->id => '1', $cem->id => '3']);
+});
+
+it('names who is already seated, so a visitor can tell it is the right room', function () {
+    $ann = app(Game::class)->open('Ann', 'en');
+    app(Game::class)->join($ann->room, 'Ben');
+
+    Livewire::test('pages::room', ['code' => $ann->room->code])->assertSee('Already here: Ann, Ben.');
+});
+
 it('clears old choices on a phone that slept through a whole game', function () {
     [$ann, $ben] = startGame(3)->all();
     endPhase($ann);
@@ -319,13 +355,13 @@ describe('secrets', function () {
         app(Game::class)->write($players[0], 'a fake');
 
         Event::assertDispatched(RoomMoved::class, fn (RoomMoved $event) => $event->broadcastWith() === [
-            'game' => 1, 'phase' => 'writing', 'round' => 1, 'ready' => 1, 'seated' => 3,
+            'game' => 1, 'phase' => 'writing', 'round' => 1, 'ready' => [$players[0]->id], 'seated' => 3,
         ]);
 
         endPhase($players[1]);
 
         Event::assertDispatched(RoomMoved::class, fn (RoomMoved $event) => $event->broadcastWith() === [
-            'game' => 1, 'phase' => 'picking', 'round' => 1, 'ready' => 0, 'seated' => 3,
+            'game' => 1, 'phase' => 'picking', 'round' => 1, 'ready' => [], 'seated' => 3,
         ]);
     });
 
@@ -336,7 +372,7 @@ describe('secrets', function () {
         $game->write($players[0], 'a fake');
         $game->leave($players[0]);
 
-        expect($players[1]->room->fresh()->progress())->toMatchArray(['ready' => 0, 'seated' => 3]);
+        expect($players[1]->room->fresh()->progress())->toMatchArray(['ready' => [], 'seated' => 3]);
     });
 });
 

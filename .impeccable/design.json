@@ -1,150 +1,44 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-17T19:38:17.826Z",
+  "generatedAt": "2026-12-18T12:00:00.000Z",
   "title": "Design System: Bluffinch",
   "extensions": {
     "colorMeta": {
-      "lagoon": {
-        "role": "primary",
-        "displayName": "Lagoon",
-        "canonical": "#0f6b66",
-        "tonalRamp": [
-          "#000e0d",
-          "#012c29",
-          "#024d49",
-          "#176f6a",
-          "#41928c",
-          "#66b5af",
-          "#8bdad3",
-          "#b5fff8"
-        ]
-      },
-      "sun": {
-        "role": "primary",
-        "displayName": "Sun",
-        "canonical": "#f7b32b",
-        "tonalRamp": [
-          "#120900",
-          "#332101",
-          "#583c02",
-          "#805902",
-          "#aa7802",
-          "#d79801",
-          "#febc3f",
-          "#ffecce"
-        ]
-      },
-      "coral": {
-        "role": "secondary",
-        "displayName": "Coral",
-        "canonical": "#f2583e",
-        "tonalRamp": [
-          "#1e0100",
-          "#4a0600",
-          "#7c1201",
-          "#b31e01",
-          "#de452c",
-          "#ff745c",
-          "#feb4a5",
-          "#fee9e5"
-        ]
-      },
-      "ink": {
-        "role": "neutral",
-        "displayName": "Ink",
-        "canonical": "#10243e",
-        "tonalRamp": [
-          "#000a20",
-          "#112540",
-          "#2e435f",
-          "#4c6381",
-          "#6c84a4",
-          "#8ea7c8",
-          "#b2cbee",
-          "#e4f0ff"
-        ]
-      },
-      "mist": {
-        "role": "neutral",
-        "displayName": "Mist",
-        "canonical": "#ddf1ec",
-        "tonalRamp": [
-          "#020e0b",
-          "#192925",
-          "#354642",
-          "#546661",
-          "#758782",
-          "#97aaa5",
-          "#bbcec9",
-          "#e0f4ef"
-        ]
-      }
+      "red": { "role": "primary", "displayName": "Signal Red", "canonical": "#d7141f", "tonalRamp": ["#410609", "#6c0a10", "#a10f17", "#d7141f", "#e14f57", "#eb8a8f", "#f3b9bc", "#fae3e4"] },
+      "red-deep": { "role": "primary", "displayName": "Deep Red", "canonical": "#b30f19", "tonalRamp": ["#360508", "#5a080d", "#860b13", "#b30f19", "#c64b53", "#d9878c", "#e8b7ba", "#f6e2e3"] },
+      "blue": { "role": "secondary", "displayName": "Workshop Blue", "canonical": "#0050b4", "tonalRamp": ["#001836", "#00285a", "#003c87", "#0050b4", "#407cc7", "#80a8da", "#b3cbe9", "#e0eaf6"] },
+      "yellow": { "role": "tertiary", "displayName": "Warning Yellow", "canonical": "#ffc600", "tonalRamp": ["#4d3b00", "#806300", "#bf9500", "#ffc600", "#ffd440", "#ffe380", "#ffeeb3", "#fff8e0"] },
+      "paper": { "role": "neutral", "displayName": "Worktable Paper", "canonical": "#f3f3ef", "tonalRamp": ["#494948", "#7a7a78", "#b6b6b3", "#f3f3ef", "#f6f6f3", "#f9f9f7", "#fbfbfa", "#fefefd"] },
+      "sheet": { "role": "neutral", "displayName": "Sheet White", "canonical": "#fdfdfb", "tonalRamp": ["#4c4c4b", "#7f7f7e", "#bebebc", "#fdfdfb", "#fefefc", "#fefefd", "#fefefe", "#ffffff"] },
+      "rule": { "role": "neutral", "displayName": "Grid Rule", "canonical": "#dcdcd5", "tonalRamp": ["#424240", "#6e6e6b", "#a5a5a0", "#dcdcd5", "#e5e5e0", "#eeeeea", "#f5f5f2", "#fbfbfa"] },
+      "grey": { "role": "neutral", "displayName": "Disabled Grey", "canonical": "#e3e3dd", "tonalRamp": ["#444442", "#72726f", "#aaaaa6", "#e3e3dd", "#eaeae6", "#f1f1ee", "#f7f7f5", "#fcfcfb"] },
+      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#55554f", "tonalRamp": ["#1a1a18", "#2b2b28", "#40403b", "#55554f", "#80807b", "#aaaaa7", "#ccccca", "#ebebea"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#141414", "tonalRamp": ["#060606", "#0a0a0a", "#0f0f0f", "#141414", "#4f4f4f", "#8a8a8a", "#b9b9b9", "#e3e3e3"] }
     },
     "typographyMeta": {
-      "display": {
-        "displayName": "Display",
-        "purpose": "The one headline of a screen on phones. Word spacing 0.08em, balanced lines."
-      },
-      "display-wide": {
-        "displayName": "Display, wide",
-        "purpose": "The same headline from 64rem."
-      },
-      "display-short": {
-        "displayName": "Display, short",
-        "purpose": "The same headline on short screens."
-      },
-      "wordmark": {
-        "displayName": "Wordmark",
-        "purpose": "The name Bluffinch in the header."
-      },
-      "action": {
-        "displayName": "Action",
-        "purpose": "Button labels."
-      },
-      "body": {
-        "displayName": "Body",
-        "purpose": "Explanatory text, up to 34 characters wide."
-      },
-      "notice": {
-        "displayName": "Notice",
-        "purpose": "A status sentence above the controls it explains."
-      },
-      "callout": {
-        "displayName": "Callout",
-        "purpose": "Labels on a drawing."
-      }
+      "display": { "displayName": "Display", "purpose": "Home headline only, lowercase, max 11ch." },
+      "display-wide": { "displayName": "Display (large screens)", "purpose": "Home headline and plate titles from 64rem." },
+      "headline": { "displayName": "Headline", "purpose": "Plate titles at the top of each page, lowercase." },
+      "title": { "displayName": "Title", "purpose": "Main heading on the sheet, lowercase." },
+      "title-small": { "displayName": "Title small", "purpose": "Section headings on the sheet, lowercase." },
+      "prompt": { "displayName": "Prompt", "purpose": "The question text with its red blank." },
+      "body": { "displayName": "Body", "purpose": "Default text." },
+      "choice": { "displayName": "Choice", "purpose": "Options, fields and control labels." },
+      "label": { "displayName": "Label", "purpose": "Form legends and alert text." },
+      "numeral": { "displayName": "Numeral", "purpose": "Countdown timer, tabular figures." }
     },
     "shadows": [],
     "motion": [
-      {
-        "name": "ease-settle",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Button press and the pupil glance."
-      },
-      {
-        "name": "press",
-        "value": "transform 150ms var(--ease-settle)",
-        "purpose": "Buttons shrink to 98% while pressed."
-      },
-      {
-        "name": "steal-a-glance",
-        "value": "7s var(--ease-settle) 1.4s infinite",
-        "purpose": "The liar's pupil. Only when reduced motion is not requested."
-      }
+      { "name": "ease-straight", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The only easing. Colour swaps at 150ms, shape transforms at 200 to 300ms." },
+      { "name": "settle", "value": "900ms ease-straight, staggered 0/90/180ms, translate from 56px off-axis", "purpose": "Home and finished compositions sliding in along straight lines. Reduced-motion gated." },
+      { "name": "stage-rise", "value": "600ms ease-straight, translateY(100%) to 0; flock +250ms; lines draw 400ms at +800ms", "purpose": "The reveal stage: liar or truth rises, fooled birds follow, ink lines point. Reduced-motion gated." },
+      { "name": "appear", "value": "300ms ease-straight opacity", "purpose": "Reveal list steps and stage plates showing on the shared clock." },
+      { "name": "shuttle", "value": "450ms ease-straight alternate, 0.5rem", "purpose": "Button glyph while a request runs; static at 50% opacity under reduced motion." }
     ],
     "breakpoints": [
-      {
-        "name": "short",
-        "value": "(max-height: 700px) and (width < 64rem)"
-      },
-      {
-        "name": "sm",
-        "value": "40rem"
-      },
-      {
-        "name": "lg",
-        "value": "64rem"
-      }
+      { "name": "short", "value": "(max-height: 700px) and (width < 64rem)" },
+      { "name": "sm", "value": "40rem" },
+      { "name": "lg", "value": "64rem" }
     ]
   },
   "components": [
@@ -152,122 +46,107 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The main action on the sun plate.",
-      "html": "<div class=\"ds-sun\"><button class=\"ds-btn-primary\">Start a room</button></div>",
-      "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-btn-primary { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: var(--color-ink); color: var(--color-sun); } .ds-btn-primary:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-primary:active { transform: scale(0.98); }"
+      "description": "The one action that moves the game on. Red, square, trailing white circle.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Start a room</button>",
+      "css": ".ds-btn { display: flex; min-height: 3.5rem; width: 100%; cursor: pointer; align-items: center; justify-content: space-between; gap: 1rem; border: 2px solid var(--color-blue, #0050b4); border-radius: 0; background: var(--color-sheet, #fdfdfb); padding: 0 1rem; text-align: left; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.25; font-weight: 600; color: var(--color-blue, #0050b4); transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn::after { content: ''; width: 0.875rem; height: 0.875rem; flex-shrink: 0; background: currentColor; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; } .ds-btn-primary { border-color: #d7141f; background: #d7141f; color: #fdfdfb; } .ds-btn-primary::after { border-radius: 9999px; } .ds-btn-primary:hover { border-color: #b30f19; background: #b30f19; } .ds-btn-primary:hover::after { transform: translateX(0.25rem); }"
     },
     {
-      "name": "Outline Button",
+      "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Secondary action on the sun plate.",
-      "html": "<div class=\"ds-sun\"><button class=\"ds-btn-outline\">Play now</button></div>",
-      "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-btn-outline { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: transparent; color: var(--color-ink); } .ds-btn-outline:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-outline:active { transform: scale(0.98); }"
+      "refersTo": "button-secondary",
+      "description": "Every other action. Blue outline, trailing blue square; fills blue on hover.",
+      "html": "<button class=\"ds-btn2\">Enter a code</button>",
+      "css": ".ds-btn2 { display: flex; min-height: 3.5rem; width: 100%; cursor: pointer; align-items: center; justify-content: space-between; gap: 1rem; border: 2px solid #0050b4; border-radius: 0; background: #fdfdfb; padding: 0 1rem; text-align: left; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.25; font-weight: 600; color: #0050b4; transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn2::after { content: ''; width: 0.875rem; height: 0.875rem; flex-shrink: 0; background: currentColor; } .ds-btn2:hover { background: #0050b4; color: #fdfdfb; } .ds-btn2:active { transform: translateY(1px); } .ds-btn2:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; } .ds-btn2:disabled { cursor: not-allowed; border-color: #e3e3dd; background: #e3e3dd; color: #55554f; transform: none; }"
     },
     {
-      "name": "Unavailable Button",
-      "kind": "button",
-      "refersTo": "button-disabled",
-      "description": "Any button that cannot be used yet, with a notice that says why.",
-      "html": "<div class=\"ds-sun\"><p id=\"ds-why\" class=\"ds-notice\">Rooms are not open yet.</p><button disabled aria-describedby=\"ds-why\" class=\"ds-btn-off\">Start a room</button></div>",
-      "css": ".ds-sun { background: var(--color-sun); padding: 24px; } .ds-notice { margin: 0 0 12px; font-family: var(--font-sans); font-size: 16px; line-height: 1.5; font-weight: 700; color: var(--color-ink); } .ds-btn-off { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 56px; padding: 0 8px; border: 3px solid var(--color-ink); border-radius: 8px; font-family: var(--font-sans); font-size: 20px; line-height: 1.4; font-weight: 700; cursor: pointer; transition: transform 150ms var(--ease-settle); background: transparent; color: var(--color-ink); } .ds-btn-off:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; } .ds-btn-off:disabled { border-style: dashed; cursor: not-allowed; }"
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Nickname and fake-answer input. Ink border, blue on focus, red when invalid.",
+      "html": "<input class=\"ds-field\" placeholder=\"your nickname\">",
+      "css": ".ds-field { min-height: 3.5rem; width: 100%; border: 2px solid #141414; border-radius: 0; background: #fdfdfb; padding: 0 0.75rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.25rem; font-weight: 500; color: #141414; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-field::placeholder { color: #55554f; } .ds-field:focus { border-color: #0050b4; } .ds-field:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; } .ds-field[aria-invalid='true'] { border-color: #d7141f; }"
     },
     {
-      "name": "Language Switch",
-      "kind": "nav",
-      "refersTo": "language-option",
-      "description": "Two language options in the header, on lagoon.",
-      "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Language\"><button lang=\"en\" aria-label=\"English\" aria-pressed=\"true\">en</button><button lang=\"az\" aria-label=\"Azərbaycanca\" aria-pressed=\"false\">az</button></div>",
-      "css": ".ds-lang { display: flex; gap: 4px; padding: 20px 24px; background: var(--color-lagoon); } .ds-lang button { min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: transparent; color: var(--color-mist); font-family: var(--font-sans); font-size: 18px; font-weight: 700; text-transform: uppercase; cursor: pointer; transition: background-color 150ms, color 150ms; } .ds-lang button:hover { background: color-mix(in oklab, var(--color-ink) 25%, transparent); } .ds-lang button[aria-pressed=\"true\"] { background: var(--color-mist); color: var(--color-ink); } .ds-lang button:focus-visible { outline: 3px solid var(--color-mist); outline-offset: 3px; }"
-    },
-    {
-      "name": "Callout Plate",
+      "name": "Answer Option",
       "kind": "custom",
-      "description": "A cut-shape bird with short labels and fine pointer lines naming the signs of lying.",
-      "html": "<div class=\"ds-lagoon\"><div class=\"ds-plate\"><svg viewBox=\"0 0 420 390\" role=\"img\" aria-labelledby=\"ds-liar-plate-title\" xmlns=\"http://www.w3.org/2000/svg\" class=\"ds-plate-art\"><title id=\"ds-liar-plate-title\">A finch with three signs of lying, watched by a doubtful chick</title><defs><path id=\"ds-liar-body\" d=\"M274 112c38-2 64 22 66 54 2 34-6 52-12 74-12 50-54 92-112 96-54 4-96-24-112-60-8-22 4-38 20-50 28-22 56-34 78-58 16-18 30-54 72-56Z\" /><clipPath id=\"ds-liar-body-edge\"><use href=\"#ds-liar-body\" /></clipPath></defs><g stroke-linecap=\"round\" stroke-linejoin=\"round\"><g class=\"ds-stroke-sun\" fill=\"none\" stroke-width=\"7\"><path d=\"M206 322 200 366M240 320 238 366\" /><path d=\"M238 366 190 386M238 366l26 20\" /><path d=\"M200 366 250 386M200 366l-24 20\" /></g><g transform=\"rotate(-6 222 330)\"><path class=\"ds-fill-ink\" d=\"M112 276 22 306l16 12-22 18 34 2 92-32Z\" /><g transform=\"rotate(-16 285 165)\"><path class=\"ds-fill-sun\" d=\"M244 124c-16-10-27-24-31-43 17 3 29 10 37 20-2-16 1-31 10-45 11 13 16 27 15 42 7-9 16-15 28-18-1 18-9 33-24 44Z\" /></g><use class=\"ds-fill-coral\" href=\"#ds-liar-body\" /><path class=\"ds-fill-sun\" d=\"M338 198c4 54-36 132-122 138-28 2-52-6-70-18 56-2 116-38 136-90 10-22 30-32 56-30Z\" /><path class=\"ds-stroke-coral\" fill=\"none\" stroke-width=\"14\" clip-path=\"url(#ds-liar-body-edge)\" d=\"M130 246c30-46 96-46 122-10-10 40-54 64-100 58-30-4-56 2-78 12 16-20 38-40 56-60Z\" /><path class=\"ds-fill-ink\" d=\"M130 246c30-46 96-46 122-10-10 40-54 64-100 58-30-4-56 2-78 12 16-20 38-40 56-60Z\" /><path class=\"ds-stroke-sun\" fill=\"none\" stroke-width=\"6\" d=\"M150 266c26-18 52-22 78-14M158 284c22-8 42-12 62-12\" /><g transform=\"rotate(-16 285 165)\"><path class=\"ds-fill-ink\" d=\"M280 146c22-12 50-4 59 16l1 20c-20 6-44 0-60-14-6-8-6-16 0-22Z\" /><path class=\"ds-fill-sun\" d=\"M336 152l58 26-56 5Z\" /><path class=\"ds-fill-ink\" d=\"M338 183l42-3-44 17Z\" /><circle class=\"ds-fill-mist\" cx=\"309\" cy=\"161\" r=\"13\" /><circle class=\"ds-pupil ds-fill-ink\" cx=\"302\" cy=\"159\" r=\"6\" /></g></g><g transform=\"translate(-24 0)\"><path class=\"ds-stroke-sun\" fill=\"none\" stroke-width=\"5\" d=\"M92 374v13M108 374v13\" /><path class=\"ds-fill-mist\" d=\"M66 368c-4-30 14-52 40-51 24 1 37 20 33 40-4 18-20 24-40 24-16 0-31-2-33-13Z\" /><path class=\"ds-fill-ink\" d=\"M72 360c8-14 26-16 36-4-4 14-28 18-36 4Z\" /><path class=\"ds-fill-sun\" d=\"M136 334l21-9-16 23Z\" /><circle class=\"ds-fill-ink\" cx=\"121\" cy=\"339\" r=\"5\" /><path class=\"ds-stroke-ink\" fill=\"none\" stroke-width=\"4\" d=\"M111 331l18-2\" /></g><path class=\"ds-stroke-mist\" fill=\"none\" stroke-width=\"2.5\" d=\"M130 52 163 100M346 72 299 134M274 366 258 374\" /></g></svg><p class=\"ds-call ds-call-1\">Suddenly an expert</p><p class=\"ds-call ds-call-2\">Looks away</p><p class=\"ds-call ds-call-3\">Crossed toes</p></div></div>",
-      "css": ".ds-lagoon { background: var(--color-lagoon); padding: 24px 24px 0; } .ds-plate { position: relative; width: 100%; max-width: 28rem; margin: 0 auto; aspect-ratio: 420 / 390; } .ds-plate-art { display: block; width: 100%; height: 100%; } .ds-fill-lagoon { fill: var(--color-lagoon); } .ds-stroke-lagoon { stroke: var(--color-lagoon); } .ds-fill-sun { fill: var(--color-sun); } .ds-stroke-sun { stroke: var(--color-sun); } .ds-fill-coral { fill: var(--color-coral); } .ds-stroke-coral { stroke: var(--color-coral); } .ds-fill-ink { fill: var(--color-ink); } .ds-stroke-ink { stroke: var(--color-ink); } .ds-fill-mist { fill: var(--color-mist); } .ds-stroke-mist { stroke: var(--color-mist); } .ds-call { position: absolute; margin: 0; white-space: nowrap; color: var(--color-mist); font-family: var(--font-sans); font-size: 14px; line-height: 1.25; font-weight: 700; } .ds-call-1 { right: 57%; bottom: 88%; } .ds-call-2 { left: 69%; bottom: 83%; } .ds-call-3 { left: 67%; top: 93%; transform: translateY(-50%); } @media (prefers-reduced-motion: no-preference) { .ds-pupil { animation: ds-glance 7s var(--ease-settle) 1.4s infinite; } } @keyframes ds-glance { 0%, 50%, 64%, 100% { transform: translateX(0); } 54%, 60% { transform: translateX(12px); } }"
+      "refersTo": "option",
+      "description": "A radio row. Empty ink ring until taken, then a red dot and red border.",
+      "html": "<div><label class=\"ds-option\"><input type=\"radio\" name=\"ds-o\" checked><span>a pocket of cold air</span></label><label class=\"ds-option\"><input type=\"radio\" name=\"ds-o\"><span>a sleeping goat</span></label></div>",
+      "css": ".ds-option { display: flex; min-height: 3.5rem; margin-bottom: 0.5rem; cursor: pointer; align-items: center; gap: 0.75rem; border: 2px solid #141414; background: #fdfdfb; padding: 0.5rem 1rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.25rem; line-height: 1.25; font-weight: 500; color: #141414; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-option input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-option::before { content: ''; width: 1.25rem; height: 1.25rem; flex-shrink: 0; border: 2px solid currentColor; border-radius: 9999px; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), scale 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-option:hover { border-color: #0050b4; } .ds-option:has(:checked) { border-color: #d7141f; } .ds-option:has(:checked)::before { scale: 1.1; border-color: #d7141f; background: #d7141f; } .ds-option:has(:focus-visible) { outline: 3px solid #0050b4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Number Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "A numeral on a square; choosing it puts the red circle behind it.",
+      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\">4</label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\" checked>5</label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\">6</label></div>",
+      "css": ".ds-chips { display: grid; grid-template-columns: repeat(5, 4rem); gap: 0.375rem; } .ds-chip { position: relative; isolation: isolate; display: grid; aspect-ratio: 1; place-items: center; cursor: pointer; border: 2px solid #141414; background: #fdfdfb; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.5rem; font-weight: 600; color: #141414; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-chip::before { content: ''; position: absolute; inset: 10%; z-index: -1; scale: 0; border-radius: 9999px; background: #d7141f; transition: scale 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip:hover { border-color: #0050b4; } .ds-chip:has(:checked) { border-color: #141414; color: #fdfdfb; } .ds-chip:has(:checked)::before { scale: 1; } .ds-chip:has(:focus-visible) { outline: 3px solid #0050b4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Alert",
+      "kind": "custom",
+      "refersTo": "alert",
+      "description": "The triangle's job: a yellow band, ink triangle, ink text.",
+      "html": "<p class=\"ds-alert\">Last round. Points count double.</p>",
+      "css": ".ds-alert { display: flex; width: fit-content; align-items: flex-start; gap: 0.625rem; background: #ffc600; padding: 0.625rem 0.75rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.375; font-weight: 600; color: #141414; } .ds-alert::before { content: ''; margin-top: 0.125rem; width: 0.875rem; height: 0.875rem; flex-shrink: 0; background: #141414; clip-path: polygon(50% 0, 100% 100%, 0 100%); }"
+    },
+    {
+      "name": "Site Header",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Three-shape mark with the lowercase name; square language toggles, pressed in ink.",
+      "html": "<header class=\"ds-header\"><a class=\"ds-mark\" href=\"#\"><span class=\"ds-shapes\"><i class=\"c\"></i><i class=\"s\"></i><i class=\"t\"></i></span>bluffinch</a><div class=\"ds-toggles\"><button aria-pressed=\"true\">en</button><button aria-pressed=\"false\">az</button></div></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem 0; background-color: #f3f3ef; background-image: linear-gradient(#dcdcd5 1px, transparent 1px), linear-gradient(90deg, #dcdcd5 1px, transparent 1px); background-size: 2rem 2rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; color: #141414; } .ds-mark { display: flex; min-height: 2.75rem; align-items: center; gap: 0.625rem; font-size: 1.5rem; line-height: 1; font-weight: 600; letter-spacing: -0.035em; color: #141414; text-decoration: none; } .ds-shapes { display: flex; gap: 0.25rem; } .ds-shapes i { display: block; width: 0.875rem; height: 0.875rem; } .ds-shapes .c { border-radius: 9999px; background: #d7141f; } .ds-shapes .s { background: #0050b4; } .ds-shapes .t { background: #ffc600; clip-path: polygon(50% 0, 100% 100%, 0 100%); } .ds-toggles { display: flex; gap: 0.25rem; } .ds-toggles button { min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; border: 2px solid transparent; background: transparent; padding: 0 0.625rem; font: inherit; font-weight: 600; color: #141414; } .ds-toggles button:hover { border-color: #141414; } .ds-toggles button[aria-pressed='true'] { background: #141414; color: #fdfdfb; } .ds-toggles button:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; }"
+    },
+    {
+      "name": "Player Tiles",
+      "kind": "custom",
+      "refersTo": "player-tile",
+      "description": "Birds on blue squares; not-ready players are greyscale ink outlines at full opacity.",
+      "html": "<ul class=\"ds-tiles\"><li class=\"ready\"><svg viewBox=\"0 0 64 64\"><path fill=\"#d7141f\" d=\"M0 64C0 50 8 43 20 43s22 8 22 21Z\"/><circle fill=\"#d7141f\" cx=\"38\" cy=\"12\" r=\"7\"/><path fill=\"none\" stroke=\"#d7141f\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M26 50C16 38 22 30 30 26s12-8 8-14\"/></svg></li><li><svg viewBox=\"0 0 64 64\"><path fill=\"#d7141f\" d=\"M0 64C0 50 8 43 20 43s22 8 22 21Z\"/><circle fill=\"#d7141f\" cx=\"38\" cy=\"12\" r=\"7\"/><path fill=\"none\" stroke=\"#d7141f\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M26 50C16 38 22 30 30 26s12-8 8-14\"/></svg></li></ul>",
+      "css": ".ds-tiles { display: flex; gap: 0.375rem; list-style: none; margin: 0; padding: 0; } .ds-tiles svg { display: block; width: 2.5rem; height: 2.5rem; box-sizing: border-box; border: 2px solid #141414; background: #fdfdfb; filter: grayscale(1); transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-tiles .ready svg { border-color: #0050b4; background: #0050b4; filter: none; }"
     }
   ],
   "narrative": {
-    "northStar": "A Field Guide to Liars",
-    "overview": "Bluffinch looks like a plate from a bird identification book whose subjects are all lying. A bird stands on a flat field of colour, thin lines run from its body to short labels, and each label names a sign of bluffing. The drawing is the joke and the labels are dry. The controls are plain, large and within thumb reach.\n\nEverything is flat and cut: five solid colours, filled shapes and one sturdy humanist sans. Two large plates divide the screen. The lagoon plate is where things are observed; the sun plate is where the player reads and acts. The world rejects the purple quiz show, and with it gradients, glass and cards.\n\nThis file was recorded from one finished screen, the home page. The colours, type, plates, buttons and callout are evidence. Lobby, writing, voting, reveal and scoreboard screens are not built yet; where this file says something is not established, decide it on the first screen that needs it and record it here.",
+    "northStar": "The Shape Workshop",
+    "overview": "Every round is one composition exercise from a Bauhaus foundation course: a truth, some lies, the players, laid out on a white worktable with a faint grid. Three primaries each have exactly one job. The red circle marks what is chosen, active or true. The blue square holds structure and the players. The yellow triangle warns. Ink draws the lines that connect them. Nothing is decorated; every shape on screen is saying something about the game state.\n\nThe surface is light, flat and square-cornered. Depth comes from two planes only: the gridded worktable (paper) where compositions sit, and the plain white sheet where the player reads and acts, separated by a 2px ink rule. One geometric sans, League Spartan, carries everything, with lowercase semibold headlines set tight. The players' birds are the only drawn figures; they keep their hand-drawn character, recoloured to the primaries, and stand on blue tiles.\n\nThis world refuses the candy quiz show: no glossy buttons, no podium, no patterned background behind the play area. It also refuses dark mode: the worktable is white by definition.",
     "keyCharacteristics": [
-      "Two full-bleed plates, lagoon to observe and sun to act",
-      "Cut-shape birds in solid fills, no outline around the silhouette",
-      "Fine mist pointer lines from a short label to the thing it names",
-      "One type family at three weights, very heavy for the headline",
-      "Ink-bordered controls, with a dashed border for unavailable",
-      "English and Azerbaijani treated as equal from the first draft"
+      "Primaries rationed by role: red circle = chosen/true, blue square = structure/players, yellow triangle = warning.",
+      "Square corners everywhere; the circle exists only as a glyph or a shape, never as a rounded container.",
+      "Two planes: gridded paper worktable above or beside, white sheet below or right, split by a 2px ink rule.",
+      "One family, lowercase semibold headlines at -0.035em.",
+      "Flat. No shadows, no gradients except the 1px grid lines.",
+      "Motion is straight-line and rare: the reveal stage rise and the home composition settling, both behind `prefers-reduced-motion: no-preference`."
     ],
     "rules": [
-      {
-        "name": "The Plate Ink Rule",
-        "body": "The plate decides the text colour: mist on lagoon, ink on sun. Text, borders and focus rings follow the plate together.",
-        "section": "colors"
-      },
-      {
-        "name": "The Plumage Exception Rule",
-        "body": "Coral and ink may sit directly on lagoon as parts of a bird. Anything a player must see to understand the screen uses mist on lagoon instead.",
-        "section": "colors"
-      },
-      {
-        "name": "The Second Signal Rule",
-        "body": "Colour never carries a state alone. Unavailable is a dashed border, the selected language is a filled shape with a pressed state, and a sign of lying has a written label.",
-        "section": "colors"
-      },
-      {
-        "name": "The Every Letter Rule",
-        "body": "A typeface is allowed only if it contains every Azerbaijani letter (ə ğ ı İ ö ş ü ç) in every weight used. A missing letter falls back to another font mid-word. Alegreya Sans was chosen because it passes.",
-        "section": "typography"
-      },
-      {
-        "name": "The Three Weights Rule",
-        "body": "Only 500, 700 and 900 are loaded. Set one of them on every piece of text; the browser default of 400 does not exist here.",
-        "section": "typography"
-      },
-      {
-        "name": "The Longer Language Rule",
-        "body": "Azerbaijani often runs longer than English, and sometimes English is the longer one. Check every label and button in both languages at 320px wide.",
-        "section": "typography"
-      },
-      {
-        "name": "The Thumb Reach Rule",
-        "body": "On a phone, the main action of a screen sits in the lower plate. What the player looks at goes above it.",
-        "section": "layout"
-      },
-      {
-        "name": "The Drawing Yields Rule",
-        "body": "When height runs out, the illustration gives way first.",
-        "section": "layout"
-      },
-      {
-        "name": "The Flat Plate Rule",
-        "body": "A surface is one solid colour with a hard edge. Separate groups with space or a plate change, never with a shadow.",
-        "section": "elevation"
-      },
-      {
-        "name": "The Cut Shape Rule",
-        "body": "Draw birds from solid fills in the five colours. No outline around the silhouette, no shading, no texture.",
-        "section": "shapes"
-      }
+      { "name": "The One Job Rule", "body": "Each primary keeps its shape and its meaning. Red is never a container for structure, blue never marks the answer, yellow never decorates. If a new element needs a primary, decide which of the three meanings it carries; if none, it is ink.", "section": "colors" },
+      { "name": "The Yellow Band Rule", "body": "Yellow appears only as a filled shape or band with ink on it. An alert is a yellow band with an ink triangle and ink text. Yellow never carries text against paper or sheet, and nothing is ever written in yellow.", "section": "colors" },
+      { "name": "The Triad Exception", "body": "Outside the alert role, the triangle appears only alongside the circle and square as the full three-shape set: the brand mark in the header, the favicon, the home composition, the four-letter room code, the how-to-play legend.", "section": "colors" },
+      { "name": "The Lowercase Headline Rule", "body": "Every headline is League Spartan semibold, lowercase, tracking -0.035em, set through the `title` treatment. Player nicknames inside a headline keep their own case.", "section": "typography" },
+      { "name": "The One Family Rule", "body": "One typeface for everything. Hierarchy comes from size, weight (400/500/600) and case, never from a second family.", "section": "typography" },
+      { "name": "The Flat Sheet Rule", "body": "No box-shadow, no gradient fills, no blur. If something needs to stand out, give it a primary by role or an ink border.", "section": "elevation" },
+      { "name": "The Square Container Rule", "body": "A container is never rounded. A circle is a thing on the page, not the shape of a box.", "section": "shapes" },
+      { "name": "The Shape Per Action Rule", "body": "Every button carries its shape at the trailing edge: a 14px square for ordinary actions, a 14px circle for the one action that moves the game on.", "section": "shapes" }
     ],
     "dos": [
-      "Do put mist text on lagoon and ink text on sun, and set the focus ring colour to match the plate.",
-      "Do check every label and button in English and Azerbaijani at 320px wide.",
-      "Do keep touch targets at least 44px, and main actions at least 48px tall.",
-      "Do pair every colour signal with a shape, a border style or words.",
-      "Do use a dashed ink border for unavailable actions and say why in a sentence nearby.",
-      "Do place callout labels as translated text, with a fine mist line to the feature.",
-      "Do put new looping or large movement behind the reduced-motion check."
+      "**Do** pick the primary by meaning: red circle for chosen, active or true; blue square for structure and players; yellow triangle for warnings.",
+      "**Do** keep every corner square (0) and draw circles only as glyphs and figures.",
+      "**Do** set headlines lowercase in League Spartan 600 at -0.035em, and check any new copy in Azerbaijani (ə, Ə, İ, ı).",
+      "**Do** put ink text on yellow and sheet text on red and blue; keep red on sheet at 5:1 or better.",
+      "**Do** put birds on blue tiles, and show players who are not ready as greyscale ink outlines at full opacity.",
+      "**Do** put all motion behind `prefers-reduced-motion: no-preference`, using the straight ease (cubic-bezier(0.22, 1, 0.36, 1)) and straight-line paths.",
+      "**Do** keep the primary action in a sticky action bar when a list can outgrow the screen."
     ],
     "donts": [
-      "Don't use gradients, glass, shadows or floating cards. Use plates and space.",
-      "Don't set text in sun or ink on lagoon. They measure 3.45 and 2.47.",
-      "Don't place the ink-bordered button on lagoon.",
-      "Don't use coral for text or let it carry meaning against lagoon or sun.",
-      "Don't introduce a typeface without the full Azerbaijani set (ə ğ ı İ ö ş ü ç).",
-      "Don't use em dashes in visible text.",
-      "Don't show or hint at the true answer or an author through colour, shape, order or motion before the reveal."
+      "**Don't** add a dark theme; the worktable is white.",
+      "**Don't** round containers, or use the circle as a pill or card shape.",
+      "**Don't** write text in yellow or put yellow behind anything except a warning or the full three-shape set.",
+      "**Don't** fade players to show they are not ready; opacity is not a state.",
+      "**Don't** add shadows, gradients, gloss or candy-coloured buttons.",
+      "**Don't** build a podium for winners; winners stand on the line with the red circle behind them.",
+      "**Don't** put a diamond or other pattern behind the play area; the only background texture is the 32px rule grid.",
+      "**Don't** add a second typeface, or a face without Azerbaijani coverage.",
+      "**Don't** add new motion moments beyond the reveal stage and the settle (home composition, winner circle)."
     ]
   }
 }

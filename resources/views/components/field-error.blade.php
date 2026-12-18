@@ -1,5 +1,5 @@
 @props(['for'])
 
 @error($for)
-    <p id="{{ $for }}-error" role="alert" class="mt-2 text-base font-bold">{{ $message }}</p>
+    <p id="{{ $for }}-error" role="alert" class="alert mt-2">{{ $message }}</p>
 @enderror

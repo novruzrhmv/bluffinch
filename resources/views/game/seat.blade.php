@@ -5,7 +5,7 @@
     $canRejoin = in_array($room->phase, [Phase::Lobby, Phase::Finished], true);
 @endphp
 
-<div class="mt-6 grid justify-items-start">
+<div class="mt-7 grid justify-items-start">
     @if ($others->isNotEmpty() && $room->is_public)
         @php($reportedIds = $player->reports()->pluck('reported_id'))
         <details wire:ignore.self class="w-full">
@@ -14,7 +14,7 @@
                 @foreach ($others as $other)
                     <li wire:key="report-{{ $other->id }}">
                         @if ($reportedIds->contains($other->id))
-                            <p class="flex min-h-12 items-center justify-center text-base font-bold">{{ __('You reported :name.', ['name' => $other->nickname]) }}</p>
+                            <p class="flex min-h-12 items-center text-base">{{ __('You reported :name.', ['name' => $other->nickname]) }}</p>
                         @else
                             <button type="button" wire:click="report({{ $other->id }})" wire:confirm="{{ __('Report :name? We will read their name and answers. If enough players report them, they are out of the game.', ['name' => $other->nickname]) }}" class="btn w-full">
                                 <span class="truncate">{{ $other->nickname }}</span>

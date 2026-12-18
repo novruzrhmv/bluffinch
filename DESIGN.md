@@ -1,352 +1,303 @@
 ---
 name: Bluffinch
-description: A field guide to liars. Flat plates, cut-shape birds and fine pointer lines for a bluffing-trivia party game.
+description: Shape Workshop. A bluffing-trivia party game set as a Bauhaus foundation exercise, with primaries given jobs on a white worktable.
 colors:
-  lagoon: "#0f6b66"
-  sun: "#f7b32b"
-  coral: "#f2583e"
-  ink: "#10243e"
-  mist: "#ddf1ec"
+  paper: "#f3f3ef"
+  sheet: "#fdfdfb"
+  rule: "#dcdcd5"
+  grey: "#e3e3dd"
+  graphite: "#55554f"
+  ink: "#141414"
+  red: "#d7141f"
+  red-deep: "#b30f19"
+  blue: "#0050b4"
+  yellow: "#ffc600"
 typography:
   display:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "3rem"
-    fontWeight: 900
-    lineHeight: 0.95
-    letterSpacing: "-0.025em"
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3.75rem"
+    fontWeight: 600
+    lineHeight: 0.86
+    letterSpacing: "-0.035em"
   display-wide:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "4.5rem"
-    fontWeight: 900
-    lineHeight: 0.95
-    letterSpacing: "-0.025em"
-  display-short:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "6rem"
+    fontWeight: 600
+    lineHeight: 0.86
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 600
+    lineHeight: 0.9
+    letterSpacing: "-0.035em"
+  title:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
     fontSize: "2.25rem"
-    fontWeight: 900
-    lineHeight: 0.95
-    letterSpacing: "-0.025em"
-  wordmark:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.5rem"
-    fontWeight: 900
-    lineHeight: 1.333
-    letterSpacing: "-0.025em"
-  action:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.25rem"
-    fontWeight: 700
-    lineHeight: 1.4
-  body:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.125rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  title-small:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.875rem"
+    fontWeight: 600
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  prompt:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.875rem"
     fontWeight: 500
-    lineHeight: 1.375
-  notice:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 700
-    lineHeight: 1.5
-  callout:
-    fontFamily: "Alegreya Sans, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 700
+    lineHeight: 1.1
+  body:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.4
+  choice:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 500
     lineHeight: 1.25
+  label:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 600
+    lineHeight: 1.375
+  numeral:
+    fontFamily: "League Spartan, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 600
+    lineHeight: 1
+    fontFeature: "tnum"
 rounded:
-  control: "8px"
+  none: "0"
+  glyph: "9999px"
 spacing:
-  tight: "8px"
-  control-gap: "12px"
-  control-inset: "8px"
-  stack: "20px"
+  grid: "32px"
   gutter: "24px"
-  gutter-wide: "48px"
+  gutter-lg: "40px"
+  sheet-gutter-lg: "48px"
+  stack-tight: "6px"
+  stack: "8px"
+  section: "28px"
 components:
   button-primary:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.sun}"
-    typography: "{typography.action}"
-    rounded: "{rounded.control}"
-    padding: "0 8px"
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.sheet}"
+    typography: "{typography.choice}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
     height: "56px"
-  button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    typography: "{typography.action}"
-    rounded: "{rounded.control}"
-    padding: "0 8px"
+  button-primary-hover:
+    backgroundColor: "{colors.red-deep}"
+    textColor: "{colors.sheet}"
+  button-secondary:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.blue}"
+    typography: "{typography.choice}"
+    rounded: "{rounded.none}"
+    padding: "0 16px"
     height: "56px"
+  button-secondary-hover:
+    backgroundColor: "{colors.blue}"
+    textColor: "{colors.sheet}"
   button-disabled:
-    backgroundColor: "transparent"
+    backgroundColor: "{colors.grey}"
+    textColor: "{colors.graphite}"
+  field:
+    backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    typography: "{typography.action}"
-    rounded: "{rounded.control}"
-    padding: "0 8px"
+    typography: "{typography.choice}"
+    rounded: "{rounded.none}"
+    padding: "0 12px"
     height: "56px"
-  language-option:
-    backgroundColor: "transparent"
-    textColor: "{colors.mist}"
-    rounded: "{rounded.control}"
-    padding: "0 12px"
-    size: "44px"
-  language-option-selected:
-    backgroundColor: "{colors.mist}"
+  option:
+    backgroundColor: "{colors.sheet}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0 12px"
-    size: "44px"
+    typography: "{typography.choice}"
+    rounded: "{rounded.none}"
+    padding: "8px 16px"
+    height: "56px"
+  chip:
+    backgroundColor: "{colors.sheet}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+  chip-selected:
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.sheet}"
+  alert:
+    backgroundColor: "{colors.yellow}"
+    textColor: "{colors.ink}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    padding: "10px 12px"
+  answer-truth:
+    backgroundColor: "{colors.red}"
+    textColor: "{colors.sheet}"
+    padding: "12px 16px"
+  player-tile:
+    backgroundColor: "{colors.blue}"
+    rounded: "{rounded.none}"
+    size: "48px"
 ---
 
 # Design System: Bluffinch
 
 ## Overview
 
-**Creative North Star: "A Field Guide to Liars"**
+**Creative North Star: "The Shape Workshop"**
 
-Bluffinch looks like a plate from a bird identification book whose subjects are all lying. A bird stands on a flat field of colour, thin lines run from its body to short labels, and each label names a sign of bluffing. The drawing is the joke and the labels are dry. The controls are plain, large and within thumb reach.
+Every round is one composition exercise from a Bauhaus foundation course: a truth, some lies, the players, laid out on a white worktable with a faint grid. Three primaries each have exactly one job. The red circle marks what is chosen, active or true. The blue square holds structure and the players. The yellow triangle warns. Ink draws the lines that connect them. Nothing is decorated; every shape on screen is saying something about the game state.
 
-Everything is flat and cut: five solid colours, filled shapes and one sturdy humanist sans. Two large plates divide the screen. The lagoon plate is where things are observed; the sun plate is where the player reads and acts. The world rejects the purple quiz show, and with it gradients, glass and cards.
+The surface is light, flat and square-cornered. Depth comes from two planes only: the gridded worktable (paper) where compositions sit, and the plain white sheet where the player reads and acts, separated by a 2px ink rule. One geometric sans, League Spartan, carries everything, with lowercase semibold headlines set tight. The players' birds are the only drawn figures; they keep their hand-drawn character, recoloured to the primaries, and stand on blue tiles.
 
-The home page set the colours, type, plates, buttons and callout. Phase 2 added the working screens: start, join, lobby, writing, picking, reveal and final scores. They are plain on purpose and carry no birds yet. Where this file says something is not established, decide it on the first screen that needs it and record it here.
+This world refuses the candy quiz show: no glossy buttons, no podium, no patterned background behind the play area. It also refuses dark mode: the worktable is white by definition.
 
 **Key Characteristics:**
-- Two full-bleed plates, lagoon to observe and sun to act
-- Cut-shape birds in solid fills, no outline around the silhouette
-- Fine mist pointer lines from a short label to the thing it names
-- One type family at three weights, very heavy for the headline
-- Ink-bordered controls, with a dashed border for unavailable
-- English and Azerbaijani treated as equal from the first draft
+- Primaries rationed by role: red circle = chosen/true, blue square = structure/players, yellow triangle = warning.
+- Square corners everywhere; the circle exists only as a glyph or a shape, never as a rounded container.
+- Two planes: gridded paper worktable above or beside, white sheet below or right, split by a 2px ink rule.
+- One family, lowercase semibold headlines at -0.035em.
+- Flat. No shadows, no gradients except the 1px grid lines.
+- Motion is straight-line and rare: the reveal stage rise and the home composition settling, both behind `prefers-reduced-motion: no-preference`.
 
 ## Colors
 
-Five saturated, solid colours, each with a clear job; no gradients and no separate greys.
+Three saturated primaries on warm-neutral whites, each colour bound to one shape and one meaning; ink does every remaining job.
 
 ### Primary
-- **Lagoon** (`lagoon`): The observation plate. It is the page background, the browser theme colour and the field birds stand on. It carries mist text.
-- **Sun** (`sun`): The action plate. It holds the headline, the explanation and every main control. It also colours beaks, crests, bellies and legs, and is the text colour on an ink button.
+- **Signal Red** (#d7141f): the circle. Primary button fill, the dot inside a picked option, the circle behind a picked chip, the current round marker, the truth row in the reveal list, the truth circle on the stage, the first-place rank circle, the underline that marks the blank in a prompt. Sheet text on it measures 5.1:1 (5.2:1 on pure white).
+- **Deep Red** (#b30f19): hover state of the primary button only (6.9:1 with sheet text).
 
 ### Secondary
-- **Coral** (`coral`): The liar's body. It appears only inside the illustration, never as text, a control or a background.
+- **Workshop Blue** (#0050b4): the square. Secondary button outline, text and hover fill; every player tile behind a bird; the square glyph on fake answers; the focus ring (3px, offset 3px); the hover border on options and chips. Measures 7.4:1 on sheet, 6.7:1 on paper.
+
+### Tertiary
+- **Warning Yellow** (#ffc600): the triangle. Alert bands, the triangle behind the timer in its last ten seconds. Carries ink text only (11.7:1); never text on paper or sheet, never yellow text.
 
 ### Neutral
-- **Ink** (`ink`): All text and borders on sun, the fill of the primary button, and the dark plumage of birds.
-- **Mist** (`mist`): All text, pointer lines and focus rings on lagoon, the selected language option, and the pale parts of birds.
-
-### Contrast
-
-Ratios between the shipped colours. Text needs 4.5, or 3 when large (24px and up, or bold from about 19px). Graphics and control edges that carry meaning need 3.
-
-| Pair | Ratio | Use |
-|---|---|---|
-| Ink and mist | 13.3 | Any text |
-| Ink and sun | 8.51 | Any text |
-| Mist and lagoon | 5.39 | Any text |
-| Ink and coral | 4.64 | Passes for text; not used for text so far |
-| Sun and lagoon | 3.45 | Graphics only, not body text |
-| Coral and mist | 2.86 | Decoration only |
-| Ink and lagoon | 2.47 | Decoration only |
-| Coral and lagoon | 1.88 | Decoration only |
-| Coral and sun | 1.83 | Decoration only |
-| Sun and mist | 1.56 | Decoration only |
+- **Worktable Paper** (#f3f3ef): page background and the canvas half of every screen; also theme-color and manifest background.
+- **Sheet White** (#fdfdfb): the reading/acting plane; button, field and option fills; text on red and blue.
+- **Grid Rule** (#dcdcd5): the 1px lines of the worktable grid, nothing else.
+- **Disabled Grey** (#e3e3dd): fill and border of disabled buttons and options.
+- **Graphite** (#55554f): secondary text (bird names, round settings, point deltas), placeholders, disabled text (7.4:1 on sheet, 5.8:1 on grey).
+- **Ink** (#141414): body text, all 2px borders and rules, lines on the stage, finished-round markers, the alert glyph, pressed language/sound toggles.
 
 ### Named Rules
-**The Plate Ink Rule.** The plate decides the text colour: mist on lagoon, ink on sun. Text, borders and focus rings follow the plate together.
+**The One Job Rule.** Each primary keeps its shape and its meaning. Red is never a container for structure, blue never marks the answer, yellow never decorates. If a new element needs a primary, decide which of the three meanings it carries; if none, it is ink.
 
-**The Plumage Exception Rule.** Coral and ink may sit directly on lagoon as parts of a bird. Anything a player must see to understand the screen uses mist on lagoon instead.
+**The Yellow Band Rule.** Yellow appears only as a filled shape or band with ink on it. An alert is a yellow band with an ink triangle and ink text. Yellow never carries text against paper or sheet, and nothing is ever written in yellow.
 
-**The Second Signal Rule.** Colour never carries a state alone. Unavailable is a dashed border, the selected language is a filled shape with a pressed state, and a sign of lying has a written label.
+**The Triad Exception.** Outside the alert role, the triangle appears only alongside the circle and square as the full three-shape set: the brand mark in the header, the favicon, the home composition, the four-letter room code, the how-to-play legend.
 
 ## Typography
 
-**Display Font:** Alegreya Sans (with ui-sans-serif, system-ui, sans-serif)
-**Body Font:** Alegreya Sans (with ui-sans-serif, system-ui, sans-serif)
+**Display Font:** League Spartan (with ui-sans-serif, system-ui)
+**Body Font:** League Spartan
+Loaded from Bunny at weights 400, 500, 600 and 700, subsets latin and latin-ext.
 
-**Character:** A humanist sans with a hand-cut feel. At its heaviest weight it is blunt and funny; at medium weight it is easy to read at arm's length.
+**Character:** A geometric sans with drafting-table proportions. It was chosen because it covers Azerbaijani ə and Ə, which Jost does not; any replacement must pass the same check (ə, ğ, ı, İ, ö, ş, ü, ç).
 
 ### Hierarchy
-- **Display** (900, 3rem, 0.95): The one headline of a screen. It grows to 4.5rem on wide screens and drops to 2.25rem on short ones. Lines are balanced.
-- **Title** (900, 1.5 to 2.25rem): The heading of a working screen or a group on it. Every 900 heading uses the `title` class, which balances tight tracking with slightly wider word spacing (0.08em). Without it words run together.
-- **Prompt** (700, 1.875rem, 1.25): The strange fact, on lagoon, at most 26 characters wide. 3rem on wide screens and 1.5rem on short ones. The missing part is a thick sun line.
-- **Wordmark** (900, 1.5rem, 1.333): The name Bluffinch in the header, set as text.
-- **Action** (700, 1.25rem, 1.4): Button labels.
-- **Body** (500, 1.125rem, 1.375): Explanatory text, kept to 34 characters wide. It is 1.25rem on wide screens and 1rem on short ones.
-- **Notice** (700, 1rem, 1.5): A short status sentence placed directly above the controls it explains.
-- **Callout** (700, 0.875rem, 1.25): Labels on a drawing. 1rem from 640px and 1.25rem on wide screens. This is the smallest text in the system.
+- **Display** (600, 3.75rem, 0.86; 6rem on large screens): the home headline only, max 11ch, balanced.
+- **Headline** (600, 3rem, 0.9; 6rem on large screens): plate titles at the top of each page, with an optional role shape beside them.
+- **Title** (600, 2.25rem, 1): the heading on the sheet ("Which one is true?", seats taken).
+- **Title small** (600, 1.875rem, 1): section headings on the sheet (Scores, How to play, Catch a liar).
+- **Prompt** (500, 1.875rem, 1.1; 3rem on large screens): the question text, max 24ch, balanced, blank drawn as a red rule.
+- **Body** (400, 1.125rem, 1.4): default text.
+- **Choice** (500, 1.25rem, ~1.25): options, fields, button labels (buttons use 600 at 1.125rem).
+- **Label** (600, 1rem): form legends, alert text.
+- **Numeral** (600, 3rem, tabular figures): the countdown timer; scores use 600 tabular at 1.5rem.
 
 ### Named Rules
-**The Every Letter Rule.** A typeface is allowed only if it contains every Azerbaijani letter (ə ğ ı İ ö ş ü ç) in every weight used. A missing letter falls back to another font mid-word. Alegreya Sans was chosen because it passes.
+**The Lowercase Headline Rule.** Every headline is League Spartan semibold, lowercase, tracking -0.035em, set through the `title` treatment. Player nicknames inside a headline keep their own case.
 
-**The Three Weights Rule.** Only 500, 700 and 900 are loaded. The page default is 500; 400 does not exist here.
-
-**The Longer Language Rule.** Azerbaijani often runs longer than English, and sometimes English is the longer one. Check every label and button in both languages at 320px wide.
+**The One Family Rule.** One typeface for everything. Hierarchy comes from size, weight (400/500/600) and case, never from a second family.
 
 ## Layout
 
-The screen is two plates that fill the viewport edge to edge. On phones they stack: lagoon on top takes the remaining height, sun sits below at the height of its content, so the actions land in thumb reach. From 64rem wide they stand side by side in a 7 to 5 split, each at full height, with the sun content centred vertically.
+Every screen is two plates. On phones they stack: the worktable plate (header, title or composition) on top, the sheet below with a 2px ink rule between. From 64rem they sit side by side at 7fr to 5fr, the worktable sticky at full viewport height and the sheet bordered left in ink, its content vertically centred. During a round the worktable is pinned on phones (sticky, up to half the viewport) so the question stays visible while the answers scroll beneath it.
 
-There are three conditions:
-- **Default:** Phones and tablets, stacked.
-- **Short:** Up to 700px tall and narrower than 64rem. The headline, body text, button height and gaps all step down one size so the actions stay on screen.
-- **Wide:** From 64rem. Side by side, with larger type and wider margins.
+The worktable grid is 32px. Horizontal gutters are 24px or the safe-area inset, whichever is larger; 40px on the worktable and 48px on the sheet at large widths. Sheet content is capped at 28rem. Stacks of choices use 6 to 8px gaps; sections are separated by about 28 to 32px. A short-viewport variant (under 700px tall, below 64rem wide) tightens headline sizes, control heights to 48px and section spacing.
 
-Content keeps a 24px side margin on phones. On wide screens it is 40px on lagoon and 48px on sun. Text and controls on the sun plate never exceed 28rem. Inside the plate, the explanation follows the headline closely (12px), the status and controls form a separate group (20px above), and controls sit 12px apart, 8px on short screens. The bottom margin grows to clear the phone's home indicator.
-
-Actions are full width and stacked, the main one first. If two ever sit side by side, at 320px each button has only about 108 to 110px for its label, roughly eleven characters; anything longer wraps to two lines.
-
-A drawing sizes itself to the height left after the header and the sun plate. It is the part that shrinks, down to a floor of 10rem tall; the text and controls are not squeezed to make room for it.
-
-### Named Rules
-**The Thumb Reach Rule.** On a phone, the main action of a screen sits in the lower plate. What the player looks at goes above it. When a list is longer than the screen, the action stays at the bottom edge on a strip of sun (`action-bar`) and the list slides under it.
-
-**The Drawing Yields Rule.** When height runs out, the illustration gives way first.
+The main action stays in thumb reach: on long lists it lives in a sticky action bar at the bottom of the sheet, topped by a 2px ink rule.
 
 ## Elevation & Depth
 
-The system is flat. It has no shadows, blurs or gradients. The only translucency is the faint hover wash on the language switch. Depth comes only from one solid shape overlapping another and from the hard edge where two plates meet. On phones the birds stand on that edge, which makes the sun plate the ground.
+Flat. There are no shadows anywhere. Depth is the two planes (gridded paper and plain sheet) and 2px ink rules between them. State is shown by fill and border swaps and by shapes appearing, never by lift.
 
 ### Named Rules
-**The Flat Plate Rule.** A surface is one solid colour with a hard edge. Separate groups with space or a plate change, never with a shadow.
+**The Flat Sheet Rule.** No box-shadow, no gradient fills, no blur. If something needs to stand out, give it a primary by role or an ink border.
 
 ## Shapes
 
-Plates are square-cornered and run to the screen edge. Controls have gently rounded corners (8px) and nothing else does. Buttons carry a heavy 3px border.
+All corners are square: buttons, fields, options, chips, tiles, alerts, the action bar, and the room code squares. The only round forms are the circle itself, used as a glyph or a figure: the primary button's dot, the option's ring and dot, the circle behind a picked chip, the current-round marker, the first-place rank, the truth glyph and the truth figure on the stage. The triangle is drawn with a clip path and the details marker is a small ink triangle pointing right that turns down when open.
 
-Birds are built from a few large filled shapes: a full curved body, then sharp points for the beak, tail and crest. Curves and points together give them character. Strokes are used only for thin parts such as legs, toes, brows and feather marks, with round ends and joins.
-
-Pointer lines are straight, thin, mist coloured and round-ended, without arrowheads or dots. They run from near the label to the feature and stop there.
+Borders are 2px ink by default, blue on hover, red when chosen or invalid. Lines on the stage and the home composition are 2px ink strokes, straight.
 
 ### Named Rules
-**The Cut Shape Rule.** Draw birds from solid fills in the five colours. No outline around the silhouette, no shading, no texture.
+**The Square Container Rule.** A container is never rounded. A circle is a thing on the page, not the shape of a box.
+
+**The Shape Per Action Rule.** Every button carries its shape at the trailing edge: a 14px square for ordinary actions, a 14px circle for the one action that moves the game on.
 
 ## Components
 
-Only the pieces below exist. Player portraits and dialogs are not established.
-
 ### Buttons
+Sturdy, flat and square, with the shape glyph as the only ornament.
+- **Shape:** square corners, 2px border, 56px tall (48px on short screens), 16px side padding, label left and glyph right.
+- **Primary:** red fill, sheet text, trailing white circle. Hover deepens to Deep Red and the circle slides 4px right. One per screen, for the move that advances the game.
+- **Secondary:** sheet fill, 2px blue border, blue text and trailing blue square. Hover fills blue with sheet text.
+- **Pressed:** moves down 1px (motion-safe only).
+- **Loading:** keeps its look while Livewire runs a request; the glyph shuttles 8px back and forth (dimmed to half opacity under reduced motion).
+- **Disabled:** grey fill and border, graphite text, not-allowed cursor.
+- **Quiet:** underlined text link (2px decoration, 4px offset), 44px tall, blue on hover; used for secondary exits and the report/remove disclosures.
 
-Sturdy and plain, like labels stamped onto the plate.
+### Chips
+- **Style:** square tiles with a 2px ink border and a 1.5rem semibold numeral, in a five-column grid (round count).
+- **State:** hover turns the border blue; chosen grows a red circle behind the numeral (inset 10%) and turns the numeral sheet white.
 
-- **Shape:** Gently rounded (8px) with a 3px ink border, at least 56px tall, or 48px on short screens. Labels are centred in the action style.
-- **Primary:** Ink fill with sun text. One per screen, full width.
-- **Outline:** No fill. Border and text take the plate's text colour, so it works on both plates: ink on sun, mist on lagoon. For secondary actions.
-- **Unavailable:** The border becomes dashed and the fill disappears, for both variants. A button that is only waiting for the server keeps its normal look, so it does not flicker. The text stays full-strength ink. A notice above the group says why, and each button refers to it for screen readers.
-- **Press:** Shrinks slightly (to 98%) over 150ms. Unavailable buttons do not move, and neither does any button when the player prefers reduced motion.
-- **Hover:** A faint ink wash (15%) on outline buttons. The primary fill lightens to 90%.
-- **Focus:** A 3px ring with a 3px gap, in the plate's text colour.
-- **Placement:** The primary button belongs on sun only. Its ink fill is too faint on lagoon (2.47).
+### Options
+- **Style:** full-width rows, 2px ink border, sheet fill, 1.25rem medium text, a 20px ink ring at the start.
+- **State:** hover border blue; chosen border red and the ring fills red; disabled is grey with graphite text. The player's own answer is disabled and labelled "yours".
 
-### Fields
+### Inputs / Fields
+- **Style:** 56px, 2px ink border, sheet fill, square corners, 1.25rem medium text, graphite placeholder. Selects use the same treatment.
+- **Focus:** border turns blue, plus the global 3px blue focus ring.
+- **Error:** border turns red and a yellow alert band follows the field.
 
-Text fields and selects share one look: mist fill, 3px ink border, 8px corners, bold 1.25rem ink text, at least 56px tall or 48px on short screens. The label sits above in bold 1rem, or as a title when the field is the whole task. Help and errors sit below. An error is a bold sentence that says what to do, not a colour. The room code field is centred, wide-spaced and uppercase.
+### Alerts
+A yellow band with an ink triangle glyph and semibold ink text, 10px by 12px padding, sized to its content. Used for field errors, the last-round notice and failed actions. Nothing else is yellow on the sheet.
 
-### Answer Options
+### Navigation
+The header carries the brand mark (circle, square and triangle at 14px, then the lowercase name) and square 44px toggles for language and sound. Toggles have a transparent or ink border; pressed is an ink fill with sheet text.
 
-- **Shape:** Full-width rows with the same border and corners as a button, at least 48px tall, text to the left. Long answers wrap.
-- **Chosen:** Ink fill with sun text.
-- **Your own:** Dashed border with the word "yours", and it cannot be chosen.
-- **Letter case:** Every answer is shown in lower case with a capital first letter, set on the server with the casing rules of the room's language. Typing habits must not tell a fake from the truth.
+### Player Tiles
+Each bird drawing is shown on a blue square: 48px in the seat list, 40px in score and waiting rows, larger on the stage and the finished screen. Birds use only red, yellow, ink and paper, so they read on the blue. A player who is not ready yet is shown on sheet with a 2px ink outline and in greyscale, at full opacity; when ready the tile turns blue and the colour returns.
 
-### Guess Form
+### Round Track and Timer
+Rounds are a row of small squares: finished in solid ink, current as a larger red circle, upcoming as ink outlines. The timer is a large tabular numeral; in its last ten seconds a yellow triangle grows behind it.
 
-The optional second half of the picking screen: a title, one sentence with the rule, and two labelled selects, answer and author. It sits below the options, so everyone passes it after reading them, and it is saved together with the pick. It lists every other player, never only those who wrote something.
-
-### Quiet Actions
-
-Leaving and removing use a bold underlined text button (`quiet-btn`, at least 44px tall), below or apart from the main action. They ask for confirmation in the browser's own dialog. Removing opens a list first, and only the host of a private room sees it.
-
-### Connection Notice
-
-A full-width ink strip with mist text at the top edge while the phone is offline. It says what is wrong and that the seat is kept. It disappears by itself.
-
-### Public Lobby
-
-While a public room waits, the lagoon plate says what is happening in a title, with one sentence about how many people it needs and an outline "Invite someone" button. Once the clock runs, the title gives way to a short label and the seconds left in 900, 4.5rem, 8rem on wide screens. The sun plate lists the seats like a private lobby, without a host or a start button.
-
-### Reports
-
-"Report a player" is a quiet action on every screen of a public game, the reveal included. It opens a list of the other players like "Remove a player". The confirmation says what is sent and what happens next. A reported player's row turns into a plain sentence, so nobody reports twice.
-
-### Timer
-
-A plain number at the top right of the lagoon plate, 2.25rem and 900, with even-width digits. No ring, bar or colour change. It is hidden during the reveal, where nobody has to hurry.
-
-### Reveal
-
-- **Order:** Fakes that fooled people open one at a time, the most convincing first. Other fakes open together, then the truth, then the scores. One step every 3 seconds.
-- **Fake:** The answer in 900, then short sentences: the author, who fell for it, who caught the author, and who was blamed by mistake.
-- **Truth:** The same, on an ink block with sun text. It is the only filled block on the screen.
-- **Following along:** Each step scrolls itself into view, because a full room needs two screens.
-- **Stage:** The lagoon plate above the list shows the same step as a field plate, on the same clock. A fake shows its author's bird large on the right, facing the answer, and the birds it fooled small on the left, each group with a pointer line to a label. The truth shows the prompt with the answer underlined in sun and the birds that found it. Fakes that fooled nobody share one plate. A fake planted by the game has no author bird. On phones the plate stays pinned at the top while the list scrolls under it. The stage is hidden from screen readers, because the list says the same.
-
-### Player Portraits
-
-Twelve busts, one per bird a player can be given, drawn on a 64-unit square by the Cut Shape Rule. Each faces right and stands on the bottom edge, so a row of them reads as a flock.
-
-- **Where:** Beside the name in the seats list and score rows, large on the reveal stage, and standing on the final plate for each winner.
-- **On sun:** A portrait sits on a small lagoon tile, so coral and sun feathers keep their contrast.
-- **Description:** Portraits are decoration. The bird's name is written next to the player's name.
-
-### Reading Pages
-
-Privacy and terms use the plain page: title on lagoon, text on sun in short sections with bold headings and plain bullets, and a quiet link back to the game. They are linked as two quiet links under the actions on the home and Play now pages.
-
-### Score Rows
-
-Name to the left, total to the right in 900 with even-width digits, points from this round as a small "+7" after the name. The player's own name is in 900. No dividers, medals or bars.
-
-### Language Switch
-
-Two small options in the header, on lagoon.
-
-- **Style:** At least 44px square, 8px corners, bold uppercase language codes in mist, no border.
-- **Selected:** Mist fill with ink text, and announced as pressed.
-- **Hover:** A faint ink wash (25%) over lagoon on the unselected option. Mist text on it measures about 6.9.
-- **Naming:** The visible label is the code; the accessible name is the language's own name. Each option declares its language.
-
-### Callout Plate
-
-The signature of the system: a drawing with short labels and pointer lines that say what to look at.
-
-- **Labels:** Two or three words, bold mist, real translated text placed over the drawing and not drawn into it. They stay on one line, so length must be checked in both languages.
-- **Lines:** One per label, in mist, ending at the feature.
-- **Number:** The shipped plate has three. Their spread around the bird keeps each one readable.
-- **Description:** The drawing has one translated title for screen readers, and the labels are readable text.
-- **Motion:** The liar's pupil rests at the back of the eye and slides toward the beak and back, once every 7 seconds after a short delay. It is small, it happens inside the drawing, and it is absent when the player prefers reduced motion.
-
-The reveal stage uses pointer lines in the same way. Keep the form for pointing at something real on screen, not as ornament.
-
-### Sound
-
-Off until the player turns it on, because a phone at a party should not make noise uninvited. The choice is kept on that phone.
-
-- **Switch:** A "Sound" option styled like the language switch, announced as pressed when on. It sits in the header of game screens and in the round row of question screens. Pages outside a room have no switch, because they make no sound.
-- **Moments:** A new question, the start of picking, each fake on the reveal, a rising three-note phrase for the truth, a short tick in each of the last five seconds of a countdown, and a phrase at the end of a game.
-- **Making it:** Short triangle-wave notes made in the browser, so the game ships no audio files. A phone that reconnects mid-reveal stays quiet about steps it missed.
-
-### Install
-
-The game can be added to the home screen. The icon is the finch from the home plate, cropped to its head on lagoon, with a version padded for round masks. Without a connection a page shows a short notice in both languages and reloads by itself when the phone is back online. The screen stays awake while a player sits in a room, where the phone supports it.
-
-### Motion
-
-One easing curve (`cubic-bezier(0.16, 1, 0.3, 1)`) starts fast and settles softly. It drives the button press, the language switch, the pupil and the reveal. Movement, including smooth scrolling, is written only for players who have not asked for reduced motion. The reveal is a 300ms fade, so it stays for everyone. On the reveal stage the birds rise from the bottom edge and the pointer lines draw themselves, only with motion allowed; the plates themselves fade for everyone.
+### Reveal List and Stage
+The reveal list shows answers one step at a time. The truth is a red row with a white circle glyph; fakes are ink-outlined rows with a blue square glyph. On the worktable, the stage shows one plate per step: the liar's blue tile rises from below the line, the birds it fooled follow, then short ink lines point them out. The truth step raises the red circle.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** put mist text on lagoon and ink text on sun, and set the focus ring colour to match the plate.
-- **Do** check every label and button in English and Azerbaijani at 320px wide.
-- **Do** keep touch targets at least 44px, and main actions at least 48px tall.
-- **Do** pair every colour signal with a shape, a border style or words.
-- **Do** use a dashed ink border for unavailable actions and say why in a sentence nearby.
-- **Do** place callout labels as translated text, with a fine mist line to the feature.
-- **Do** put new looping or large movement behind the reduced-motion check.
+- **Do** pick the primary by meaning: red circle for chosen, active or true; blue square for structure and players; yellow triangle for warnings.
+- **Do** keep every corner square (0) and draw circles only as glyphs and figures.
+- **Do** set headlines lowercase in League Spartan 600 at -0.035em, and check any new copy in Azerbaijani (ə, Ə, İ, ı).
+- **Do** put ink text on yellow and sheet text on red and blue; keep red on sheet at 5:1 or better.
+- **Do** put birds on blue tiles, and show players who are not ready as greyscale ink outlines at full opacity.
+- **Do** put all motion behind `prefers-reduced-motion: no-preference`, using the straight ease (cubic-bezier(0.22, 1, 0.36, 1)) and straight-line paths.
+- **Do** keep the primary action in a sticky action bar when a list can outgrow the screen.
 
 ### Don't:
-- **Don't** use gradients, glass, shadows or floating cards. Use plates and space.
-- **Don't** set text in sun or ink on lagoon. They measure 3.45 and 2.47.
-- **Don't** place the primary button, or anything with an ink border, on lagoon.
-- **Don't** use coral for text or let it carry meaning against lagoon or sun.
-- **Don't** introduce a typeface without the full Azerbaijani set (ə ğ ı İ ö ş ü ç).
-- **Don't** use em dashes in visible text.
-- **Don't** show or hint at the true answer or an author through colour, shape, order or motion before the reveal.
+- **Don't** add a dark theme; the worktable is white.
+- **Don't** round containers, or use the circle as a pill or card shape.
+- **Don't** write text in yellow or put yellow behind anything except a warning or the full three-shape set.
+- **Don't** fade players to show they are not ready; opacity is not a state.
+- **Don't** add shadows, gradients, gloss or candy-coloured buttons.
+- **Don't** build a podium for winners; winners stand on the line with the red circle behind them.
+- **Don't** put a diamond or other pattern behind the play area; the only background texture is the 32px rule grid.
+- **Don't** add a second typeface, or a face without Azerbaijani coverage.
+- **Don't** add new motion moments beyond the reveal stage and the settle (home composition, winner circle).

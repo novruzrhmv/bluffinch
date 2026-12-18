@@ -71,7 +71,7 @@ class Room extends Model
     }
 
     /**
-     * @return array{game: int, phase: string, round: int, ready: int, seated: int} all of it safe to show to anyone
+     * @return array{game: int, phase: string, round: int, ready: list<int>, seated: int} all of it safe to show to anyone
      */
     public function progress(): array
     {
@@ -81,7 +81,7 @@ class Room extends Model
             'game' => $this->game,
             'phase' => $this->phase->value,
             'round' => $this->current_round,
-            'ready' => $this->readyPlayerIds()->intersect($seatedIds)->count(),
+            'ready' => $this->readyPlayerIds()->intersect($seatedIds)->values()->all(),
             'seated' => $seatedIds->count(),
         ];
     }

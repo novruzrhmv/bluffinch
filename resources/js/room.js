@@ -2,7 +2,7 @@ import './echo';
 
 document.addEventListener('alpine:init', () => {
     Alpine.data('room', (channel) => ({
-        ready: 0,
+        ready: [],
         copied: false,
         heardStage: null,
 
@@ -30,7 +30,7 @@ document.addEventListener('alpine:init', () => {
             const isSameStage = `${progress.game}-${progress.phase}-${progress.round}` === stage;
 
             // Pushes can arrive late. One about another phase says nothing about this one.
-            this.ready = isSameStage ? progress.ready : 0;
+            this.ready = isSameStage ? progress.ready : [];
 
             if (!isSameStage || progress.phase === 'lobby' || progress.seated !== Number(seated)) {
                 this.$wire.$refresh();
@@ -76,8 +76,28 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    /** Readiness only grows within a stage, so the list from the render and the pushed one are joined. */
+    Alpine.data('waiting', (players, readyAtRender, me, locale, messages) => ({
+        isReady(id, ready) {
+            return readyAtRender.includes(id) || ready.includes(id);
+        },
+
+        note(ready) {
+            const names = players.filter(({ id }) => id !== me && !this.isReady(id, ready)).map(({ name }) => name);
+
+            if (names.length > 0) {
+                return messages.waiting.replace(':names', new Intl.ListFormat(locale, { type: 'conjunction' }).format(names));
+            }
+
+            return this.isReady(me, ready) ? '' : messages.rest;
+        },
+    }));
+
+    // The clock shows zero a second early, so an answer sent at "1" still reaches the server before its deadline.
+    const MARGIN = 1000;
+
     Alpine.data('countdown', (milliseconds, ticks = true) => ({
-        left: Math.ceil(milliseconds / 1000),
+        left: Math.max(0, Math.ceil((milliseconds - MARGIN) / 1000)),
         timer: null,
 
         init() {
@@ -85,7 +105,7 @@ document.addEventListener('alpine:init', () => {
             let nextReportAt = endsAt;
 
             this.timer = setInterval(async () => {
-                const left = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+                const left = Math.max(0, Math.ceil((endsAt - MARGIN - Date.now()) / 1000));
 
                 if (ticks && left !== this.left && left > 0 && left <= 5) {
                     sounds.play('tick');

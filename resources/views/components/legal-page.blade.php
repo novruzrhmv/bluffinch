@@ -10,7 +10,7 @@
             </x-plate-title>
         </x-slot:top>
 
-        <div class="grid gap-7 leading-snug [&_h2]:text-2xl [&_h2]:font-black [&_li]:mt-2 [&_p]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
+        <div class="grid gap-7 leading-snug [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:tracking-[-0.02em] [&_li]:mt-2 [&_p]:mt-2 [&_ul]:list-disc [&_ul]:pl-5">
             {{ $slot }}
         </div>
 

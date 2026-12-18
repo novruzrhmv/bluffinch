@@ -49,6 +49,10 @@ new class extends Component
         }
 
         $this->roomId = $room->id;
+        $this->nickname = session('nickname', '');
+
+        // Otherwise a reload only counts as being seen at the first poll, 20 s later, and a slow phone loses its seat.
+        $this->player?->update(['last_seen_at' => now()]);
     }
 
     #[Computed]
@@ -70,7 +74,7 @@ new class extends Component
 
         $player = $game->join($this->room, $this->nickname);
 
-        session(["seats.{$this->roomId}" => $player->id]);
+        session(["seats.{$this->roomId}" => $player->id, 'nickname' => $player->nickname]);
         unset($this->room, $this->player);
     }
 
@@ -185,7 +189,7 @@ new class extends Component
             x-on:visibilitychange.document="document.hidden || ($wire.tick(), stayAwake())"
             x-on:online.window="$wire.tick()"
         >
-            <p wire:offline role="status" class="sticky top-0 z-10 w-full bg-ink px-6 py-2 text-base font-bold text-mist">{{ __('No connection. Your seat is kept.') }}</p>
+            <p wire:offline role="status" class="alert sticky top-0 z-20 px-6">{{ __('No connection. Your seat is kept.') }}</p>
 
             <div wire:key="screen-{{ $stage }}-{{ $isReady ? 'ready' : 'open' }}" x-init="arrive($el)">
                 @include($room->is_public && $room->phase === Phase::Lobby ? 'game.queue' : "game.{$room->phase->value}")

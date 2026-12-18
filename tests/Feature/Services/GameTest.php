@@ -157,7 +157,27 @@ describe('writing', function () {
         'truth without azerbaijani letters' => 'qiz qalasi',
         'alias' => 'maiden  tower!',
         'another fake without azerbaijani letters' => 'corek',
+        'truth with an invisible space inside' => "Qız Qa\u{200B}lası",
+        'truth in full-width letters' => 'Ｑｉｚ Ｑａｌａｓｉ',
     ]);
+
+    it('keeps numbers that differ only in a decimal point or a minus sign apart', function (string $truth, string $fake) {
+        [$ann] = startGame(3, question: ['answer' => $truth])->all();
+
+        app(Game::class)->write($ann, $fake);
+
+        expect(Answer::query()->whereBelongsTo($ann)->exists())->toBeTrue();
+    })->with([
+        'decimal point' => ['3.5', '35'],
+        'decimal comma' => ['3,5', '35'],
+        'minus sign' => ['-40', '40'],
+    ]);
+
+    it('still treats a thousands separator as the same number', function () {
+        [$ann] = startGame(3, question: ['answer' => '1000'])->all();
+
+        expect(refusalOf(fn () => app(Game::class)->write($ann, '1,000')))->toBe('Too close to another answer. Try something else.');
+    });
 
     it('refuses an empty, too long or second answer', function () {
         [$ann] = startGame(3)->all();

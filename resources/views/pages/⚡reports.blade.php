@@ -41,7 +41,7 @@ new class extends Component
         <ul class="grid gap-7">
             @forelse ($this->reports as $reportedId => $reports)
                 <li wire:key="reported-{{ $reportedId }}" class="min-w-0">
-                    <h2 class="text-2xl title break-words">{{ $reports->first()->nickname }}</h2>
+                    <h2 class="text-3xl leading-none font-semibold tracking-[-0.03em] break-words">{{ $reports->first()->nickname }}</h2>
                     <p class="text-base">{{ __('Reported by :count, :date.', ['count' => $reports->count(), 'date' => $reports->first()->created_at->isoFormat('LLL')]) }}</p>
                     <ul class="mt-2 grid gap-1">
                         @foreach ($reports->pluck('answers')->flatten()->unique() as $answer)
@@ -51,7 +51,7 @@ new class extends Component
                     <button type="button" wire:click="finish({{ $reportedId }})" wire:confirm="{{ __('Delete the reports about :name?', ['name' => $reports->first()->nickname]) }}" class="btn mt-3 w-full">{{ __('Done, delete') }}</button>
                 </li>
             @empty
-                <li class="text-xl font-bold">{{ __('Nothing to read.') }}</li>
+                <li class="text-xl font-semibold">{{ __('Nothing to read.') }}</li>
             @endforelse
         </ul>
     </x-plates>

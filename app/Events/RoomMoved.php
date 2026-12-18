@@ -6,12 +6,12 @@ use Illuminate\Broadcasting\Channel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 
 /**
- * Goes over a public channel, so it must never carry answers or authors.
+ * Goes over a public channel, so it must never carry answers or authors. Who is ready is fine: it says nothing about what they wrote.
  */
 class RoomMoved implements ShouldBroadcastNow
 {
     /**
-     * @param  array{phase: string, round: int, ready: int, seated: int}  $progress
+     * @param  array{game: int, phase: string, round: int, ready: list<int>, seated: int}  $progress
      */
     public function __construct(public string $channel, public array $progress) {}
 
@@ -26,7 +26,7 @@ class RoomMoved implements ShouldBroadcastNow
     }
 
     /**
-     * @return array{phase: string, round: int, ready: int, seated: int}
+     * @return array{game: int, phase: string, round: int, ready: list<int>, seated: int}
      */
     public function broadcastWith(): array
     {

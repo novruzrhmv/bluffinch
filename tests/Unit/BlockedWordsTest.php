@@ -16,6 +16,8 @@ it('catches blocked words however they are typed', function (string $text, strin
     'punctuation after' => ['what a shit!', 'en'],
     'spaced out' => ['f u c k', 'en'],
     'stretched' => ['fuuuuck', 'en'],
+    'invisible space inside' => ["f\u{200B}uck", 'en'],
+    'full-width letters' => ['ｆｕｃｋ', 'en'],
     'azerbaijani' => ['Qəhbə', 'az'],
     'azerbaijani without its letters' => ['QEHBE', 'az'],
     'azerbaijani in an english room' => ['gicdıllaq', 'en'],

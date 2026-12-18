@@ -9,8 +9,8 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/room.js'],
             refresh: true,
             fonts: [
-                bunny('Alegreya Sans', {
-                    weights: [500, 700, 900],
+                bunny('League Spartan', {
+                    weights: [400, 500, 600, 700],
                     subsets: ['latin', 'latin-ext'],
                 }),
             ],

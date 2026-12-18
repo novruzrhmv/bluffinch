@@ -69,6 +69,7 @@ describe('the public lobby', function () {
         [$ann] = seatStrangers(1);
         travel(46)->seconds();
         app(Game::class)->playNow('Ben', 'en');
+        app(Game::class)->playNow('Cem', 'en');
 
         publicPhoneOf($ann)->assertSee('You were away for a while, so your seat was freed.');
     });

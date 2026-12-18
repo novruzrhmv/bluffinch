@@ -401,7 +401,12 @@ class Game
 
     private function dropAbsent(Room $room): void
     {
-        $room->seatedPlayers()->get()->reject->isPresent()->each->delete();
+        $seated = $room->seatedPlayers()->get();
+
+        // Below the minimum nobody is held up, so a player who went off to invite a friend keeps their seat.
+        if ($seated->count() >= self::MIN_PLAYERS) {
+            $seated->reject->isPresent()->each->delete();
+        }
     }
 
     /**

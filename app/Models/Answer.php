@@ -8,15 +8,21 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
+use Normalizer;
 
 #[Fillable(['player_id', 'text', 'is_truth', 'position'])]
 class Answer extends Model
 {
     /**
      * Makes "Çörək" and "corek" equal. Text with nothing to transliterate, such as emoji, is only lowercased.
+     * Invisible and full-width characters are folded first, so they cannot pass a copy of the truth as a new answer.
+     * A decimal point and a leading minus survive, so 3.5, 35 and -35 stay apart, while 1,000 still equals 1000.
      */
     public static function normalize(string $text): string
     {
+        $text = preg_replace('/\p{Cf}/u', '', Normalizer::normalize($text, Normalizer::FORM_KC) ?: $text);
+        $text = preg_replace(['/(?<=\d)[.,](?=\d{1,2}(?!\d))/', '/(?<![\pL\pN])-(?=\d)/u'], ['p', 'minus '], $text);
+
         return Str::slug($text, ' ') ?: Str::lower($text);
     }
 

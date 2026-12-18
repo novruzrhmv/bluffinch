@@ -43,27 +43,30 @@ new class extends Component
     <x-plates>
         <x-slot:top>
             <x-site-header />
-            <x-plate-title>
+            <x-plate-title shape="square">
                 {{ __('Play now') }}
                 <x-slot:note>{{ __('A quick game with strangers, :count rounds.', ['count' => Game::DEFAULT_ROUNDS]) }}</x-slot:note>
             </x-plate-title>
         </x-slot:top>
 
-        <form wire:submit="play" class="grid gap-5">
+        <form wire:submit="play" class="grid gap-6 short:gap-4">
             <x-nickname-field />
 
-            <div>
-                <label for="locale" class="text-base font-bold">{{ __('Questions in') }}</label>
-                <select id="locale" wire:model="locale" class="field mt-1">
+            <fieldset>
+                <legend class="text-base font-semibold">{{ __('Questions in') }}</legend>
+                <div class="mt-1.5 grid grid-cols-2 gap-1.5">
                     @foreach (config('app.locales') as $code => $name)
-                        <option value="{{ $code }}">{{ $name }}</option>
+                        <label wire:key="locale-{{ $code }}" class="option text-lg">
+                            <input type="radio" name="locale" value="{{ $code }}" wire:model="locale" class="sr-only">
+                            <span lang="{{ $code }}">{{ $name }}</span>
+                        </label>
                     @endforeach
-                </select>
-            </div>
+                </div>
+            </fieldset>
 
             <div>
                 <p id="age-note" class="text-base">{{ __('Public games are for people aged :age or over.', ['age' => Game::PUBLIC_MIN_AGE]) }}</p>
-                <button class="btn btn-primary mt-2 w-full" aria-describedby="age-note">{{ __('Find a game') }}</button>
+                <button class="btn btn-primary mt-2.5 w-full" aria-describedby="age-note">{{ __('Find a game') }}</button>
                 <x-field-error for="start" />
             </div>
         </form>

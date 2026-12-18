@@ -6,15 +6,27 @@
 @custom-variant short (@media (max-height: 700px) and (width < 64rem));
 
 @theme {
-    --font-sans: 'Alegreya Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'League Spartan', ui-sans-serif, system-ui, sans-serif;
 
-    --color-lagoon: #0f6b66;
-    --color-sun: #f7b32b;
-    --color-coral: #f2583e;
-    --color-ink: #10243e;
-    --color-mist: #ddf1ec;
+    /* The worktable, and the white sheets that lie on it. */
+    --color-paper: #f3f3ef;
+    --color-sheet: #fdfdfb;
+    --color-rule: #dcdcd5;
+    --color-grey: #e3e3dd;
+    --color-graphite: #55554f;
+    --color-ink: #141414;
 
-    --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+    /* Each primary has one job: the circle marks what is chosen or true, the square holds structure, the triangle warns. */
+    --color-red: #d7141f;
+    --color-red-deep: #b30f19;
+    --color-blue: #0050b4;
+    --color-yellow: #ffc600;
+
+    --ease-straight: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility triangle {
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 @layer base {
@@ -23,15 +35,23 @@
     }
 
     :focus-visible {
-        outline: 3px solid var(--ring);
+        outline: 3px solid var(--color-blue);
         outline-offset: 3px;
     }
 }
 
 @layer components {
+    /* The faint grid every composition is set against. */
+    .worktable {
+        background-color: var(--color-paper);
+        background-image:
+            linear-gradient(var(--color-rule) 1px, transparent 1px),
+            linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+        background-size: 2rem 2rem;
+    }
+
     .title {
-        @apply font-black tracking-tight;
-        word-spacing: 0.08em;
+        @apply font-semibold tracking-[-0.035em] lowercase;
     }
 
     [tabindex='-1']:focus {
@@ -39,74 +59,145 @@
     }
 
     .btn {
-        @apply flex min-h-14 cursor-pointer items-center justify-center rounded-lg border-3 border-current px-2 text-xl font-bold transition-[scale,background-color] duration-150 ease-settle hover:bg-ink/15 motion-safe:active:scale-[0.98] short:min-h-12;
+        @apply flex min-h-14 cursor-pointer items-center justify-between gap-4 border-2 border-blue bg-sheet px-4 text-left text-lg leading-tight font-semibold text-blue transition-colors duration-150 ease-straight hover:bg-blue hover:text-sheet motion-safe:active:translate-y-px short:min-h-12;
+
+        /* Every action carries its shape: a square for most, a circle for the one that moves the game on. */
+        &::after {
+            @apply size-3.5 shrink-0 bg-current transition-transform duration-200 ease-straight content-[''];
+        }
     }
 
     .btn-primary {
-        @apply border-ink bg-ink text-sun hover:bg-ink/90;
+        @apply border-red bg-red text-sheet hover:border-red-deep hover:bg-red-deep;
+
+        &::after {
+            @apply rounded-full;
+        }
+
+        &:hover::after {
+            @apply translate-x-1;
+        }
     }
 
     /* Livewire also disables buttons while a request runs. Those keep their look, so they do not flicker. */
     .btn:disabled:not([data-loading], [data-loading] *) {
-        @apply cursor-not-allowed border-dashed bg-transparent active:scale-100;
+        @apply cursor-not-allowed border-grey bg-grey text-graphite active:translate-y-0;
+    }
+
+    /* While a move is on its way, its shape shuttles along the line. */
+    .btn:is([data-loading], [data-loading] *)::after {
+        animation: shuttle 450ms var(--ease-straight) infinite alternate;
     }
 
     .field {
-        @apply min-h-14 w-full rounded-lg border-3 border-ink bg-mist px-3 text-xl font-bold text-ink short:min-h-12;
+        @apply min-h-14 w-full rounded-none border-2 border-ink bg-sheet px-3 text-xl font-medium text-ink transition-colors duration-150 ease-straight placeholder:text-graphite focus:border-blue aria-invalid:border-red short:min-h-12;
     }
 
     .option {
-        @apply flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border-3 border-ink px-4 py-1.5 text-xl leading-tight font-bold transition-colors duration-150 ease-settle hover:bg-ink/15 has-checked:bg-ink has-checked:text-sun has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-(--ring) has-disabled:cursor-not-allowed has-disabled:border-dashed has-disabled:bg-transparent;
+        @apply flex min-h-14 cursor-pointer items-center gap-3 border-2 border-ink bg-sheet px-4 py-2 text-xl leading-tight font-medium transition-colors duration-150 ease-straight hover:border-blue has-checked:border-red has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue has-disabled:cursor-not-allowed has-disabled:border-grey has-disabled:bg-grey has-disabled:text-graphite short:min-h-12;
+
+        /* A choice is a point: an empty ring until it is taken, then a red dot. */
+        &::before {
+            @apply size-5 shrink-0 rounded-full border-2 border-current transition-[background-color,border-color,scale] duration-200 ease-straight content-[''];
+        }
+
+        &:has(:checked)::before {
+            @apply scale-110 border-red bg-red;
+        }
+
+        &:has(:disabled)::before {
+            @apply border-graphite/40;
+        }
+    }
+
+    /* A number on a square. Choosing it puts the red circle behind it. */
+    .chip {
+        @apply relative isolate grid aspect-square cursor-pointer place-items-center border-2 border-ink bg-sheet text-2xl font-semibold transition-colors duration-150 ease-straight hover:border-blue has-checked:border-ink has-checked:text-sheet has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue;
+
+        &::before {
+            @apply absolute inset-[10%] -z-10 scale-0 rounded-full bg-red transition-transform duration-200 ease-straight content-[''];
+        }
+
+        &:has(:checked)::before {
+            @apply scale-100;
+        }
     }
 
     .quiet-btn {
-        @apply min-h-11 cursor-pointer content-center text-base font-bold underline underline-offset-4;
+        @apply min-h-11 cursor-pointer content-center text-base font-medium underline decoration-2 underline-offset-4 transition-colors hover:text-blue;
+    }
+
+    /* The open/closed marker is drawn as a small ink triangle, not the browser's glyph. */
+    summary.quiet-btn {
+        @apply flex list-none items-center gap-2;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+
+        &::before {
+            @apply size-2.5 bg-current transition-[rotate] duration-200 ease-straight content-[''];
+            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        }
+    }
+
+    details[open] > summary.quiet-btn::before {
+        rotate: 90deg;
     }
 
     /* Keeps the main action in thumb reach when a list is longer than the screen. */
     .action-bar {
-        @apply sticky bottom-0 -mx-1 bg-sun px-1 pt-3 pb-2;
+        @apply sticky bottom-0 -mx-1 border-t-2 border-ink bg-sheet px-1 pt-3 pb-2;
+    }
+
+    /* Warnings are the triangle's job. */
+    .alert {
+        @apply flex items-start gap-2.5 bg-yellow px-3 py-2.5 text-base leading-snug font-semibold text-ink;
+
+        &::before {
+            @apply mt-0.5 size-3.5 shrink-0 bg-ink triangle content-[''];
+        }
+    }
+
+    /* The last seconds stand on a yellow triangle. */
+    .timer {
+        @apply relative isolate grid size-[1.9em] items-end justify-items-center pb-[0.06em];
+
+        &::before {
+            @apply absolute inset-0 -z-10 scale-0 bg-yellow triangle transition-transform duration-300 ease-straight content-[''];
+        }
+
+        &.is-urgent::before {
+            @apply scale-100;
+        }
     }
 
     .reveal-step {
-        animation: appear 300ms var(--ease-settle) both;
-    }
-
-    /* Height left over once the header and the sun plate have what they need. */
-    .liar-plate {
-        --plate-height: max(10rem, 100dvh - 27.5rem);
-        width: min(100% - 1rem, 28rem, var(--plate-height) * 420 / 390);
-
-        @variant short {
-            --plate-height: max(10rem, 100dvh - 21.5rem);
-        }
-
-        @variant lg {
-            width: min(100% - 5rem, 80dvh * 420 / 390);
-        }
+        animation: appear 300ms var(--ease-straight) both;
     }
 }
 
 /* Each plate of the reveal stage shows from its step until the next one. The last one stays. */
 .stage-plate {
     animation:
-        appear 300ms var(--ease-settle) var(--at) both,
-        vanish 300ms var(--ease-settle) var(--until) forwards;
+        appear 300ms var(--ease-straight) var(--at) both,
+        vanish 300ms var(--ease-straight) var(--until) forwards;
 
     &:last-child {
-        animation: appear 300ms var(--ease-settle) var(--at) both;
+        animation: appear 300ms var(--ease-straight) var(--at) both;
     }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .liar-pupil {
-        animation: steal-a-glance 7s var(--ease-settle) 1.4s infinite;
+    /* The shapes slide in along straight lines and come to rest in balance. */
+    .settle {
+        animation: settle 900ms var(--ease-straight) var(--delay, 0ms) both;
     }
 
-    /* The liar rises from the edge, the birds it fooled follow, then the lines point them out. */
+    /* The liar rises from below the line, the players it fooled follow, then the lines point them out. */
     .stage-rise {
         transform-box: fill-box;
-        animation: rise 600ms var(--ease-settle) calc(var(--at) + 100ms) both;
+        animation: rise 600ms var(--ease-straight) calc(var(--at) + 100ms) both;
     }
 
     .stage-flock {
@@ -115,7 +206,26 @@
 
     .stage-line {
         stroke-dasharray: 1;
-        animation: draw 400ms var(--ease-settle) calc(var(--at) + 800ms) both;
+        animation: draw 400ms var(--ease-straight) calc(var(--at) + 800ms) both;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn:is([data-loading], [data-loading] *)::after {
+        animation: none;
+        opacity: 0.5;
+    }
+}
+
+@keyframes settle {
+    from {
+        translate: var(--from);
+    }
+}
+
+@keyframes shuttle {
+    to {
+        translate: 0.5rem 0;
     }
 }
 
@@ -135,20 +245,6 @@
     to {
         opacity: 0;
         visibility: hidden;
-    }
-}
-
-@keyframes steal-a-glance {
-    0%,
-    50%,
-    64%,
-    100% {
-        transform: translateX(0);
-    }
-
-    54%,
-    60% {
-        transform: translateX(12px);
     }
 }
 

@@ -1,7 +1,7 @@
 // Game screens always come from the server, so a phone never shows a stale round.
 // Only built files (their names change with every build) and the offline page are kept.
 // Rename the cache when offline.html changes, or installed phones keep the old copy.
-const CACHE = 'bluffinch-1';
+const CACHE = 'bluffinch-2';
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((cache) => cache.add('/offline.html')).then(() => self.skipWaiting()));
