@@ -304,7 +304,7 @@ describe('picking', function () {
 });
 
 describe('reveal', function () {
-    it('opens the fakes that fooled most people first and the truth last', function () {
+    it('builds up from the fakes nobody believed to the biggest lie, then the truth', function () {
         [$ann, $ben, $cem, $dan] = startGame(4)->all();
         $game = app(Game::class);
         $room = $ann->room;
@@ -320,7 +320,7 @@ describe('reveal', function () {
 
         $steps = $room->fresh()->round()->revealSteps()->map(fn ($answers) => $answers->pluck('text')->sort()->values()->all());
 
-        expect($steps->all())->toBe([['by cem'], ['by dan'], ['by ann', 'by ben'], [$room->fresh()->round()->question->answer]]);
+        expect($steps->all())->toBe([['by ann', 'by ben'], ['by dan'], ['by cem'], [$room->fresh()->round()->question->answer]]);
     });
 
     it('takes longer when there is more to open', function () {
@@ -335,8 +335,8 @@ describe('reveal', function () {
             return (int) now()->diffInSeconds($room->fresh()->phase_ends_at);
         };
 
-        expect($secondsAfter(['truth', 'truth', 'truth']))->toBe(16)
-            ->and($secondsAfter(['fake 1', 'fake 2', 'fake 0']))->toBe(22);
+        expect($secondsAfter(['truth', 'truth', 'truth']))->toBe(26)
+            ->and($secondsAfter(['fake 1', 'fake 2', 'fake 0']))->toBe(36);
     });
 });
 

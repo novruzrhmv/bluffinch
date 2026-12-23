@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\Bird;
 use App\Services\Game;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
@@ -10,7 +11,7 @@ new class extends Component
     private const ROOMS_PER_HOUR = 20;
 
     /** A full room takes about this long a round. Most rounds end sooner, once everyone is ready. */
-    public const MINUTES_PER_ROUND = 2.5;
+    public const MINUTES_PER_ROUND = 3;
 
     public string $nickname = '';
 
@@ -43,46 +44,35 @@ new class extends Component
 ?>
 
 <div>
-    <x-plates>
-        <x-slot:top>
-            <x-site-header />
-            <x-plate-title shape="circle">{{ __('Start a room') }}</x-plate-title>
-        </x-slot:top>
+    <x-screen>
+        <form wire:submit="open" class="flex flex-1 flex-col lg:mx-auto lg:w-full lg:max-w-md lg:justify-center lg:flex-none lg:pt-10">
+            <x-page-title :bird="Bird::Owl">{{ __('Start a room') }}</x-page-title>
 
-        <form wire:submit="open" class="grid gap-6 short:gap-4">
-            <x-nickname-field />
+            <div class="grid gap-5 pb-4">
+                <x-nickname-field />
 
-            <fieldset aria-describedby="rounds-length">
-                <legend class="text-base font-semibold">{{ __('Rounds') }}</legend>
-                <div class="mt-1.5 grid grid-cols-5 gap-1.5">
-                    @foreach (range(Game::MIN_ROUNDS, Game::MAX_ROUNDS) as $count)
-                        <label wire:key="rounds-{{ $count }}" class="chip">
-                            <input type="radio" name="rounds" value="{{ $count }}" wire:model="rounds" class="sr-only">
-                            {{ $count }}
-                        </label>
-                    @endforeach
+                <div>
+                    <div class="flex items-center justify-between gap-4">
+                        <p id="rounds-label" class="font-extrabold">{{ __('Rounds') }}</p>
+                        <div role="group" aria-labelledby="rounds-label" class="field grid w-44 grid-cols-3 items-center p-0 pb-3 text-center text-berry [--k:0.28]">
+                            <button type="button" x-on:click="$wire.rounds--" x-bind:disabled="$wire.rounds <= {{ Game::MIN_ROUNDS }}" aria-label="{{ __('One round fewer') }}" class="grid min-h-12 cursor-pointer place-items-center disabled:cursor-not-allowed disabled:opacity-40"><x-icon name="minus" /></button>
+                            <output x-text="$wire.rounds" class="font-display text-3xl leading-none font-normal">{{ $rounds }}</output>
+                            <button type="button" x-on:click="$wire.rounds++" x-bind:disabled="$wire.rounds >= {{ Game::MAX_ROUNDS }}" aria-label="{{ __('One round more') }}" class="grid min-h-12 cursor-pointer place-items-center disabled:cursor-not-allowed disabled:opacity-40"><x-icon name="plus" /></button>
+                        </div>
+                    </div>
+                    <p
+                        x-data
+                        x-text="@js(__('Up to about :minutes minutes.')).replace(':minutes', Math.ceil($wire.rounds * {{ $this::MINUTES_PER_ROUND }}))"
+                        class="mt-1 text-base"
+                    >{{ __('Up to about :minutes minutes.', ['minutes' => (int) ceil($rounds * $this::MINUTES_PER_ROUND)]) }}</p>
                 </div>
-                <p
-                    id="rounds-length"
-                    x-data
-                    x-text="@js(__('Up to about :minutes minutes.')).replace(':minutes', Math.ceil($wire.rounds * {{ $this::MINUTES_PER_ROUND }}))"
-                    class="mt-2 text-base"
-                >{{ __('Up to about :minutes minutes.', ['minutes' => (int) ceil($rounds * $this::MINUTES_PER_ROUND)]) }}</p>
-            </fieldset>
 
-            <fieldset>
-                <legend class="text-base font-semibold">{{ __('Questions in') }}</legend>
-                <div class="mt-1.5 grid grid-cols-2 gap-1.5">
-                    @foreach (config('app.locales') as $code => $name)
-                        <label wire:key="locale-{{ $code }}" class="option text-lg">
-                            <input type="radio" name="locale" value="{{ $code }}" wire:model="locale" class="sr-only">
-                            <span lang="{{ $code }}">{{ $name }}</span>
-                        </label>
-                    @endforeach
-                </div>
-            </fieldset>
+                <x-locale-choice />
+            </div>
 
-            <button class="btn btn-primary">{{ __('Open the room') }}</button>
+            <div class="action-bar">
+                <button class="btn btn-primary">{{ __('Open the room') }}</button>
+            </div>
         </form>
-    </x-plates>
+    </x-screen>
 </div>

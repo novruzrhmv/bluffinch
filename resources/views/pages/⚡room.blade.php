@@ -168,19 +168,31 @@ new class extends Component
     @vite('resources/js/room.js')
 @endassets
 
-<div>
+<div class="screen">
     @php
         // The data handed to this view was collected before rendering() ran, so the stage is read from the component.
         [$room, $player, $stage] = [$this->room, $this->player, $this->stage];
         $milliseconds = max(0, (int) now()->diffInMilliseconds($room->phase_ends_at ?? now()));
     @endphp
 
+    <x-bar wire:key="bar" :back="$player === null">
+        @if ($player !== null)
+            @if (in_array($room->phase, [Phase::Lobby, Phase::Finished], true))
+                {{ $room->is_public ? __('Public game') : __('Room :code', ['code' => $room->code]) }}
+            @else
+                {{ __('Round :number of :count', ['number' => $room->current_round, 'count' => $room->round_count]) }}
+            @endif
+        @endif
+    </x-bar>
+
     @if ($player === null)
-        @include('game.door')
+        <main wire:key="door" class="flex flex-1 flex-col">
+            @include('game.door')
+        </main>
     @else
         @php($isReady = $room->readyPlayerIds()->contains($player->id))
 
-        <div
+        <main
             wire:key="seat-{{ $player->id }}"
             x-data="room('{{ $room->channel }}')"
             data-stage="{{ $stage }}"
@@ -188,12 +200,26 @@ new class extends Component
             wire:poll.20s="tick"
             x-on:visibilitychange.document="document.hidden || ($wire.tick(), stayAwake())"
             x-on:online.window="$wire.tick()"
+            class="flex flex-1 flex-col"
         >
-            <p wire:offline role="status" class="alert sticky top-0 z-20 px-6">{{ __('No connection. Your seat is kept.') }}</p>
+            <p wire:offline role="status" class="alert sticky top-2 z-30 mt-2">{{ __('No connection. Your seat is kept.') }}</p>
 
-            <div wire:key="screen-{{ $stage }}-{{ $isReady ? 'ready' : 'open' }}" x-init="arrive($el)">
+            {{-- The reveal's eggs load while the room waits, so the first one never cracks half drawn. --}}
+            <div hidden wire:key="eggs" wire:ignore>
+                @foreach (['egg', 'egg2', 'egg3', 'gold'] as $shell)
+                    @foreach (['', 'b', 'f', 't'] as $part)
+                        <x-art :name="$shell.$part" fetchpriority="low" />
+                    @endforeach
+                @endforeach
+                <x-art name="plinth" fetchpriority="low" />
+                <x-art name="ui-sel" fetchpriority="low" />
+            </div>
+
+            <div wire:key="screen-{{ $stage }}-{{ $isReady ? 'ready' : 'open' }}" x-init="arrive($el)" class="flex flex-1 flex-col">
                 @include($room->is_public && $room->phase === Phase::Lobby ? 'game.queue' : "game.{$room->phase->value}")
             </div>
-        </div>
+        </main>
     @endif
+
+    @include('game.menu')
 </div>

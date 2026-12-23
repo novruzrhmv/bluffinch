@@ -1,44 +1,436 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-18T12:00:00.000Z",
+  "generatedAt": "2026-12-23T18:00:44.000Z",
   "title": "Design System: Bluffinch",
   "extensions": {
     "colorMeta": {
-      "red": { "role": "primary", "displayName": "Signal Red", "canonical": "#d7141f", "tonalRamp": ["#410609", "#6c0a10", "#a10f17", "#d7141f", "#e14f57", "#eb8a8f", "#f3b9bc", "#fae3e4"] },
-      "red-deep": { "role": "primary", "displayName": "Deep Red", "canonical": "#b30f19", "tonalRamp": ["#360508", "#5a080d", "#860b13", "#b30f19", "#c64b53", "#d9878c", "#e8b7ba", "#f6e2e3"] },
-      "blue": { "role": "secondary", "displayName": "Workshop Blue", "canonical": "#0050b4", "tonalRamp": ["#001836", "#00285a", "#003c87", "#0050b4", "#407cc7", "#80a8da", "#b3cbe9", "#e0eaf6"] },
-      "yellow": { "role": "tertiary", "displayName": "Warning Yellow", "canonical": "#ffc600", "tonalRamp": ["#4d3b00", "#806300", "#bf9500", "#ffc600", "#ffd440", "#ffe380", "#ffeeb3", "#fff8e0"] },
-      "paper": { "role": "neutral", "displayName": "Worktable Paper", "canonical": "#f3f3ef", "tonalRamp": ["#494948", "#7a7a78", "#b6b6b3", "#f3f3ef", "#f6f6f3", "#f9f9f7", "#fbfbfa", "#fefefd"] },
-      "sheet": { "role": "neutral", "displayName": "Sheet White", "canonical": "#fdfdfb", "tonalRamp": ["#4c4c4b", "#7f7f7e", "#bebebc", "#fdfdfb", "#fefefc", "#fefefd", "#fefefe", "#ffffff"] },
-      "rule": { "role": "neutral", "displayName": "Grid Rule", "canonical": "#dcdcd5", "tonalRamp": ["#424240", "#6e6e6b", "#a5a5a0", "#dcdcd5", "#e5e5e0", "#eeeeea", "#f5f5f2", "#fbfbfa"] },
-      "grey": { "role": "neutral", "displayName": "Disabled Grey", "canonical": "#e3e3dd", "tonalRamp": ["#444442", "#72726f", "#aaaaa6", "#e3e3dd", "#eaeae6", "#f1f1ee", "#f7f7f5", "#fcfcfb"] },
-      "graphite": { "role": "neutral", "displayName": "Graphite", "canonical": "#55554f", "tonalRamp": ["#1a1a18", "#2b2b28", "#40403b", "#55554f", "#80807b", "#aaaaa7", "#ccccca", "#ebebea"] },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#141414", "tonalRamp": ["#060606", "#0a0a0a", "#0f0f0f", "#141414", "#4f4f4f", "#8a8a8a", "#b9b9b9", "#e3e3e3"] }
+      "vinyl-red": {
+        "role": "primary",
+        "displayName": "Vinyl Red",
+        "canonical": "#dd2d42",
+        "tonalRamp": [
+          "#1f0002",
+          "#4c010d",
+          "#7f021b",
+          "#b50c2d",
+          "#e43648",
+          "#fe7275",
+          "#feb2b0",
+          "#fee9e7"
+        ]
+      },
+      "vinyl-red-edge": {
+        "role": "primary",
+        "displayName": "Vinyl Red Rim",
+        "canonical": "#963a20",
+        "tonalRamp": [
+          "#1c0200",
+          "#470e00",
+          "#762004",
+          "#9d4026",
+          "#c36348",
+          "#ea866a",
+          "#fdb5a0",
+          "#ffe9e3"
+        ]
+      },
+      "berry": {
+        "role": "primary",
+        "displayName": "Berry",
+        "canonical": "#c50f38",
+        "tonalRamp": [
+          "#1e0003",
+          "#4b0210",
+          "#7e0520",
+          "#b60231",
+          "#e2384f",
+          "#fc737b",
+          "#ffb2b2",
+          "#ffe8e8"
+        ]
+      },
+      "signal": {
+        "role": "primary",
+        "displayName": "Signal Red",
+        "canonical": "#e01b46",
+        "tonalRamp": [
+          "#1e0003",
+          "#4b0211",
+          "#7e0522",
+          "#b60234",
+          "#e9294d",
+          "#ff707b",
+          "#ffb2b3",
+          "#ffe8e8"
+        ]
+      },
+      "vinyl-teal": {
+        "role": "secondary",
+        "displayName": "Vinyl Teal",
+        "canonical": "#147481",
+        "tonalRamp": [
+          "#000e11",
+          "#002b31",
+          "#064b54",
+          "#066e7b",
+          "#3a909d",
+          "#60b4c1",
+          "#85d9e7",
+          "#cef7fe"
+        ]
+      },
+      "vinyl-teal-edge": {
+        "role": "secondary",
+        "displayName": "Vinyl Teal Rim",
+        "canonical": "#42472a",
+        "tonalRamp": [
+          "#0a0d00",
+          "#24280b",
+          "#404528",
+          "#5f6547",
+          "#808667",
+          "#a3a989",
+          "#c7ceac",
+          "#ecf3d0"
+        ]
+      },
+      "honey": {
+        "role": "tertiary",
+        "displayName": "Honey",
+        "canonical": "#ffdd3c",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2d2500",
+          "#4e4100",
+          "#726005",
+          "#98810b",
+          "#bfa416",
+          "#e9c811",
+          "#ffefae"
+        ]
+      },
+      "gain": {
+        "role": "tertiary",
+        "displayName": "Gain Brown",
+        "canonical": "#964200",
+        "tonalRamp": [
+          "#180500",
+          "#3f1800",
+          "#6b2d00",
+          "#9a4506",
+          "#bf6734",
+          "#e68a58",
+          "#feb691",
+          "#ffeadf"
+        ]
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Sky",
+        "canonical": "#ffe66b",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2c2500",
+          "#4d4200",
+          "#716105",
+          "#96820c",
+          "#bda517",
+          "#e2c94c",
+          "#fff0a8"
+        ]
+      },
+      "sun": {
+        "role": "neutral",
+        "displayName": "Sun",
+        "canonical": "#ffd42e",
+        "tonalRamp": [
+          "#100b00",
+          "#2e2400",
+          "#504003",
+          "#755f02",
+          "#9c7f05",
+          "#c4a210",
+          "#f0c504",
+          "#feeeba"
+        ]
+      },
+      "hill": {
+        "role": "neutral",
+        "displayName": "Hill",
+        "canonical": "#ffb81c",
+        "tonalRamp": [
+          "#120900",
+          "#322201",
+          "#573d03",
+          "#7d5a0b",
+          "#a87902",
+          "#d4990a",
+          "#febd32",
+          "#ffeccc"
+        ]
+      },
+      "sheet": {
+        "role": "neutral",
+        "displayName": "Sheet Yellow",
+        "canonical": "#fee162",
+        "tonalRamp": [
+          "#0f0b00",
+          "#2d2501",
+          "#4e4102",
+          "#726009",
+          "#978111",
+          "#c0a404",
+          "#e5c846",
+          "#feefaf"
+        ]
+      },
+      "vinyl-cream": {
+        "role": "neutral",
+        "displayName": "Vinyl Cream",
+        "canonical": "#f1e7dd",
+        "tonalRamp": [
+          "#100a04",
+          "#2b241c",
+          "#484038",
+          "#686057",
+          "#8a8178",
+          "#ada39a",
+          "#d1c7be",
+          "#f7ede3"
+        ]
+      },
+      "vinyl-cream-edge": {
+        "role": "neutral",
+        "displayName": "Vinyl Cream Rim",
+        "canonical": "#a4824b",
+        "tonalRamp": [
+          "#120900",
+          "#332101",
+          "#583c02",
+          "#7b5b22",
+          "#9e7c45",
+          "#c29f67",
+          "#e7c38a",
+          "#ffecce"
+        ]
+      },
+      "field-pink": {
+        "role": "neutral",
+        "displayName": "Field Pink",
+        "canonical": "#efcec9",
+        "tonalRamp": [
+          "#180504",
+          "#351e1b",
+          "#553a37",
+          "#755955",
+          "#987a76",
+          "#bc9d98",
+          "#e1c0bc",
+          "#ffe9e5"
+        ]
+      },
+      "clock-track": {
+        "role": "neutral",
+        "displayName": "Clock Track",
+        "canonical": "#f4b8ad",
+        "tonalRamp": [
+          "#1f0000",
+          "#41140e",
+          "#63322a",
+          "#855148",
+          "#a97268",
+          "#cf958a",
+          "#f4b8ad",
+          "#ffe9e5"
+        ]
+      },
+      "sheet-edge": {
+        "role": "neutral",
+        "displayName": "Sheet Edge",
+        "canonical": "#aa7f35",
+        "tonalRamp": [
+          "#120900",
+          "#332100",
+          "#583c02",
+          "#805805",
+          "#a47a2f",
+          "#c99d54",
+          "#eec178",
+          "#ffecd0"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#43122a",
+        "tonalRamp": [
+          "#1d000d",
+          "#411028",
+          "#622e45",
+          "#854d65",
+          "#a96e86",
+          "#ce90a9",
+          "#f4b4cd",
+          "#ffe7f0"
+        ]
+      },
+      "focus": {
+        "role": "neutral",
+        "displayName": "Focus Blue",
+        "canonical": "#0a5cd6",
+        "tonalRamp": [
+          "#000825",
+          "#002058",
+          "#033b90",
+          "#0156d0",
+          "#307bf8",
+          "#6ea4ff",
+          "#accbfd",
+          "#e6efff"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Home headline only, lowercase, max 11ch." },
-      "display-wide": { "displayName": "Display (large screens)", "purpose": "Home headline and plate titles from 64rem." },
-      "headline": { "displayName": "Headline", "purpose": "Plate titles at the top of each page, lowercase." },
-      "title": { "displayName": "Title", "purpose": "Main heading on the sheet, lowercase." },
-      "title-small": { "displayName": "Title small", "purpose": "Section headings on the sheet, lowercase." },
-      "prompt": { "displayName": "Prompt", "purpose": "The question text with its red blank." },
-      "body": { "displayName": "Body", "purpose": "Default text." },
-      "choice": { "displayName": "Choice", "purpose": "Options, fields and control labels." },
-      "label": { "displayName": "Label", "purpose": "Form legends and alert text." },
-      "numeral": { "displayName": "Numeral", "purpose": "Countdown timer, tabular figures." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Screen titles in berry."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Subtitles inside panels."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Every button label."
+      },
+      "button-primary": {
+        "displayName": "Primary button",
+        "purpose": "The red action."
+      },
+      "points": {
+        "displayName": "Points",
+        "purpose": "Points won, in gain brown."
+      },
+      "prompt": {
+        "displayName": "Prompt",
+        "purpose": "The fact; 1.5rem from 64rem, 1rem on the reveal stage."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default text."
+      },
+      "choice": {
+        "displayName": "Choice",
+        "purpose": "Options and score rows."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Names under birds."
+      }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "tag-lip",
+        "value": "0 2px 0 rgb(120 40 0 / 0.25)",
+        "purpose": "name tags."
+      },
+      {
+        "name": "alert-lip",
+        "value": "0 3px 0 rgb(150 60 0 / 0.2)",
+        "purpose": "alerts."
+      },
+      {
+        "name": "clock-lip",
+        "value": "0 4px 0 rgb(120 40 0 / 0.28)",
+        "purpose": "the clock."
+      },
+      {
+        "name": "answer-label",
+        "value": "0 4px 0 #e5c9bd, 0 9px 16px rgb(120 40 0 / 0.28)",
+        "purpose": "the answer in front of the egg."
+      },
+      {
+        "name": "sheet",
+        "value": "0 -24px 50px rgb(90 30 20 / 0.35)",
+        "purpose": "an open sheet, over a backdrop of rgb(90 30 20 / 0.55)."
+      }
+    ],
     "motion": [
-      { "name": "ease-straight", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "The only easing. Colour swaps at 150ms, shape transforms at 200 to 300ms." },
-      { "name": "settle", "value": "900ms ease-straight, staggered 0/90/180ms, translate from 56px off-axis", "purpose": "Home and finished compositions sliding in along straight lines. Reduced-motion gated." },
-      { "name": "stage-rise", "value": "600ms ease-straight, translateY(100%) to 0; flock +250ms; lines draw 400ms at +800ms", "purpose": "The reveal stage: liar or truth rises, fooled birds follow, ink lines point. Reduced-motion gated." },
-      { "name": "appear", "value": "300ms ease-straight opacity", "purpose": "Reveal list steps and stage plates showing on the shared clock." },
-      { "name": "shuttle", "value": "450ms ease-straight alternate, 0.5rem", "purpose": "Button glyph while a request runs; static at 50% opacity under reduced motion." }
+      {
+        "name": "ease-pop",
+        "value": "cubic-bezier(0.2, 1.6, 0.4, 1)",
+        "purpose": "The toy pop: hatching birds and the home eggs."
+      },
+      {
+        "name": "ease-out-soft",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Lists arriving."
+      },
+      {
+        "name": "press",
+        "value": "150ms transform and filter, 4px down",
+        "purpose": "Buttons; options go 3px down."
+      },
+      {
+        "name": "arrive",
+        "value": "350ms ease-out-soft, 45ms stagger, from 14px below",
+        "purpose": "Answers, seats and results."
+      },
+      {
+        "name": "climb",
+        "value": "700ms cubic-bezier(0.3, 1.1, 0.4, 1), 350ms delay",
+        "purpose": "Score rows moving to their new place."
+      },
+      {
+        "name": "sheet-up",
+        "value": "320ms cubic-bezier(0.2, 1.1, 0.4, 1)",
+        "purpose": "A sheet opening."
+      },
+      {
+        "name": "drop and shake",
+        "value": "450ms cubic-bezier(0.3, 1.4, 0.5, 1), then 500ms twice from 1.05s",
+        "purpose": "Reveal beat 0."
+      },
+      {
+        "name": "hatch",
+        "value": "600ms ease-pop; lid 700ms, shards 800ms, points 1.3s",
+        "purpose": "Reveal beat 1, 2 seconds in."
+      },
+      {
+        "name": "leap",
+        "value": "800ms cubic-bezier(0.2, 1.4, 0.4, 1)",
+        "purpose": "The golden egg."
+      },
+      {
+        "name": "reveal clock",
+        "value": "5s per step, author at 2s, recap 9s, scores 7s",
+        "purpose": "Shared server clock."
+      }
     ],
     "breakpoints": [
-      { "name": "short", "value": "(max-height: 700px) and (width < 64rem)" },
-      { "name": "sm", "value": "40rem" },
-      { "name": "lg", "value": "64rem" }
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "short",
+        "value": "(max-height: 700px) and (width < 64rem)"
+      }
     ]
   },
   "components": [
@@ -46,107 +438,156 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one action that moves the game on. Red, square, trailing white circle.",
-      "html": "<button class=\"ds-btn ds-btn-primary\">Start a room</button>",
-      "css": ".ds-btn { display: flex; min-height: 3.5rem; width: 100%; cursor: pointer; align-items: center; justify-content: space-between; gap: 1rem; border: 2px solid var(--color-blue, #0050b4); border-radius: 0; background: var(--color-sheet, #fdfdfb); padding: 0 1rem; text-align: left; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.25; font-weight: 600; color: var(--color-blue, #0050b4); transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn::after { content: ''; width: 0.875rem; height: 0.875rem; flex-shrink: 0; background: currentColor; transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; } .ds-btn-primary { border-color: #d7141f; background: #d7141f; color: #fdfdfb; } .ds-btn-primary::after { border-radius: 9999px; } .ds-btn-primary:hover { border-color: #b30f19; background: #b30f19; } .ds-btn-primary:hover::after { transform: translateX(0.25rem); }"
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. The one action that moves the game on.",
+      "html": "<button class=\"ds-pri\">Start a room</button>",
+      "css": ".ds-pri { display: flex; box-sizing: border-box; min-height: 4rem; width: 100%; cursor: pointer; align-items: center; justify-content: center; gap: 0.625rem; border: 0; border-radius: 9999px; background: linear-gradient(to top, #963a20 11px, #dd2d42 0); padding: 0.5rem 1.25rem 1.25rem; font-family: 'Cherry Bomb One', ui-rounded, system-ui, sans-serif; font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: #fff; transition: transform 150ms, filter 150ms; } .ds-pri:hover { filter: brightness(1.03); } .ds-pri:active { transform: translateY(4px) scale(0.985); filter: brightness(0.93); } .ds-pri:focus-visible { outline: 4px solid var(--color-focus, #0a5cd6); outline-offset: 2px; } .ds-pri:disabled { cursor: not-allowed; transform: none; filter: saturate(0.35) brightness(0.92); }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Every other action. Blue outline, trailing blue square; fills blue on hover.",
-      "html": "<button class=\"ds-btn2\">Enter a code</button>",
-      "css": ".ds-btn2 { display: flex; min-height: 3.5rem; width: 100%; cursor: pointer; align-items: center; justify-content: space-between; gap: 1rem; border: 2px solid #0050b4; border-radius: 0; background: #fdfdfb; padding: 0 1rem; text-align: left; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.25; font-weight: 600; color: #0050b4; transition: color 150ms cubic-bezier(0.22, 1, 0.36, 1), background-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn2::after { content: ''; width: 0.875rem; height: 0.875rem; flex-shrink: 0; background: currentColor; } .ds-btn2:hover { background: #0050b4; color: #fdfdfb; } .ds-btn2:active { transform: translateY(1px); } .ds-btn2:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; } .ds-btn2:disabled { cursor: not-allowed; border-color: #e3e3dd; background: #e3e3dd; color: #55554f; transform: none; }"
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. Share and other secondary actions; also a pressed tab.",
+      "html": "<button class=\"ds-alt\">Share the link</button>",
+      "css": ".ds-alt { display: flex; box-sizing: border-box; min-height: 3.5rem; width: 100%; cursor: pointer; align-items: center; justify-content: center; gap: 0.625rem; border: 0; border-radius: 9999px; background: linear-gradient(to top, #42472a 11px, #147481 0); padding: 0.5rem 1.25rem 1rem; font-family: 'Cherry Bomb One', ui-rounded, system-ui, sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.25; color: #fff; transition: transform 150ms, filter 150ms; } .ds-alt:hover { filter: brightness(1.03); } .ds-alt:active { transform: translateY(4px) scale(0.985); filter: brightness(0.93); } .ds-alt:focus-visible { outline: 4px solid var(--color-focus, #0a5cd6); outline-offset: 2px; } .ds-alt:disabled { cursor: not-allowed; transform: none; filter: saturate(0.35) brightness(0.92); }"
+    },
+    {
+      "name": "Neutral Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. Any other action.",
+      "html": "<button class=\"ds-sec\">Enter a code</button>",
+      "css": ".ds-sec { display: flex; box-sizing: border-box; min-height: 3.5rem; width: 100%; cursor: pointer; align-items: center; justify-content: center; gap: 0.625rem; border: 0; border-radius: 9999px; background: linear-gradient(to top, #a4824b 11px, #f1e7dd 0); padding: 0.5rem 1.25rem 1rem; font-family: 'Cherry Bomb One', ui-rounded, system-ui, sans-serif; font-weight: 400; font-size: 1.125rem; line-height: 1.25; color: var(--color-ink, #43122a); transition: transform 150ms, filter 150ms; } .ds-sec:hover { filter: brightness(1.03); } .ds-sec:active { transform: translateY(4px) scale(0.985); filter: brightness(0.93); } .ds-sec:focus-visible { outline: 4px solid var(--color-focus, #0a5cd6); outline-offset: 2px; } .ds-sec:disabled { cursor: not-allowed; transform: none; filter: saturate(0.35) brightness(0.92); }"
     },
     {
       "name": "Text Field",
       "kind": "input",
       "refersTo": "field",
-      "description": "Nickname and fake-answer input. Ink border, blue on focus, red when invalid.",
-      "html": "<input class=\"ds-field\" placeholder=\"your nickname\">",
-      "css": ".ds-field { min-height: 3.5rem; width: 100%; border: 2px solid #141414; border-radius: 0; background: #fdfdfb; padding: 0 0.75rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.25rem; font-weight: 500; color: #141414; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-field::placeholder { color: #55554f; } .ds-field:focus { border-color: #0050b4; } .ds-field:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; } .ds-field[aria-invalid='true'] { border-color: #d7141f; }"
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. Label always visible above the pink well.",
+      "html": "<label class=\"ds-lab\">Your nickname<input class=\"ds-field\" value=\"Maya\"></label>",
+      "css": ".ds-lab { display: block; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 1.0625rem; font-weight: 800; color: var(--color-ink, #43122a); } .ds-field { display: block; box-sizing: border-box; min-height: 4rem; width: 100%; margin-top: 0.375rem; border: 0; border-radius: 23.4px; background: linear-gradient(to top, #a4824b 14.1px, #efcec9 0); padding: 0.75rem 1.25rem 1.25rem; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 1.25rem; font-weight: 700; color: var(--color-ink, #43122a); } .ds-field:focus-visible { outline: 4px solid var(--color-focus, #0a5cd6); outline-offset: -4px; }"
     },
     {
       "name": "Answer Option",
       "kind": "custom",
       "refersTo": "option",
-      "description": "A radio row. Empty ink ring until taken, then a red dot and red border.",
-      "html": "<div><label class=\"ds-option\"><input type=\"radio\" name=\"ds-o\" checked><span>a pocket of cold air</span></label><label class=\"ds-option\"><input type=\"radio\" name=\"ds-o\"><span>a sleeping goat</span></label></div>",
-      "css": ".ds-option { display: flex; min-height: 3.5rem; margin-bottom: 0.5rem; cursor: pointer; align-items: center; gap: 0.75rem; border: 2px solid #141414; background: #fdfdfb; padding: 0.5rem 1rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.25rem; line-height: 1.25; font-weight: 500; color: #141414; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-option input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-option::before { content: ''; width: 1.25rem; height: 1.25rem; flex-shrink: 0; border: 2px solid currentColor; border-radius: 9999px; transition: background-color 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), scale 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-option:hover { border-color: #0050b4; } .ds-option:has(:checked) { border-color: #d7141f; } .ds-option:has(:checked)::before { scale: 1.1; border-color: #d7141f; background: #d7141f; } .ds-option:has(:focus-visible) { outline: 3px solid #0050b4; outline-offset: 3px; }"
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. A radio row. Chosen turns teal and shows a check.",
+      "html": "<div class=\"ds-opts\"><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\" checked><span>Fish</span><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/></svg></label><label class=\"ds-opt\"><input type=\"radio\" name=\"ds-o\"><span>Crop dusters</span><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z\"/></svg></label></div>",
+      "css": ".ds-opts { display: grid; gap: 0.5rem; } .ds-opt { position: relative; display: flex; box-sizing: border-box; min-height: 3.5rem; cursor: pointer; align-items: center; gap: 0.625rem; border-radius: 23.4px; background: linear-gradient(to top, #a4824b 14.1px, #f1e7dd 0); padding: 0.5rem 1.125rem 0.875rem; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 1.125rem; line-height: 1.25; font-weight: 800; color: var(--color-ink, #43122a); transition: transform 150ms; } .ds-opt input { position: absolute; width: 1px; height: 1px; opacity: 0; } .ds-opt svg { display: none; margin-left: auto; width: 1.2em; height: 1.2em; fill: currentColor; } .ds-opt:active { transform: translateY(3px) scale(0.99); } .ds-opt:has(:checked) { background: linear-gradient(to top, #42472a 14.1px, #147481 0); color: #fff; } .ds-opt:has(:checked) svg { display: block; } .ds-opt:has(:focus-visible) { outline: 4px solid var(--color-focus, #0a5cd6); outline-offset: 2px; }"
     },
     {
-      "name": "Number Chip",
+      "name": "Fact Panel and Clock",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. The fact with the highlighted blank; the ring is a 60 second hand.",
+      "html": "<div class=\"ds-fact\"><p class=\"ds-clock\"><span>34</span></p><p class=\"ds-prompt\">One section of a 1986 British law is titled: Handling <mark>Fish</mark> in suspicious circumstances.</p></div>",
+      "css": ".ds-fact { position: relative; margin-top: 2.25rem; border-radius: 32.76px; background: linear-gradient(to top, #a4824b 19.7px, #f1e7dd 0); padding: 2rem 1.25rem; } .ds-prompt { margin: 0; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 1.25rem; line-height: 1.375; font-weight: 700; color: var(--color-ink, #43122a); } .ds-prompt mark { border-radius: 0.5rem; background: var(--color-honey, #ffdd3c); padding: 0 0.375rem 0.125rem; font-weight: 800; color: inherit; } .ds-clock { position: absolute; top: -2.25rem; left: 50%; display: grid; isolation: isolate; width: 3.75rem; height: 3.75rem; margin: 0 0 0 -1.875rem; place-items: center; border-radius: 9999px; background: conic-gradient(#e01b46 0.5667turn, #f4b8ad 0); box-shadow: 0 4px 0 rgb(120 40 0 / 0.28); font-family: 'Cherry Bomb One', ui-rounded, system-ui, sans-serif; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--color-ink, #43122a); } .ds-clock::before { content: ''; position: absolute; inset: 12%; z-index: -1; border-radius: 9999px; background: #fff; }"
+    },
+    {
+      "name": "Name Tags",
       "kind": "chip",
-      "refersTo": "chip",
-      "description": "A numeral on a square; choosing it puts the red circle behind it.",
-      "html": "<div class=\"ds-chips\"><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\">4</label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\" checked>5</label><label class=\"ds-chip\"><input type=\"radio\" name=\"ds-c\">6</label></div>",
-      "css": ".ds-chips { display: grid; grid-template-columns: repeat(5, 4rem); gap: 0.375rem; } .ds-chip { position: relative; isolation: isolate; display: grid; aspect-ratio: 1; place-items: center; cursor: pointer; border: 2px solid #141414; background: #fdfdfb; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1.5rem; font-weight: 600; color: #141414; transition: border-color 150ms cubic-bezier(0.22, 1, 0.36, 1), color 150ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; } .ds-chip::before { content: ''; position: absolute; inset: 10%; z-index: -1; scale: 0; border-radius: 9999px; background: #d7141f; transition: scale 200ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip:hover { border-color: #0050b4; } .ds-chip:has(:checked) { border-color: #141414; color: #fdfdfb; } .ds-chip:has(:checked)::before { scale: 1; } .ds-chip:has(:focus-visible) { outline: 3px solid #0050b4; outline-offset: 3px; }"
+      "refersTo": "tag",
+      "description": "Under every full bird. Your own is berry.",
+      "html": "<p class=\"ds-tags\"><span class=\"ds-tag\">Tom</span><span class=\"ds-tag ds-me\">Maya</span></p>",
+      "css": ".ds-tags { display: flex; gap: 0.5rem; margin: 0; } .ds-tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; border-radius: 0.5rem; background: #fff; padding: 0.25rem 0.5rem 0.375rem; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 0.875rem; line-height: 1; font-weight: 800; color: var(--color-ink, #43122a); box-shadow: 0 2px 0 rgb(120 40 0 / 0.25); } .ds-me { background: var(--color-berry, #c50f38); color: #fff; }"
     },
     {
       "name": "Alert",
       "kind": "custom",
       "refersTo": "alert",
-      "description": "The triangle's job: a yellow band, ink triangle, ink text.",
+      "description": "Errors, the last round notice, lost connection.",
       "html": "<p class=\"ds-alert\">Last round. Points count double.</p>",
-      "css": ".ds-alert { display: flex; width: fit-content; align-items: flex-start; gap: 0.625rem; background: #ffc600; padding: 0.625rem 0.75rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.375; font-weight: 600; color: #141414; } .ds-alert::before { content: ''; margin-top: 0.125rem; width: 0.875rem; height: 0.875rem; flex-shrink: 0; background: #141414; clip-path: polygon(50% 0, 100% 100%, 0 100%); }"
+      "css": ".ds-alert { margin: 0; border-radius: 1rem; background: #fff; padding: 0.625rem 1rem; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 1rem; line-height: 1.375; font-weight: 800; color: var(--color-berry, #c50f38); box-shadow: 0 3px 0 rgb(150 60 0 / 0.2); }"
     },
     {
-      "name": "Site Header",
+      "name": "Top Bar",
       "kind": "nav",
-      "refersTo": "navigation",
-      "description": "Three-shape mark with the lowercase name; square language toggles, pressed in ink.",
-      "html": "<header class=\"ds-header\"><a class=\"ds-mark\" href=\"#\"><span class=\"ds-shapes\"><i class=\"c\"></i><i class=\"s\"></i><i class=\"t\"></i></span>bluffinch</a><div class=\"ds-toggles\"><button aria-pressed=\"true\">en</button><button aria-pressed=\"false\">az</button></div></header>",
-      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem 0; background-color: #f3f3ef; background-image: linear-gradient(#dcdcd5 1px, transparent 1px), linear-gradient(90deg, #dcdcd5 1px, transparent 1px); background-size: 2rem 2rem; font-family: 'League Spartan', ui-sans-serif, system-ui, sans-serif; color: #141414; } .ds-mark { display: flex; min-height: 2.75rem; align-items: center; gap: 0.625rem; font-size: 1.5rem; line-height: 1; font-weight: 600; letter-spacing: -0.035em; color: #141414; text-decoration: none; } .ds-shapes { display: flex; gap: 0.25rem; } .ds-shapes i { display: block; width: 0.875rem; height: 0.875rem; } .ds-shapes .c { border-radius: 9999px; background: #d7141f; } .ds-shapes .s { background: #0050b4; } .ds-shapes .t { background: #ffc600; clip-path: polygon(50% 0, 100% 100%, 0 100%); } .ds-toggles { display: flex; gap: 0.25rem; } .ds-toggles button { min-height: 2.75rem; min-width: 2.75rem; cursor: pointer; border: 2px solid transparent; background: transparent; padding: 0 0.625rem; font: inherit; font-weight: 600; color: #141414; } .ds-toggles button:hover { border-color: #141414; } .ds-toggles button[aria-pressed='true'] { background: #141414; color: #fdfdfb; } .ds-toggles button:focus-visible { outline: 3px solid #0050b4; outline-offset: 3px; }"
+      "refersTo": "button-icon",
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. Round or room on the left, icon buttons on the right.",
+      "html": "<header class=\"ds-bar\"><span>Round 1 of 6</span><button class=\"ds-icon\" aria-label=\"Menu\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M144,128a16,16,0,1,1-16-16A16,16,0,0,1,144,128ZM60,112a16,16,0,1,0,16,16A16,16,0,0,0,60,112Zm136,0a16,16,0,1,0,16,16A16,16,0,0,0,196,112Z\"/></svg></button></header>",
+      "css": ".ds-bar { display: flex; min-height: 3rem; align-items: center; justify-content: space-between; gap: 0.5rem; background: #ffe66b; padding: 0.875rem 1.125rem; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 1.0625rem; font-weight: 800; color: var(--color-ink, #43122a); } .ds-icon { display: grid; box-sizing: border-box; width: 3rem; height: 3rem; flex-shrink: 0; cursor: pointer; place-items: center; border: 0; border-radius: 22.4px; background: linear-gradient(to top, #42472a 11px, #147481 0); padding: 0 0 0.375rem; font-size: 1.125rem; color: #fff; transition: transform 150ms, filter 150ms; } .ds-icon svg { width: 1.2em; height: 1.2em; fill: currentColor; } .ds-icon:hover { filter: brightness(1.03); } .ds-icon:active { transform: translateY(4px) scale(0.985); filter: brightness(0.93); } .ds-icon:focus-visible { outline: 4px solid var(--color-focus, #0a5cd6); outline-offset: 2px; }"
     },
     {
-      "name": "Player Tiles",
+      "name": "Bottom Sheet",
       "kind": "custom",
-      "refersTo": "player-tile",
-      "description": "Birds on blue squares; not-ready players are greyscale ink outlines at full opacity.",
-      "html": "<ul class=\"ds-tiles\"><li class=\"ready\"><svg viewBox=\"0 0 64 64\"><path fill=\"#d7141f\" d=\"M0 64C0 50 8 43 20 43s22 8 22 21Z\"/><circle fill=\"#d7141f\" cx=\"38\" cy=\"12\" r=\"7\"/><path fill=\"none\" stroke=\"#d7141f\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M26 50C16 38 22 30 30 26s12-8 8-14\"/></svg></li><li><svg viewBox=\"0 0 64 64\"><path fill=\"#d7141f\" d=\"M0 64C0 50 8 43 20 43s22 8 22 21Z\"/><circle fill=\"#d7141f\" cx=\"38\" cy=\"12\" r=\"7\"/><path fill=\"none\" stroke=\"#d7141f\" stroke-width=\"9\" stroke-linecap=\"round\" d=\"M26 50C16 38 22 30 30 26s12-8 8-14\"/></svg></li></ul>",
-      "css": ".ds-tiles { display: flex; gap: 0.375rem; list-style: none; margin: 0; padding: 0; } .ds-tiles svg { display: block; width: 2.5rem; height: 2.5rem; box-sizing: border-box; border: 2px solid #141414; background: #fdfdfb; filter: grayscale(1); transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 300ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-tiles .ready svg { border-color: #0050b4; background: #0050b4; filter: none; }"
+      "refersTo": "sheet",
+      "description": "Painted slab only: the product lays a rendered nine-slice over it. Phone form: runs off the bottom of the screen, so no lower rim.",
+      "html": "<section class=\"ds-sheet\"><div><h2>Who wrote this?</h2><button class=\"ds-x\" aria-label=\"Close\"><svg viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z\"/></svg></button></div><p>Guess right and you get 1 point.</p></section>",
+      "css": ".ds-sheet { border-radius: 2rem 2rem 0 0; background: #fee162; padding: 1.5rem 1.25rem 1.75rem; font-family: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif; font-size: 1.0625rem; font-weight: 700; color: var(--color-ink, #43122a); box-shadow: 0 -24px 50px rgb(90 30 20 / 0.35); } .ds-sheet div { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; } .ds-sheet p { margin: 0.625rem 0 0; } .ds-sheet h2 { margin: 0; padding-top: 0.5rem; font-family: 'Cherry Bomb One', ui-rounded, system-ui, sans-serif; font-weight: 400; font-size: 1.875rem; line-height: 1.05; color: var(--color-berry, #c50f38); text-shadow: 0 1px 0 #fff, 0 3px 0 rgb(150 60 0 / 0.2); } .ds-x { display: grid; box-sizing: border-box; width: 3rem; height: 3rem; flex-shrink: 0; cursor: pointer; place-items: center; border: 0; border-radius: 22.4px; background: linear-gradient(to top, #42472a 11px, #147481 0); padding: 0 0 0.375rem; font-size: 1.125rem; color: #fff; transition: transform 150ms, filter 150ms; } .ds-x svg { width: 1.2em; height: 1.2em; fill: currentColor; } .ds-x:hover { filter: brightness(1.03); } .ds-x:active { transform: translateY(4px) scale(0.985); filter: brightness(0.93); } .ds-x:focus-visible { outline: 4px solid var(--color-focus, #0a5cd6); outline-offset: 2px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Shape Workshop",
-    "overview": "Every round is one composition exercise from a Bauhaus foundation course: a truth, some lies, the players, laid out on a white worktable with a faint grid. Three primaries each have exactly one job. The red circle marks what is chosen, active or true. The blue square holds structure and the players. The yellow triangle warns. Ink draws the lines that connect them. Nothing is decorated; every shape on screen is saying something about the game state.\n\nThe surface is light, flat and square-cornered. Depth comes from two planes only: the gridded worktable (paper) where compositions sit, and the plain white sheet where the player reads and acts, separated by a 2px ink rule. One geometric sans, League Spartan, carries everything, with lowercase semibold headlines set tight. The players' birds are the only drawn figures; they keep their hand-drawn character, recoloured to the primaries, and stand on blue tiles.\n\nThis world refuses the candy quiz show: no glossy buttons, no podium, no patterned background behind the play area. It also refuses dark mode: the worktable is white by definition.",
+    "northStar": "Hatch",
+    "overview": "Every answer is an egg. The room watches it drop in, shake and crack, and the liar is sitting inside. The truth is a golden egg with rays behind it, and winners end the game sitting in golden eggs on a plinth.\n\nEverything is a glossy vinyl toy on a sunny yellow shelf: eggs, birds, buttons, panels, even the wordmark. The toys are the project's own 3D renders, thick, rounded and lit from above. The players' birds are the characters; the interface is the set of blanks they stand on. Bright and silly in feeling, but plain in reading: dark ink on cream, large type, one obvious thing to press.\n\nIt must never resemble the game Zarta: no blue diamond background, no green or purple candy buttons, no podium steps, no coins, energy or gems.",
     "keyCharacteristics": [
-      "Primaries rationed by role: red circle = chosen/true, blue square = structure/players, yellow triangle = warning.",
-      "Square corners everywhere; the circle exists only as a glyph or a shape, never as a rounded container.",
-      "Two planes: gridded paper worktable above or beside, white sheet below or right, split by a 2px ink rule.",
-      "One family, lowercase semibold headlines at -0.035em.",
-      "Flat. No shadows, no gradients except the 1px grid lines.",
-      "Motion is straight-line and rare: the reveal stage rise and the home composition settling, both behind `prefers-reduced-motion: no-preference`."
+      "Yellow shelf behind everything, with an orange hill along the bottom that stays put while the page scrolls.",
+      "Every control and container is a thick vinyl slab with a visible lower rim.",
+      "Red acts, teal opens or marks what is chosen, cream is neutral, gold belongs to the truth and the winner.",
+      "Chunky toy lettering for what is shouted, a rounded sans for what is read.",
+      "Motion tells the story of the egg, with a deliberate bounce; reduced motion turns it into plain state changes."
     ],
     "rules": [
-      { "name": "The One Job Rule", "body": "Each primary keeps its shape and its meaning. Red is never a container for structure, blue never marks the answer, yellow never decorates. If a new element needs a primary, decide which of the three meanings it carries; if none, it is ink.", "section": "colors" },
-      { "name": "The Yellow Band Rule", "body": "Yellow appears only as a filled shape or band with ink on it. An alert is a yellow band with an ink triangle and ink text. Yellow never carries text against paper or sheet, and nothing is ever written in yellow.", "section": "colors" },
-      { "name": "The Triad Exception", "body": "Outside the alert role, the triangle appears only alongside the circle and square as the full three-shape set: the brand mark in the header, the favicon, the home composition, the four-letter room code, the how-to-play legend.", "section": "colors" },
-      { "name": "The Lowercase Headline Rule", "body": "Every headline is League Spartan semibold, lowercase, tracking -0.035em, set through the `title` treatment. Player nicknames inside a headline keep their own case.", "section": "typography" },
-      { "name": "The One Family Rule", "body": "One typeface for everything. Hierarchy comes from size, weight (400/500/600) and case, never from a second family.", "section": "typography" },
-      { "name": "The Flat Sheet Rule", "body": "No box-shadow, no gradient fills, no blur. If something needs to stand out, give it a primary by role or an ink border.", "section": "elevation" },
-      { "name": "The Square Container Rule", "body": "A container is never rounded. A circle is a thing on the page, not the shape of a box.", "section": "shapes" },
-      { "name": "The Shape Per Action Rule", "body": "Every button carries its shape at the trailing edge: a 14px square for ordinary actions, a 14px circle for the one action that moves the game on.", "section": "shapes" }
+      {
+        "name": "The Red Acts Rule",
+        "body": "One red slab per screen: the move that takes the game forward. While that move is not possible yet, the button is cream or disabled.",
+        "section": "colors"
+      },
+      {
+        "name": "The Never Colour Alone Rule",
+        "body": "Every colour signal has a partner. Chosen options show a check, ready birds get a check badge, your own seat also says \"you\", rank changes have an arrow and a number.",
+        "section": "colors"
+      },
+      {
+        "name": "The Berry On Yellow Rule",
+        "body": "Berry on the shelf is for title sizes only (3.5:1 over the hill). Smaller berry text goes on a cream, white or sheet surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shout And Read Rule",
+        "body": "Cherry Bomb One is for short things: titles, buttons, numbers, names. Facts, answers, hints and rules are always M PLUS Rounded 1c.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Copy Rule",
+        "body": "Sentence case, no em or en dashes and no emoji in visible copy. Every string must fit in English and Azerbaijani.",
+        "section": "typography"
+      },
+      {
+        "name": "The Twelve As Three Rule",
+        "body": "Above six players the same screen changes density: birds go from three to four columns (six while others are still writing), score rows get thinner, stage crowds stand in two rows, small lies pair up. Check every player list at 3 and at 12.",
+        "section": "layout"
+      },
+      {
+        "name": "The Slab Rule",
+        "body": "A new surface is a rendered vinyl blank cut as a nine-slice border image, with the same slab painted in plain colour underneath: its own face, edge and rim height. The paint hides hairlines between the nine pieces at fractional pixel ratios (1.25, 2.625, 2.75) and keeps text readable before the art loads.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two Corners Rule",
+        "body": "A panel, field, option or row must be a little taller than two of its corners, or the side rims jump. Scale the corner down for small pieces: 0.42 for panels, 0.3 for fields and rows, 0.22 for crowded rows. Buttons are the exception: their corners are larger than half the height on purpose, so the browser shrinks them into a pill.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Gold Rule",
+        "body": "The golden egg and the rays appear only for the truth and the winner. Never use them as decoration or for a reward.",
+        "section": "shapes"
+      }
     ],
     "dos": [
-      "**Do** pick the primary by meaning: red circle for chosen, active or true; blue square for structure and players; yellow triangle for warnings.",
-      "**Do** keep every corner square (0) and draw circles only as glyphs and figures.",
-      "**Do** set headlines lowercase in League Spartan 600 at -0.035em, and check any new copy in Azerbaijani (ə, Ə, İ, ı).",
-      "**Do** put ink text on yellow and sheet text on red and blue; keep red on sheet at 5:1 or better.",
-      "**Do** put birds on blue tiles, and show players who are not ready as greyscale ink outlines at full opacity.",
-      "**Do** put all motion behind `prefers-reduced-motion: no-preference`, using the straight ease (cubic-bezier(0.22, 1, 0.36, 1)) and straight-line paths.",
-      "**Do** keep the primary action in a sticky action bar when a list can outgrow the screen."
+      "**Do** keep one red action per screen, and teal for secondary actions and for what is chosen.",
+      "**Do** give every new surface its own render plus a matching painted face and edge.",
+      "**Do** leave more padding at the bottom of a slab than at the top, so text stays off the rim.",
+      "**Do** pair every colour signal with a check, text, an arrow or a position.",
+      "**Do** test each screen with 3 and 12 players, long nicknames, both languages and a phone under 700px tall.",
+      "**Do** put new animation behind `prefers-reduced-motion: no-preference`, and make the still state tell the same story."
     ],
     "donts": [
-      "**Don't** add a dark theme; the worktable is white.",
-      "**Don't** round containers, or use the circle as a pill or card shape.",
-      "**Don't** write text in yellow or put yellow behind anything except a warning or the full three-shape set.",
-      "**Don't** fade players to show they are not ready; opacity is not a state.",
-      "**Don't** add shadows, gradients, gloss or candy-coloured buttons.",
-      "**Don't** build a podium for winners; winners stand on the line with the red circle behind them.",
-      "**Don't** put a diamond or other pattern behind the play area; the only background texture is the 32px rule grid.",
-      "**Don't** add a second typeface, or a face without Azerbaijani coverage.",
-      "**Don't** add new motion moments beyond the reveal stage and the settle (home composition, winner circle)."
+      "**Don't** resemble Zarta: no blue diamond background, no green or purple candy buttons, no podium steps, no coins, energy or gems.",
+      "**Don't** use the golden egg or rays for anything but the truth and the winner.",
+      "**Don't** show an author, or hint at one, before the egg cracks.",
+      "**Don't** rank winners by height; tied winners share one level.",
+      "**Don't** set small berry text straight on the yellow shelf.",
+      "**Don't** smooth the bounce away; it is the toy pop.",
+      "**Don't** write em dashes, en dashes or emoji in visible copy."
     ]
   }
 }

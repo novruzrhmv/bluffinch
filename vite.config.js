@@ -7,10 +7,15 @@ export default defineConfig({
     plugins: [
         laravel({
             input: ['resources/css/app.css', 'resources/js/app.js', 'resources/js/room.js'],
+            assets: ['resources/images/**'],
             refresh: true,
             fonts: [
-                bunny('League Spartan', {
-                    weights: [400, 500, 600, 700],
+                bunny('Cherry Bomb One', {
+                    weights: [400],
+                    subsets: ['latin', 'latin-ext'],
+                }),
+                bunny('M PLUS Rounded 1c', {
+                    weights: [700, 800],
                     subsets: ['latin', 'latin-ext'],
                 }),
             ],

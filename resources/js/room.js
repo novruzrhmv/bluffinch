@@ -52,19 +52,6 @@ document.addEventListener('alpine:init', () => {
             }
         },
 
-        revealed(event) {
-            if (!event.target.matches('.reveal-step')) {
-                return;
-            }
-
-            event.target.scrollIntoView({ block: 'nearest' });
-
-            // A phone that reconnects mid-reveal opens with earlier steps already shown. Those stay quiet.
-            if (event.elapsedTime < 0.5 && event.target.dataset.answer) {
-                sounds.play(event.target.dataset.answer);
-            }
-        },
-
         async share(url) {
             if (navigator.share) {
                 return navigator.share({ url }).catch(() => {});
@@ -76,8 +63,61 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    /**
+     * Walks every phone through the reveal on the server's clock: each answer in two beats, then who fooled whom, then the scores.
+     * A phone that comes back halfway opens at the same moment as the others.
+     */
+    Alpine.data('reveal', (elapsed, { stepSeconds, authorAfterSeconds, recapSeconds, tunes }) => ({
+        view: 0,
+        beat: 0,
+        chosen: false,
+        timer: null,
+
+        init() {
+            const startedAt = Date.now() - elapsed * 1000;
+
+            this.follow(startedAt);
+            this.timer = setInterval(() => this.follow(startedAt, true), 100);
+        },
+
+        destroy() {
+            clearInterval(this.timer);
+        },
+
+        follow(startedAt, isLive = false) {
+            const seconds = (Date.now() - startedAt) / 1000;
+            const step = Math.floor(seconds / stepSeconds);
+            const recapAt = tunes.length * stepSeconds;
+
+            if (step < tunes.length) {
+                const beat = seconds % stepSeconds < authorAfterSeconds ? 0 : 1;
+
+                if (isLive && beat === 1 && (this.view !== step || this.beat === 0)) {
+                    sounds.play(tunes[step]);
+                }
+
+                [this.view, this.beat] = [step, beat];
+            } else if (!this.chosen) {
+                this.show(seconds < recapAt + recapSeconds ? 'recap' : 'scores');
+            }
+        },
+
+        show(view) {
+            if (this.view !== view) {
+                this.view = view;
+                scrollTo({ top: 0, behavior: 'instant' });
+            }
+        },
+
+        /** Someone who picks a tab or is still reading is not moved on. */
+        stay(view = this.view) {
+            this.chosen = true;
+            this.show(view);
+        },
+    }));
+
     /** Readiness only grows within a stage, so the list from the render and the pushed one are joined. */
-    Alpine.data('waiting', (players, readyAtRender, me, locale, messages) => ({
+    Alpine.data('waiting', (players, readyAtRender, me, messages) => ({
         isReady(id, ready) {
             return readyAtRender.includes(id) || ready.includes(id);
         },
@@ -86,7 +126,10 @@ document.addEventListener('alpine:init', () => {
             const names = players.filter(({ id }) => id !== me && !this.isReady(id, ready)).map(({ name }) => name);
 
             if (names.length > 0) {
-                return messages.waiting.replace(':names', new Intl.ListFormat(locale, { type: 'conjunction' }).format(names));
+                // Browsers have no Azerbaijani list rules, so the joining word is ours.
+                const list = names.length > 1 ? `${names.slice(0, -1).join(', ')} ${messages.and} ${names.at(-1)}` : names[0];
+
+                return messages.waiting.replace(':names', () => list);
             }
 
             return this.isReady(me, ready) ? '' : messages.rest;

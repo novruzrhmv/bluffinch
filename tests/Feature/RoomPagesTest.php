@@ -36,7 +36,7 @@ function phoneOf(Player $player): Testable
  */
 function choicesOn(Testable $phone): array
 {
-    preg_match_all('/<label wire:key="option-(\d+)".*?<\/label>/s', $phone->html(), $matches);
+    preg_match_all('/<li wire:key="option-(\d+)".*?<\/li>/s', $phone->html(), $matches);
 
     return array_combine($matches[1], $matches[0]);
 }
@@ -293,7 +293,7 @@ it('clears old choices on a phone that slept through a whole game', function () 
 });
 
 describe('the reveal stage', function () {
-    it('points at who wrote each fake and how many fell for it, then at who found the truth', function () {
+    it('opens the fakes nobody believed first, then asks who wrote the big lie before it tells, and ends with the truth', function () {
         $players = startGame(3);
         [$ann, $ben, $cem] = $players->all();
         $players->each(fn (Player $player, int $index) => app(Game::class)->write($player, "fake {$index}"));
@@ -301,7 +301,35 @@ describe('the reveal stage', function () {
         app(Game::class)->pick($cem, positionOf($ann->room, 'fake 0'));
         endPhase($ann);
 
-        phoneOf($ann)->assertSeeInOrder(['Player 1 wrote it', 'Fooled 2', 'Fooled nobody', 'Nobody found it']);
+        phoneOf($ben)->assertSeeInOrder([
+            'Fake 1', 'Nobody fell for these.',
+            'Fake 0', 'Who wrote this?', '2 players believed it.', 'Player 1 wrote it.', 'Fooled Player 2, Player 3.',
+            'This one is true.', 'Nobody found it.',
+        ]);
+    });
+
+    it('gives nobody the points for a fake we planted ourselves', function () {
+        [$ann, $ben] = startGame(3, question: ['decoys' => ['planted fake']])->all();
+        app(Game::class)->write($ann, 'fake 0');
+        endPhase($ann);
+        app(Game::class)->pick($ben, positionOf($ann->room, 'planted fake'));
+        endPhase($ann);
+
+        phoneOf($ben)->assertSeeInOrder(['Planted fake', 'We planted this one.', 'Fooled Player 2.', 'Fooled you', 'Planted by us'])
+            ->assertDontSee('+2');
+    });
+
+    it('shows double points in the last round, as they are counted', function () {
+        [$ann, $ben, $cem] = startGame(3)->all();
+        Room::query()->whereKey($ann->room_id)->update(['round_count' => 1]);
+        app(Game::class)->write($ann, 'fake 0');
+        endPhase($ann);
+        app(Game::class)->pick($ben, positionOf($ann->room, 'fake 0'));
+        app(Game::class)->pick($cem, positionOf($ann->room, 'truth'));
+        endPhase($ann);
+
+        phoneOf($ann)->assertSeeInOrder(['You wrote it.', '+4', 'You fooled', '+4', 'Found the truth', '+6']);
+        expect($ann->fresh()->score)->toBe(4)->and($cem->fresh()->score)->toBe(6);
     });
 });
 
@@ -399,7 +427,7 @@ it('plays a whole game through the pages', function (string $locale) {
         phoneOf($players[2])->call('pick')->assertHasErrors('pick')->set('position', $truth)->call('pick')->assertHasNoErrors()
             ->assertSeeHtmlInOrder([
                 "Ann {$number}", __('Fooled :names.', ['names' => 'Ben']),
-                Str::ucfirst(Str::lower($ann->room->fresh()->round()->question->answer)), __('The truth. Found by :names.', ['names' => 'Ann, Cem']),
+                Str::ucfirst(Str::lower($ann->room->fresh()->round()->question->answer)), __('Found by :names.', ['names' => 'Ann, Cem']),
                 __('Scores'),
             ]);
 

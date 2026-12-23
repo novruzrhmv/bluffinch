@@ -29,30 +29,27 @@ new class extends Component
 ?>
 
 <div>
-    <x-plates>
-        <x-slot:top>
-            <x-site-header />
-            <x-plate-title>
-                {{ __('Reports') }}
-                <x-slot:note>{{ __('Rude words you find here can go on the blocked list.') }}</x-slot:note>
-            </x-plate-title>
-        </x-slot:top>
+    <x-screen>
+        <div class="mx-auto w-full max-w-2xl pt-6 pb-10">
+            <h1 tabindex="-1" class="title">{{ __('Reports') }}</h1>
+            <p class="mt-1">{{ __('Rude words you find here can go on the blocked list.') }}</p>
 
-        <ul class="grid gap-7">
-            @forelse ($this->reports as $reportedId => $reports)
-                <li wire:key="reported-{{ $reportedId }}" class="min-w-0">
-                    <h2 class="text-3xl leading-none font-semibold tracking-[-0.03em] break-words">{{ $reports->first()->nickname }}</h2>
-                    <p class="text-base">{{ __('Reported by :count, :date.', ['count' => $reports->count(), 'date' => $reports->first()->created_at->isoFormat('LLL')]) }}</p>
-                    <ul class="mt-2 grid gap-1">
-                        @foreach ($reports->pluck('answers')->flatten()->unique() as $answer)
-                            <li class="break-words">{{ $answer }}</li>
-                        @endforeach
-                    </ul>
-                    <button type="button" wire:click="finish({{ $reportedId }})" wire:confirm="{{ __('Delete the reports about :name?', ['name' => $reports->first()->nickname]) }}" class="btn mt-3 w-full">{{ __('Done, delete') }}</button>
-                </li>
-            @empty
-                <li class="text-xl font-semibold">{{ __('Nothing to read.') }}</li>
-            @endforelse
-        </ul>
-    </x-plates>
+            <ul class="mt-5 grid gap-3">
+                @forelse ($this->reports as $reportedId => $reports)
+                    <li wire:key="reported-{{ $reportedId }}" class="panel min-w-0 px-5 pt-4 pb-8">
+                        <h2 class="subtitle break-words">{{ $reports->first()->nickname }}</h2>
+                        <p class="text-base">{{ __('Reported by :count, :date.', ['count' => $reports->count(), 'date' => $reports->first()->created_at->isoFormat('LLL')]) }}</p>
+                        <ul class="mt-2 grid gap-1">
+                            @foreach ($reports->pluck('answers')->flatten()->unique() as $answer)
+                                <li class="break-words">{{ $answer }}</li>
+                            @endforeach
+                        </ul>
+                        <button type="button" wire:click="finish({{ $reportedId }})" wire:confirm="{{ __('Delete the reports about :name?', ['name' => $reports->first()->nickname]) }}" class="btn btn-alt mt-3">{{ __('Done, delete') }}</button>
+                    </li>
+                @empty
+                    <li class="panel px-5 pt-4 pb-7">{{ __('Nothing to read.') }}</li>
+                @endforelse
+            </ul>
+        </div>
+    </x-screen>
 </div>

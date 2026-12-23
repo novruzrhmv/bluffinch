@@ -1,33 +1,27 @@
+@use('App\Enums\Bird')
+
 <x-layouts::app>
-    <x-plates drawing>
-        <x-slot:top>
-            <x-site-header />
-
-            <div class="flex grow flex-col px-[max(1.5rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-7 short:pt-3 lg:px-10 lg:pt-12">
-                <h1 class="max-w-[11ch] text-6xl leading-[0.86] title text-balance short:text-5xl lg:text-8xl">{{ __('Your friends are lying.') }}</h1>
-
-                {{-- The game in three shapes: the truth, a lie, and a player. The square stands on the line where the sheet begins. --}}
-                <svg viewBox="0 0 360 290" preserveAspectRatio="xMidYMax meet" aria-hidden="true" class="mt-5 max-h-[32dvh] w-full grow short:mt-3 lg:max-h-[58dvh]">
-                    <path class="stroke-ink" stroke-width="2" d="M0 236H360M254 0V290" />
-                    <circle class="settle fill-red" style="--from: -56px 0" cx="126" cy="134" r="88" />
-                    <path class="settle fill-yellow" style="--from: 0 -56px; --delay: 90ms" d="M214 30 298 176H130Z" />
-                    <g class="settle" style="--from: 56px 0; --delay: 180ms">
-                        <rect class="fill-blue" x="196" y="170" width="120" height="120" />
-                        <use href="#bird-hoopoe" x="196" y="170" width="120" height="120" />
-                    </g>
-                    <circle class="fill-ink" cx="44" cy="236" r="7" />
-                </svg>
+    <x-screen :back="false">
+        <div class="flex flex-1 flex-col lg:grid lg:grid-cols-[5fr_6fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:gap-x-12">
+            <div class="text-center lg:row-start-2 lg:text-left">
+                <h1><x-art name="word" alt="{{ config('app.name') }}" fetchpriority="high" class="-mx-2 -mb-3 aspect-[840/280] w-[calc(100%+1rem)] max-w-none short:-my-4 short:mx-auto short:w-4/5 lg:-ml-6 lg:w-[34rem]" /></h1>
+                <p class="mx-auto mt-2 max-w-[30ch] leading-snug text-balance lg:mx-0 lg:text-xl">{{ __('One strange fact. One truth. A flock of convincing fakes.') }}</p>
             </div>
-        </x-slot:top>
 
-        <p class="max-w-[34ch] leading-snug short:text-base lg:text-xl">{{ __('One strange fact. One truth. A flock of convincing fakes. Spot the real one.') }}</p>
+            <x-stage class="min-h-56 lg:col-start-2 lg:row-span-4 lg:row-start-1 lg:mx-0">
+                <span class="bottom-[calc(var(--u)*-8)] left-[4%] h-[calc(var(--u)*64)] w-[92%] rounded-full bg-radial-[closest-side] from-[rgb(150_70_0/0.45)] to-transparent"></span>
+                <x-nest data-egg :bird="Bird::Peacock" mood="happy" shell="egg2" lid="loose" class="hero-egg is-side left-[calc(var(--u)*16)] mb-[calc(var(--u)*36)] [--egg:calc(var(--u)*150)]" />
+                <x-nest data-egg :bird="Bird::Toucan" mood="happy" shell="egg3" lid="loose" class="hero-egg is-side left-[calc(var(--u)*224)] mb-[calc(var(--u)*42)] [--egg:calc(var(--u)*150)] [--wait:1.3s]" />
+                <x-nest data-egg :bird="Bird::Hoopoe" mood="sly" lid="loose" class="hero-egg is-open left-[calc(var(--u)*61)] [--egg:calc(var(--u)*268)]" />
+            </x-stage>
 
-        <div class="mt-5 grid gap-2 short:mt-3 lg:mt-9">
-            <a href="{{ route('start') }}" class="btn btn-primary">{{ __('Start a room') }}</a>
-            <a href="{{ route('join') }}" class="btn">{{ __('Enter a code') }}</a>
-            <a href="{{ route('play') }}" class="btn">{{ __('Play now') }}</a>
+            <div class="action-bar grid gap-2 lg:row-start-3 lg:mt-8 lg:max-w-md">
+                <a href="{{ route('start') }}" class="btn btn-primary">{{ __('Start a room') }}</a>
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="{{ route('join') }}" class="btn">{{ __('Enter a code') }}</a>
+                    <a href="{{ route('play') }}" class="btn">{{ __('Play now') }}</a>
+                </div>
+            </div>
         </div>
-
-        <p class="mt-3 flex gap-6 short:mt-1"><a href="{{ route('privacy') }}" class="quiet-btn">{{ __('Privacy') }}</a><a href="{{ route('terms') }}" class="quiet-btn">{{ __('Terms') }}</a></p>
-    </x-plates>
+    </x-screen>
 </x-layouts::app>

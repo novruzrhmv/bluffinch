@@ -11,15 +11,20 @@ use Illuminate\Support\Collection;
 #[Fillable(['question_id', 'game', 'number'])]
 class Round extends Model
 {
-    public const REVEAL_STEP_SECONDS = 3;
+    public const REVEAL_STEP_SECONDS = 5;
 
-    private const SCORES_SECONDS = 10;
+    /** Within a step, the answer and the players who believed it stand alone for this long before its author shows. */
+    public const AUTHOR_AFTER_SECONDS = 2;
+
+    public const RECAP_SECONDS = 9;
+
+    public const TRUTH_POINTS = 3;
+
+    public const FOOLED_POINTS = 2;
+
+    private const SCORES_SECONDS = 7;
 
     private const MAX_FAKES_OPENED_ALONE = 5;
-
-    private const TRUTH_POINTS = 3;
-
-    private const FOOLED_POINTS = 2;
 
     private const TAG_POINTS = 1;
 
@@ -58,7 +63,7 @@ class Round extends Model
     }
 
     /**
-     * The fakes that fooled most people open one at a time, then the other fakes together, then the truth.
+     * The tension builds: first the fakes that fooled nobody, together, then the others one at a time up to the biggest lie, then the truth.
      *
      * @return Collection<int, Collection<int, Answer>>
      */
@@ -72,12 +77,17 @@ class Round extends Model
             fn (Answer $answer, int $index) => $index < self::MAX_FAKES_OPENED_ALONE && $answer->picks->isNotEmpty(),
         );
 
-        return $best->map(fn (Answer $answer) => collect([$answer]))->push($others, $truth)->filter->isNotEmpty()->values();
+        return $best->map(fn (Answer $answer) => collect([$answer]))->push($others)->reverse()->push($truth)->filter->isNotEmpty()->values();
     }
 
     public function revealSeconds(): int
     {
-        return $this->revealSteps()->count() * self::REVEAL_STEP_SECONDS + self::SCORES_SECONDS;
+        return $this->revealSteps()->count() * self::REVEAL_STEP_SECONDS + self::RECAP_SECONDS + self::SCORES_SECONDS;
+    }
+
+    public function multiplier(): int
+    {
+        return $this->number === $this->room->round_count ? self::LAST_ROUND_MULTIPLIER : 1;
     }
 
     public function hasAnswerLike(string $text): bool
@@ -93,7 +103,7 @@ class Round extends Model
      */
     public function points(): array
     {
-        $multiplier = $this->number === $this->room->round_count ? self::LAST_ROUND_MULTIPLIER : 1;
+        $multiplier = $this->multiplier();
         $points = [];
 
         $award = function (?int $playerId, int $amount) use (&$points, $multiplier): void {

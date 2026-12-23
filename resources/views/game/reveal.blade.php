@@ -1,63 +1,56 @@
-@use('App\Models\Pick')
 @use('App\Models\Round')
 
 @php
     $round = $room->round();
     $steps = $round->revealSteps();
-
-    // Elapsed time keeps a phone that reconnects in step with the others.
-    $elapsed = $round->revealSeconds() - $milliseconds / 1000;
-    $delay = fn (int $step) => round($step * Round::REVEAL_STEP_SECONDS - $elapsed, 1).'s';
-    [$before, $after] = explode('____', $round->question->prompt);
+    $isLast = $room->current_round === $room->round_count;
+    $isTruth = fn ($answers) => $answers->first()->is_truth;
 @endphp
 
-<x-plates pinned x-on:animationstart="revealed($event)">
-    <x-slot:top>
-        @include('game.question')
-    </x-slot:top>
+<div
+    wire:ignore
+    x-data="reveal({{ $round->revealSeconds() - $milliseconds / 1000 }}, @js([
+        'stepSeconds' => Round::REVEAL_STEP_SECONDS,
+        'authorAfterSeconds' => Round::AUTHOR_AFTER_SECONDS,
+        'recapSeconds' => Round::RECAP_SECONDS,
+        'tunes' => $steps->map(fn ($answers) => $isTruth($answers) ? 'truth' : 'fake'),
+    ]))"
+    class="flex flex-1 flex-col"
+>
+    <h1 tabindex="-1" class="sr-only">{{ __('The answers') }}</h1>
 
-    <h1 tabindex="-1" class="text-4xl leading-none title">{{ __('Who fooled whom') }}</h1>
-    <p class="mt-3 text-base" lang="{{ $room->locale }}">{{ $before }}<span class="inline-block w-[3ch] border-b-[3px] border-red"><span class="sr-only" lang="{{ app()->getLocale() }}">{{ __('blank') }}</span></span>{{ $after }}</p>
-
-    <ol wire:ignore class="mt-4 grid gap-2.5">
-        @foreach ($steps as $step => $answers)
-            @foreach ($answers as $answer)
-                @php
-                    $names = $answer->picks->pluck('player.nickname')->join(', ');
-                    [$rightTags, $wrongTags] = $answer->tags->partition(fn (Pick $tag) => $tag->tagged_player_id === $answer->player_id);
-                @endphp
-
-                <li wire:key="revealed-{{ $answer->position }}" data-answer="{{ $answer->is_truth ? 'truth' : 'fake' }}" @class(['reveal-step grid scroll-mb-6 grid-cols-[1rem_1fr] gap-x-3 px-4 py-3 leading-tight', 'bg-red text-sheet' => $answer->is_truth, 'border-2 border-ink' => ! $answer->is_truth]) style="animation-delay: {{ $delay($step) }}">
-                    @if ($answer->is_truth)
-                        <span aria-hidden="true" class="mt-1 size-4 rounded-full bg-sheet"></span>
-                    @else
-                        <x-shape kind="square" class="mt-1 size-4" />
-                    @endif
-                    <div class="min-w-0">
-                        <p class="text-xl font-semibold break-words" lang="{{ $room->locale }}">{{ $answer->shown($room->locale) }}</p>
-                        <p class="mt-1 text-base">
-                            @if ($answer->is_truth)
-                                {{ $names === '' ? __('The truth. Nobody found it.') : __('The truth. Found by :names.', ['names' => $names]) }}
-                            @else
-                                {{ $answer->player === null ? __('Planted by us.') : __('Written by :name.', ['name' => $answer->player->nickname]) }}
-                                {{ $names === '' ? __('Fooled nobody.') : __('Fooled :names.', ['names' => $names]) }}
-                            @endif
-                            @if ($rightTags->isNotEmpty())
-                                {{ __('Caught by :names.', ['names' => $rightTags->pluck('player.nickname')->join(', ')]) }}
-                            @endif
-                            @foreach ($wrongTags->groupBy('taggedPlayer.nickname') as $suspect => $tags)
-                                {{ __('Blamed on :name by :names.', ['name' => $suspect, 'names' => $tags->pluck('player.nickname')->join(', ')]) }}
-                            @endforeach
-                        </p>
-                    </div>
-                </li>
+    <div x-show="view < {{ $steps->count() }}" class="flex flex-1 flex-col">
+        <ol class="progress-dots" aria-hidden="true">
+            @foreach ($steps as $step => $answers)
+                <li x-bind:class="{ 'is-done': view > {{ $step }}, 'is-now': view === {{ $step }} }"></li>
             @endforeach
-        @endforeach
-    </ol>
+        </ol>
 
-    <div wire:ignore class="reveal-step mt-8 scroll-mb-6" style="animation-delay: {{ $delay($steps->count()) }}">
-        @include('game.scores', ['points' => $round->points()])
+        <div aria-live="polite" class="flex flex-1 flex-col">
+            @foreach ($steps as $step => $answers)
+                @php($isAlone = $isTruth($answers) || ($answers->count() === 1 && $answers->first()->picks->isNotEmpty()))
+
+                <section x-show="view === {{ $step }}" x-cloak data-beat="0" x-bind:data-beat="beat" data-kind="{{ $isTruth($answers) ? 'truth' : ($isAlone ? 'fake' : 'rest') }}" class="scene">
+                    @include($isAlone ? 'game.scene' : 'game.scene-rest', $isAlone ? ['answer' => $answers->first()] : [])
+                </section>
+            @endforeach
+        </div>
     </div>
 
-    @include('game.seat')
-</x-plates>
+    <section x-show="view === 'recap'" x-cloak x-on:pointerdown="stay()">
+        @include('game.recap')
+    </section>
+
+    <section x-show="view === 'scores'" x-cloak class="lg:mx-auto lg:w-full lg:max-w-2xl">
+        @include('game.scores', ['points' => $round->points()])
+    </section>
+
+    <div x-show="view === 'recap' || view === 'scores'" x-cloak class="action-bar lg:mx-auto lg:w-full lg:max-w-2xl">
+        <p x-data="countdown({{ $milliseconds }}, false)" x-text="@js($isLast ? __('Final result in :seconds') : __('Next round in :seconds')).replace(':seconds', left)" role="timer" class="mb-1.5 text-center tabular-nums"></p>
+        <div class="grid grid-cols-2 gap-2">
+            @foreach (['recap' => __('Who fooled whom'), 'scores' => __('Scores')] as $view => $label)
+                <button type="button" x-on:click="stay('{{ $view }}')" x-bind:aria-pressed="view === '{{ $view }}'" class="btn px-3 text-base">{{ $label }}</button>
+            @endforeach
+        </div>
+    </div>
+</div>

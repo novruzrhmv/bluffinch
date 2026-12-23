@@ -4,22 +4,22 @@
     $round = $room->round();
 @endphp
 
-<x-plates>
-    <x-slot:top>
-        @include('game.question')
-    </x-slot:top>
+<div x-data class="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-2 lg:items-start lg:gap-x-14 lg:pt-8">
+    @include('game.question', $isReady ? ['fill' => $round->answers()->whereBelongsTo($player)->value('text')] : ['live' => '$wire.answer.trim()'])
 
-    @if ($isReady)
-        <h1 tabindex="-1" class="text-4xl leading-none title">{{ __('Your fake is in.') }}</h1>
-    @else
-        <form wire:submit="write">
-            <label for="answer" class="block text-4xl leading-none title">{{ __('Write a fake answer') }}</label>
-            <input id="answer" wire:model="answer" lang="{{ $room->locale }}" maxlength="{{ Game::MAX_ANSWER_LENGTH }}" autocomplete="off" required class="field mt-4" @error('answer') aria-invalid="true" aria-describedby="answer-error" @enderror>
-            <x-field-error for="answer" />
-            <button class="btn btn-primary mt-3 w-full">{{ __('Send the fake') }}</button>
-        </form>
-    @endif
+    <div class="flex flex-1 flex-col">
+        @if ($isReady)
+            <h1 tabindex="-1" class="title mt-5 text-center lg:text-left">{{ __('Your fake is in.') }}</h1>
+        @else
+            <form wire:submit="write" class="mt-5">
+                <h1 tabindex="-1"><label for="answer" class="title">{{ __('Write a fake answer') }}</label></h1>
+                <p id="answer-hint" class="mt-0.5">{{ __('Make it sound true.') }}</p>
+                <input id="answer" wire:model="answer" lang="{{ $room->locale }}" maxlength="{{ Game::MAX_ANSWER_LENGTH }}" autocomplete="off" required class="field mt-2" aria-describedby="answer-hint answer-error" @error('answer') aria-invalid="true" @enderror>
+                <x-field-error for="answer" />
+                <button class="btn btn-primary mt-2.5">{{ __('Send the fake') }}</button>
+            </form>
+        @endif
 
-    @include('game.waiting')
-    @include('game.seat')
-</x-plates>
+        @include('game.waiting')
+    </div>
+</div>

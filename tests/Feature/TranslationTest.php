@@ -8,7 +8,7 @@ test('every interface text has an azerbaijani translation', function () {
     $used = collect(File::allFiles(resource_path('views')))
         ->merge(File::allFiles(app_path()))
         ->flatMap(function ($file) {
-            preg_match_all("/__\('((?:[^'\\\\]|\\\\.)+)'/", $file->getContents(), $matches);
+            preg_match_all("/(?:__|trans_choice)\('((?:[^'\\\\]|\\\\.)+)'/", $file->getContents(), $matches);
 
             return $matches[1];
         })
@@ -22,6 +22,6 @@ test('every interface text has an azerbaijani translation', function () {
 test('the home page is shown in the chosen language', function (string $locale, string $headline) {
     $this->withSession(['locale' => $locale])->get('/')->assertOk()->assertSee($headline);
 })->with([
-    ['en', 'Your friends are lying.'],
-    ['az', 'Dostların yalan danışır.'],
+    ['en', 'One strange fact. One truth. A flock of convincing fakes.'],
+    ['az', 'Bir qəribə fakt. Bir həqiqət. Bir sürü inandırıcı yalan.'],
 ]);

@@ -6,250 +6,890 @@
 @custom-variant short (@media (max-height: 700px) and (width < 64rem));
 
 @theme {
-    --font-sans: 'League Spartan', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'M PLUS Rounded 1c', ui-rounded, system-ui, sans-serif;
+    --font-display: 'Cherry Bomb One', ui-rounded, system-ui, sans-serif;
 
-    /* The worktable, and the white sheets that lie on it. */
-    --color-paper: #f3f3ef;
-    --color-sheet: #fdfdfb;
-    --color-rule: #dcdcd5;
-    --color-grey: #e3e3dd;
-    --color-graphite: #55554f;
-    --color-ink: #141414;
+    /* A sunny shelf: yellow behind everything, red to act, teal for tools and everything you tap to open. */
+    --color-sun: #ffd42e;
+    --color-hill: #ffb81c;
+    --color-honey: #ffdd3c;
+    --color-cream: #fff3b8;
+    --color-shell: #fffdf7;
+    --color-ink: #43122a;
+    --color-berry: #c50f38;
+    --color-gain: #964200;
+    --color-lagoon: #147481;
+    --color-focus: #0a5cd6;
 
-    /* Each primary has one job: the circle marks what is chosen or true, the square holds structure, the triangle warns. */
-    --color-red: #d7141f;
-    --color-red-deep: #b30f19;
-    --color-blue: #0050b4;
-    --color-yellow: #ffc600;
-
-    --ease-straight: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@utility triangle {
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    --ease-pop: cubic-bezier(0.2, 1.6, 0.4, 1);
+    --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
     html {
-        @apply motion-safe:scroll-smooth;
+        @apply bg-sun;
+    }
+
+    /* Toys may hang over the edge of a phone without making the page wider. Set on both, or the browser hands the body's rule to the window. */
+    html,
+    body {
+        @apply overflow-x-clip;
+    }
+
+    /* The shelf stays put while the page scrolls over it. */
+    body::before {
+        @apply fixed inset-0 -z-10 content-[''];
+        background:
+            radial-gradient(130% 46% at 50% 100%, var(--color-hill) 0 99%, transparent),
+            linear-gradient(#ffe66b, var(--color-sun) 60%);
     }
 
     :focus-visible {
-        outline: 3px solid var(--color-blue);
-        outline-offset: 3px;
-    }
-}
-
-@layer components {
-    /* The faint grid every composition is set against. */
-    .worktable {
-        background-color: var(--color-paper);
-        background-image:
-            linear-gradient(var(--color-rule) 1px, transparent 1px),
-            linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
-        background-size: 2rem 2rem;
-    }
-
-    .title {
-        @apply font-semibold tracking-[-0.035em] lowercase;
+        outline: 4px solid var(--color-focus);
+        outline-offset: 2px;
     }
 
     [tabindex='-1']:focus {
         outline: none;
     }
 
-    .btn {
-        @apply flex min-h-14 cursor-pointer items-center justify-between gap-4 border-2 border-blue bg-sheet px-4 text-left text-lg leading-tight font-semibold text-blue transition-colors duration-150 ease-straight hover:bg-blue hover:text-sheet motion-safe:active:translate-y-px short:min-h-12;
+    [x-cloak] {
+        display: none !important;
+    }
+}
 
-        /* Every action carries its shape: a square for most, a circle for the one that moves the game on. */
-        &::after {
-            @apply size-3.5 shrink-0 bg-current transition-transform duration-200 ease-straight content-[''];
+@layer components {
+    /* One column on a phone, a wide table on a desk. */
+    .screen {
+        @apply mx-auto flex min-h-dvh w-full max-w-md flex-col px-[max(1.125rem,env(safe-area-inset-left),env(safe-area-inset-right))] pt-[max(0.875rem,env(safe-area-inset-top))] lg:max-w-6xl lg:px-10 lg:pt-6;
+    }
+
+    .title {
+        @apply font-display text-4xl leading-[1.05] font-normal text-balance break-words text-berry;
+        text-shadow:
+            0 1px 0 #fff,
+            0 3px 0 rgb(150 60 0 / 0.2);
+    }
+
+    .subtitle {
+        @apply font-display text-2xl leading-tight font-normal text-balance text-berry;
+    }
+
+    .points {
+        @apply font-display text-xl leading-none font-normal text-gain;
+    }
+
+    /* Every surface is a photographed vinyl blank, cut in nine so its corners never stretch. */
+    .btn,
+    .field,
+    .option,
+    .panel,
+    .score {
+        --cut: 78;
+        --k: 0.42;
+        --corner: calc(var(--cut) * var(--k) * 1px);
+        --rim: calc(var(--k) * 47px);
+        --face: #f1e7dd;
+        --edge: #a4824b;
+        @apply border border-transparent text-ink;
+        border-radius: var(--corner);
+        border-image: var(--src) var(--cut) fill / var(--corner);
+        /* The same slab in plain colour. It closes the hairlines that show between the nine pieces on 2.6x screens, and holds the text until the picture arrives. */
+        background: linear-gradient(to top, var(--edge) var(--rim), var(--face) 0) padding-box;
+    }
+
+    .panel {
+        --src: url('../images/ui-panel.webp');
+    }
+
+    .btn {
+        --src: url('../images/ui-sec.webp');
+        --cut: 112;
+        --k: 0.36;
+        --rim: 11px;
+        @apply flex min-h-14 w-full cursor-pointer items-center justify-center gap-2.5 px-5 pt-2 pb-4 text-center font-display text-lg leading-tight font-normal transition-[transform,filter] duration-150;
+
+        &:hover {
+            filter: brightness(1.03);
+        }
+
+        &:active {
+            transform: translateY(4px) scale(0.985);
+            filter: brightness(0.93);
         }
     }
 
     .btn-primary {
-        @apply border-red bg-red text-sheet hover:border-red-deep hover:bg-red-deep;
+        --src: url('../images/ui-pri.webp');
+        --k: 0.42;
+        --face: #dd2d42;
+        --edge: #963a20;
+        @apply min-h-16 pb-5 text-xl text-white;
+    }
 
-        &::after {
-            @apply rounded-full;
-        }
+    .btn-alt,
+    .btn[aria-pressed='true'] {
+        --src: url('../images/ui-alt.webp');
+        --face: var(--color-lagoon);
+        --edge: #42472a;
+        @apply text-white;
+    }
 
-        &:hover::after {
-            @apply translate-x-1;
-        }
+    .btn-danger {
+        @apply text-berry;
+    }
+
+    .btn-icon {
+        --k: 0.2;
+        @apply size-12 min-h-0 shrink-0 p-0 pb-1.5 text-lg;
+    }
+
+    .btn-row {
+        @apply justify-start px-6 text-left;
     }
 
     /* Livewire also disables buttons while a request runs. Those keep their look, so they do not flicker. */
     .btn:disabled:not([data-loading], [data-loading] *) {
-        @apply cursor-not-allowed border-grey bg-grey text-graphite active:translate-y-0;
+        @apply cursor-not-allowed;
+        transform: none;
+        filter: saturate(0.35) brightness(0.92);
     }
 
-    /* While a move is on its way, its shape shuttles along the line. */
-    .btn:is([data-loading], [data-loading] *)::after {
-        animation: shuttle 450ms var(--ease-straight) infinite alternate;
+    .btn:is([data-loading], [data-loading] *) {
+        animation: breathe 600ms ease-in-out infinite alternate;
     }
 
     .field {
-        @apply min-h-14 w-full rounded-none border-2 border-ink bg-sheet px-3 text-xl font-medium text-ink transition-colors duration-150 ease-straight placeholder:text-graphite focus:border-blue aria-invalid:border-red short:min-h-12;
+        --src: url('../images/ui-input.webp');
+        --k: 0.3;
+        --face: #efcec9;
+        @apply min-h-16 w-full px-5 pt-3 pb-5 text-xl font-bold placeholder:text-ink/70;
+        outline-offset: -4px;
     }
 
+    /* An answer, or any other one-of-many choice. Taken, it turns teal and shows a check. */
     .option {
-        @apply flex min-h-14 cursor-pointer items-center gap-3 border-2 border-ink bg-sheet px-4 py-2 text-xl leading-tight font-medium transition-colors duration-150 ease-straight hover:border-blue has-checked:border-red has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue has-disabled:cursor-not-allowed has-disabled:border-grey has-disabled:bg-grey has-disabled:text-graphite short:min-h-12;
+        --src: url('../images/ui-opt.webp');
+        --k: 0.3;
+        @apply flex min-h-14 cursor-pointer items-center gap-2.5 px-4.5 pt-2 pb-3.5 text-lg leading-tight font-extrabold transition-transform duration-150 has-focus-visible:outline-4 has-focus-visible:outline-offset-2 has-focus-visible:outline-focus;
 
-        /* A choice is a point: an empty ring until it is taken, then a red dot. */
-        &::before {
-            @apply size-5 shrink-0 rounded-full border-2 border-current transition-[background-color,border-color,scale] duration-200 ease-straight content-[''];
+        .icon {
+            @apply ml-auto hidden shrink-0;
         }
 
-        &:has(:checked)::before {
-            @apply scale-110 border-red bg-red;
+        &:active:not(:has(:disabled)) {
+            transform: translateY(3px) scale(0.99);
         }
 
-        &:has(:disabled)::before {
-            @apply border-graphite/40;
-        }
-    }
+        &:has(:checked) {
+            --src: url('../images/ui-sel.webp');
+            --face: var(--color-lagoon);
+            --edge: #42472a;
+            @apply text-white;
 
-    /* A number on a square. Choosing it puts the red circle behind it. */
-    .chip {
-        @apply relative isolate grid aspect-square cursor-pointer place-items-center border-2 border-ink bg-sheet text-2xl font-semibold transition-colors duration-150 ease-straight hover:border-blue has-checked:border-ink has-checked:text-sheet has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-blue;
-
-        &::before {
-            @apply absolute inset-[10%] -z-10 scale-0 rounded-full bg-red transition-transform duration-200 ease-straight content-[''];
+            .icon {
+                @apply block;
+            }
         }
 
-        &:has(:checked)::before {
-            @apply scale-100;
-        }
-    }
-
-    .quiet-btn {
-        @apply min-h-11 cursor-pointer content-center text-base font-medium underline decoration-2 underline-offset-4 transition-colors hover:text-blue;
-    }
-
-    /* The open/closed marker is drawn as a small ink triangle, not the browser's glyph. */
-    summary.quiet-btn {
-        @apply flex list-none items-center gap-2;
-
-        &::-webkit-details-marker {
-            display: none;
-        }
-
-        &::before {
-            @apply size-2.5 bg-current transition-[rotate] duration-200 ease-straight content-[''];
-            clip-path: polygon(0 0, 100% 50%, 0 100%);
+        &:has(:disabled) {
+            @apply cursor-not-allowed;
+            filter: saturate(0.5) brightness(0.92);
         }
     }
 
-    details[open] > summary.quiet-btn::before {
-        rotate: 90deg;
+    .mask-button {
+        --k: 0.24;
+        @apply w-14 shrink-0 px-0 pt-0 pb-2;
+
+        &[data-tagged] {
+            --src: url('../images/ui-pri.webp');
+            --face: #dd2d42;
+            --edge: #963a20;
+        }
+    }
+
+    .score {
+        --src: url('../images/ui-opt.webp');
+        --k: 0.3;
+        @apply grid grid-cols-[1.75rem_auto_minmax(0,1fr)_2.25rem_2rem_2.25rem] items-center gap-x-2 px-4 pt-1.5 pb-3.5 text-lg leading-tight font-extrabold;
+
+        &.is-me {
+            --src: url('../images/ui-sel.webp');
+            --face: var(--color-lagoon);
+            --edge: #42472a;
+            @apply text-white;
+        }
     }
 
     /* Keeps the main action in thumb reach when a list is longer than the screen. */
     .action-bar {
-        @apply sticky bottom-0 -mx-1 border-t-2 border-ink bg-sheet px-1 pt-3 pb-2;
+        @apply sticky bottom-0 z-20 -mx-4.5 mt-auto bg-linear-to-b from-transparent to-hill to-[1.25rem] px-4.5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] lg:static lg:mx-0 lg:mt-6 lg:bg-none lg:px-0;
     }
 
-    /* Warnings are the triangle's job. */
     .alert {
-        @apply flex items-start gap-2.5 bg-yellow px-3 py-2.5 text-base leading-snug font-semibold text-ink;
+        @apply rounded-2xl bg-white px-4 py-2.5 text-base leading-snug font-extrabold text-berry shadow-[0_3px_0_rgb(150_60_0/0.2)];
+    }
+
+    .quiet-link {
+        @apply inline-block min-h-11 content-center text-base underline decoration-2 underline-offset-4 hover:decoration-4;
+    }
+
+    .tag {
+        @apply relative inline-block max-w-full truncate rounded-lg bg-white px-2 pt-1 pb-1.5 text-sm leading-none font-extrabold text-ink shadow-[0_2px_0_rgb(120_40_0/0.25)];
+    }
+
+    .tag-me {
+        @apply bg-berry text-white;
+    }
+
+    .icon {
+        @apply size-[1.2em] shrink-0 fill-current;
+    }
+
+    [data-sound][aria-pressed='true'] .sound-off,
+    [data-sound][aria-pressed='false'] .sound-on {
+        @apply hidden;
+    }
+
+    /* The clock is a minute hand: a full ring is 60 seconds. */
+    .clock {
+        @apply relative isolate grid size-15 place-items-center rounded-full font-display text-2xl leading-none font-normal text-ink;
+        background: conic-gradient(#e01b46 calc(var(--left, 1) * 1turn), #f4b8ad 0);
+        box-shadow: 0 4px 0 rgb(120 40 0 / 0.28);
 
         &::before {
-            @apply mt-0.5 size-3.5 shrink-0 bg-ink triangle content-[''];
+            @apply absolute inset-[12%] -z-10 rounded-full bg-white content-[''];
+        }
+
+        &.is-urgent {
+            animation: beat 1s infinite;
         }
     }
 
-    /* The last seconds stand on a yellow triangle. */
-    .timer {
-        @apply relative isolate grid size-[1.9em] items-end justify-items-center pb-[0.06em];
+    /* The fact. Whatever is being tried in the blank stands on a highlighter mark. */
+    .prompt {
+        @apply text-xl leading-snug font-bold text-pretty lg:text-2xl;
 
-        &::before {
-            @apply absolute inset-0 -z-10 scale-0 bg-yellow triangle transition-transform duration-300 ease-straight content-[''];
-        }
-
-        &.is-urgent::before {
-            @apply scale-100;
+        mark {
+            @apply rounded-lg bg-honey box-decoration-clone px-1.5 pb-0.5 font-extrabold break-words text-ink;
         }
     }
 
-    .reveal-step {
-        animation: appear 300ms var(--ease-straight) both;
+    .blank {
+        @apply px-[2em];
     }
 }
 
-/* Each plate of the reveal stage shows from its step until the next one. The last one stays. */
-.stage-plate {
-    animation:
-        appear 300ms var(--ease-straight) var(--at) both,
-        vanish 300ms var(--ease-straight) var(--until) forwards;
+/* Birds. Each file is one strip of four moods: idle, sly, shocked, happy. */
+@layer components {
+    .bird,
+    .face {
+        --mood: 0;
+        @apply block size-(--size) shrink-0 bg-no-repeat;
+    }
 
-    &:last-child {
-        animation: appear 300ms var(--ease-straight) var(--at) both;
+    .bird {
+        background-size: 400% 100%;
+        background-position-x: calc(var(--mood) * 33.3333%);
+    }
+
+    .face {
+        --zoom: 2.35;
+        @apply rounded-full bg-[#ffe27a];
+        background-size: calc(400% * var(--zoom)) calc(100% * var(--zoom));
+        background-position: calc(var(--size) * (0.5 - (var(--mood) + 0.455) * var(--zoom))) calc(var(--size) * (0.5 - var(--head, 0.45) * var(--zoom)));
+        box-shadow:
+            inset 0 -3px 6px rgb(120 40 0 / 0.18),
+            0 2px 0 rgb(120 40 0 / 0.22);
+    }
+
+    .is-sly {
+        --mood: 1;
+    }
+
+    .is-shocked {
+        --mood: 2;
+    }
+
+    .is-happy {
+        --mood: 3;
+    }
+
+    .bird-flamingo {
+        --head: 0.2;
+        background-image: url('../images/flamingo.webp');
+    }
+
+    .bird-heron {
+        --head: 0.2;
+        background-image: url('../images/heron.webp');
+    }
+
+    .bird-hoopoe {
+        background-image: url('../images/hoopoe.webp');
+    }
+
+    .bird-kingfisher {
+        --head: 0.47;
+        background-image: url('../images/kingfisher.webp');
+    }
+
+    .bird-magpie {
+        background-image: url('../images/magpie.webp');
+    }
+
+    .bird-owl {
+        --head: 0.46;
+        background-image: url('../images/owl.webp');
+    }
+
+    .bird-peacock {
+        --head: 0.42;
+        background-image: url('../images/peacock.webp');
+    }
+
+    .bird-pelican {
+        --head: 0.43;
+        background-image: url('../images/pelican.webp');
+    }
+
+    .bird-puffin {
+        background-image: url('../images/puffin.webp');
+    }
+
+    .bird-robin {
+        --head: 0.5;
+        background-image: url('../images/robin.webp');
+    }
+
+    .bird-toucan {
+        background-image: url('../images/toucan.webp');
+    }
+
+    .bird-woodpecker {
+        background-image: url('../images/woodpecker.webp');
+    }
+
+    /* A shell worn as a hat sits on the crown, so tall and crested birds wear it higher. */
+    .nest:has(.bird-flamingo, .bird-heron) {
+        --hat-x: -0.09;
+        --hat-y: -0.36;
+    }
+
+    .nest:has(.bird-hoopoe, .bird-woodpecker) {
+        --hat-y: -0.26;
+    }
+
+    .nest:has(.bird-peacock, .bird-robin) {
+        --hat-y: -0.11;
+    }
+
+    /* An egg cut in half with a bird between the shells. Everything hangs on --egg, the width of the closed egg. */
+    .nest {
+        @apply relative h-[calc(var(--egg)*1.09)] w-(--egg) shrink-0;
+
+        > * {
+            @apply absolute max-w-none;
+        }
+
+        > .bird {
+            --size: calc(var(--egg) * 0.95);
+            @apply bottom-[calc(var(--egg)*0.1)] left-[2.5%];
+        }
+
+        .shell {
+            @apply left-[calc(var(--egg)*-0.228)] w-[calc(var(--egg)*1.457)];
+            bottom: calc(var(--egg) * -0.163);
+        }
+
+        .lid {
+            bottom: calc(var(--egg) * 0.27);
+        }
+
+        /* Worn as a hat. */
+        &.is-hatted .lid {
+            transform: translate(calc(var(--egg) * var(--hat-x, 0)), calc(var(--egg) * var(--hat-y, -0.15))) rotate(-12deg) scale(0.49);
+        }
+
+        /* Thrown aside. */
+        &.is-open .lid {
+            transform: translate(calc(var(--egg) * -0.12), calc(var(--egg) * -0.4)) rotate(-17deg) scale(0.5);
+        }
+    }
+
+    .rays {
+        @apply absolute top-[44%] left-1/2 -mt-[calc(var(--u)*450)] -ml-[calc(var(--u)*450)] size-[calc(var(--u)*900)];
+        background: repeating-conic-gradient(rgb(255 255 255 / 0.55) 0 9deg, transparent 0 20deg);
+        mask: radial-gradient(closest-side, #000 20%, transparent 80%);
+    }
+
+    /* A stage is drawn on a 390 by 430 board, and --u is one unit of it, so the whole scene grows with the room it gets. */
+    .stage {
+        @apply relative -mx-4.5 min-h-64 flex-1;
+    }
+
+    .board {
+        --u: min(100cqw / 390, 100cqh / 430);
+        @apply absolute bottom-0 left-1/2 -ml-[calc(var(--u)*195)] h-[calc(var(--u)*430)] w-[calc(var(--u)*390)];
+
+        > * {
+            @apply absolute max-w-none;
+        }
+    }
+
+    .plinth {
+        @apply bottom-[calc(var(--u)*17)] left-[calc(var(--u)*15)] w-[calc(var(--u)*360)];
+
+        ~ .nest::before,
+        ~ * > .nest::before {
+            @apply absolute bottom-[-7%] left-[10%] h-[24%] w-4/5 rounded-full bg-radial-[closest-side] from-[rgb(110_45_0/0.55)] to-transparent content-[''];
+        }
     }
 }
 
+/* Home: three eggs, one already hatched. Tap to open or shut them. */
+@layer components {
+    .hero-egg {
+        @apply bottom-[calc(var(--u)*4)] cursor-pointer;
+        transform-origin: 50% 92%;
+
+        > .bird {
+            transform: translateY(20%) scale(0.8);
+            transform-origin: 50% 100%;
+        }
+
+        > .bird,
+        > .lid {
+            transition: transform 450ms var(--ease-pop);
+        }
+
+        &.is-open > .bird {
+            transform: none;
+        }
+
+        &.is-side:not(.is-open) > .bird {
+            opacity: 0;
+        }
+
+        &.is-side.is-open > .lid {
+            transform: translate(calc(var(--egg) * 0.26), calc(var(--egg) * -0.48)) rotate(32deg) scale(0.62);
+        }
+
+        &:not(.is-open) {
+            animation: rock 3.4s var(--wait, 0s) infinite;
+        }
+    }
+}
+
+/* The reveal. Beat 0 asks who wrote it while the fooled stand below; beat 1 cracks the egg. */
+@layer components {
+    .scene {
+        @apply mx-auto flex w-full flex-1 flex-col lg:max-w-3xl;
+
+        .prompt {
+            @apply relative z-10 text-center text-base lg:text-xl;
+
+            mark {
+                @apply bg-white;
+            }
+        }
+
+        .board > .nest {
+            --egg: calc(var(--u) * 262);
+            @apply bottom-[calc(var(--u)*132)];
+            left: calc(50% - var(--egg) / 2);
+        }
+
+        .verdict {
+            @apply sticky bottom-3 z-20 mb-4 min-h-28 shrink-0 px-5 pt-4 pb-6;
+        }
+
+        /* A tall phone has headroom to spare, so the egg takes it. */
+        @container (aspect-ratio < 3/4) {
+            .board > .nest {
+                --egg: calc(var(--u) * 326);
+            }
+        }
+
+        .whole,
+        .gold {
+            @apply bottom-0 left-0 w-full;
+        }
+
+        .board > .nest > .bird {
+            --size: calc(var(--egg) * 0.83);
+            left: calc(50% - var(--size) / 2);
+        }
+
+        .nest > .bird {
+            transform: translateY(42%) scale(0.5);
+            transform-origin: 50% 100%;
+        }
+
+        .nest > .bird,
+        .shell,
+        .gold,
+        .rays {
+            opacity: 0;
+        }
+
+        .says {
+            @apply bottom-[calc(var(--u)*146)] left-[calc(var(--u)*85)] z-10 w-[calc(var(--u)*220)] rounded-2xl bg-white px-2.5 pt-2 pb-2.5 text-center leading-[1.12] font-extrabold text-balance break-words text-ink;
+            font-size: calc(var(--u) * var(--type));
+            transform: rotate(-2deg);
+            box-shadow:
+                0 4px 0 #e5c9bd,
+                0 9px 16px rgb(120 40 0 / 0.28);
+        }
+
+        .crowd {
+            @apply inset-x-1.5 bottom-[calc(var(--u)*10)] z-20 grid justify-center;
+            grid-template-columns: repeat(var(--across), minmax(0, calc(var(--bird) * 1.25)));
+
+            li {
+                @apply relative grid justify-items-center;
+            }
+
+            .bird {
+                --size: var(--bird);
+            }
+
+            .tag {
+                @apply -mt-2;
+                font-size: max(0.8125rem, calc(var(--u) * 14));
+            }
+        }
+
+        .chip {
+            @apply absolute top-0 z-10 font-display text-3xl leading-none font-normal text-white opacity-0;
+            text-shadow:
+                0 2px 0 var(--color-berry),
+                0 0 6px var(--color-berry);
+        }
+
+        .shard {
+            @apply bottom-1/2 left-1/2 size-[calc(var(--u)*15)] bg-white opacity-0;
+            clip-path: polygon(0 20%, 100% 0, 60% 100%);
+
+            &:nth-of-type(2n) {
+                --x: 9;
+                --y: -7;
+            }
+
+            &:nth-of-type(3n) {
+                --x: -10;
+                --y: -4.5;
+            }
+
+            &:nth-of-type(5n) {
+                --x: 4.5;
+                --y: -11;
+            }
+
+            &:nth-of-type(7n) {
+                --x: -5;
+                --y: -10;
+            }
+        }
+
+        &[data-beat='1'] {
+            .whole {
+                opacity: 0;
+            }
+
+            &:not([data-kind='truth']) {
+                .nest > .bird,
+                .shell {
+                    opacity: 1;
+                }
+
+                .nest > .bird {
+                    transform: none;
+                }
+
+                .lid {
+                    transform: translate(calc(var(--egg) * 0.43), calc(var(--egg) * -0.15)) rotate(48deg) scale(0.6);
+                }
+
+                .crowd .bird {
+                    --mood: 2;
+                }
+            }
+
+            &[data-kind='truth'] {
+                .gold,
+                .rays {
+                    opacity: 1;
+                }
+
+                .says {
+                    @apply bg-cream;
+                    box-shadow:
+                        0 4px 0 #d18b00,
+                        0 9px 16px rgb(120 40 0 / 0.28);
+                }
+
+                .crowd .bird {
+                    --mood: 3;
+                }
+            }
+        }
+    }
+
+    .progress-dots {
+        @apply flex shrink-0 justify-center gap-1.5 py-2.5;
+
+        li {
+            @apply h-2.5 w-7 rounded-full bg-white/60 shadow-[inset_0_-2px_0_rgb(120_40_0/0.16)];
+
+            &.is-done {
+                @apply bg-[#e79a00];
+            }
+
+            &.is-now {
+                @apply w-11 bg-[#e01b46];
+            }
+
+            &:last-child:not(.is-now) {
+                @apply shadow-[inset_0_0_0_2px_#e01b46];
+            }
+        }
+    }
+}
+
+/* Bottom sheets: the menu, the rules, naming a liar, and every question that needs a yes. */
+@layer components {
+    .sheet {
+        --lip: 0px;
+        @apply mx-auto mt-auto mb-0 max-h-[88dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] border border-transparent text-ink lg:mb-auto lg:rounded-[2rem] lg:[--lip:30px];
+        /* On a phone the blank runs off the bottom of the screen, so its lower lip is not drawn. */
+        border-image: url('../images/ui-sheet.webp') 78 78 100 fill / 30px 30px var(--lip);
+        background: linear-gradient(to top, #aa7f35 calc(var(--lip) * 0.6), #fee162 0) padding-box;
+        box-shadow: 0 -24px 50px rgb(90 30 20 / 0.35);
+
+        &::backdrop {
+            background: rgb(90 30 20 / 0.55);
+        }
+    }
+
+    .pick-face {
+        @apply grid w-full cursor-pointer justify-items-center gap-1 rounded-2xl py-1 text-base leading-tight font-extrabold;
+
+        &[aria-pressed='true'] .face {
+            @apply outline-4 outline-offset-2 outline-berry;
+        }
+
+        &[aria-pressed='true'] .name {
+            @apply rounded-lg bg-berry px-1.5 text-white;
+        }
+    }
+}
+
+/* Motion carries the story: an egg drops in, shakes, cracks, and the liar is out. */
 @media (prefers-reduced-motion: no-preference) {
-    /* The shapes slide in along straight lines and come to rest in balance. */
-    .settle {
-        animation: settle 900ms var(--ease-straight) var(--delay, 0ms) both;
+    .arrive > * {
+        animation: arrive 350ms calc(var(--i, 0) * 45ms) var(--ease-out-soft) backwards;
     }
 
-    /* The liar rises from below the line, the players it fooled follow, then the lines point them out. */
-    .stage-rise {
-        transform-box: fill-box;
-        animation: rise 600ms var(--ease-straight) calc(var(--at) + 100ms) both;
+    .climb {
+        animation: climb 700ms 350ms cubic-bezier(0.3, 1.1, 0.4, 1) backwards;
     }
 
-    .stage-flock {
-        animation-delay: calc(var(--at) + 350ms);
+    .sheet[open] {
+        animation: sheet-up 320ms cubic-bezier(0.2, 1.1, 0.4, 1);
     }
 
-    .stage-line {
-        stroke-dasharray: 1;
-        animation: draw 400ms var(--ease-straight) calc(var(--at) + 800ms) both;
+    .rays {
+        animation: turn 60s linear infinite;
+    }
+
+    .brood {
+        animation: rock 3.4s infinite;
+    }
+
+    .scene .whole {
+        animation: drop 450ms cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+
+    .scene[data-beat='0'] .whole {
+        animation:
+            drop 450ms cubic-bezier(0.3, 1.4, 0.5, 1),
+            shake 500ms 1.05s 2;
+    }
+
+    .scene[data-beat='1'] {
+        .rays {
+            transition: opacity 400ms;
+        }
+
+        &[data-kind='truth'] .gold {
+            animation: leap 800ms cubic-bezier(0.2, 1.4, 0.4, 1);
+        }
+
+        &:not([data-kind='truth']) {
+            .nest > .bird {
+                animation: hatch 600ms var(--ease-pop);
+            }
+
+            .lid {
+                animation: fling 700ms cubic-bezier(0.2, 0.9, 0.4, 1);
+            }
+        }
+
+        .shard {
+            animation: burst 800ms ease-out;
+        }
+
+        .chip {
+            animation: float-off 1.3s calc(750ms + var(--i) * 140ms) ease-out backwards;
+        }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .btn:is([data-loading], [data-loading] *)::after {
+    .hero-egg,
+    .hero-egg > *,
+    .clock.is-urgent {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .btn:is([data-loading], [data-loading] *) {
         animation: none;
-        opacity: 0.5;
+        opacity: 0.6;
+    }
+
+    .btn,
+    .option {
+        transform: none !important;
     }
 }
 
-@keyframes settle {
+@keyframes arrive {
     from {
-        translate: var(--from);
+        opacity: 0;
+        transform: translateY(14px);
     }
 }
 
-@keyframes shuttle {
-    to {
-        translate: 0.5rem 0;
+@keyframes climb {
+    from {
+        transform: translateY(calc(var(--from) * 108%));
     }
 }
 
-@keyframes rise {
+@keyframes sheet-up {
     from {
         transform: translateY(100%);
     }
 }
 
-@keyframes draw {
-    from {
-        stroke-dashoffset: 1;
-    }
-}
-
-@keyframes vanish {
+@keyframes breathe {
     to {
-        opacity: 0;
-        visibility: hidden;
+        filter: brightness(0.9);
     }
 }
 
-@keyframes appear {
+@keyframes beat {
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes rock {
+    0%,
+    72%,
+    100% {
+        rotate: 0deg;
+    }
+
+    78% {
+        rotate: 5deg;
+    }
+
+    84% {
+        rotate: -5deg;
+    }
+
+    90% {
+        rotate: 3deg;
+    }
+}
+
+@keyframes drop {
     from {
+        transform: translateY(-110%);
+    }
+}
+
+@keyframes shake {
+    25% {
+        rotate: 6deg;
+    }
+
+    75% {
+        rotate: -6deg;
+    }
+}
+
+@keyframes leap {
+    40% {
+        transform: translateY(-11%) scale(1.08);
+    }
+}
+
+@keyframes hatch {
+    from {
+        transform: translateY(42%) scale(0.5);
+    }
+}
+
+@keyframes fling {
+    from {
+        transform: none;
+    }
+
+    45% {
+        transform: translate(calc(var(--egg) * 0.22), calc(var(--egg) * -0.75)) rotate(-30deg) scale(0.8);
+    }
+}
+
+@keyframes burst {
+    0% {
+        opacity: 1;
+        transform: none;
+    }
+
+    100% {
         opacity: 0;
+        transform: translate(calc(var(--x, 6.5) * 100%), calc(var(--y, -3) * 100%)) rotate(200deg);
+    }
+}
+
+@keyframes turn {
+    to {
+        rotate: 360deg;
+    }
+}
+
+@keyframes float-off {
+    0% {
+        opacity: 0;
+        transform: translateY(20px) scale(0.5);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.15);
+    }
+
+    65% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-120px);
     }
 }
