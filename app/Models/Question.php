@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-#[Fillable(['pack', 'locale', 'prompt', 'answer', 'aliases', 'decoys', 'source_url'])]
+#[Fillable(['pack', 'locale', 'prompt', 'answer', 'aliases', 'decoys', 'explanation', 'source_url', 'retired_at'])]
 class Question extends Model
 {
     /** @use HasFactory<QuestionFactory> */
@@ -23,6 +23,7 @@ class Question extends Model
             'pack' => Pack::class,
             'aliases' => 'array',
             'decoys' => 'array',
+            'retired_at' => 'datetime',
         ];
     }
 }

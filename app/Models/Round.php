@@ -11,18 +11,23 @@ use Illuminate\Support\Collection;
 #[Fillable(['question_id', 'game', 'number'])]
 class Round extends Model
 {
-    public const REVEAL_STEP_SECONDS = 5;
+    /** Every step first shows an answer and who picked it, and only after this long whether it is true and who wrote it. */
+    public const VERDICT_AFTER_SECONDS = 2;
 
-    /** Within a step, the answer and the players who believed it stand alone for this long before its author shows. */
-    public const AUTHOR_AFTER_SECONDS = 2;
-
-    public const RECAP_SECONDS = 9;
+    public const RECAP_SECONDS = 12;
 
     public const TRUTH_POINTS = 3;
 
     public const FOOLED_POINTS = 2;
 
-    private const SCORES_SECONDS = 7;
+    private const LIE_SECONDS = 6;
+
+    /** Longer than a lie, because its explanation is read here. */
+    private const TRUTH_SECONDS = 9;
+
+    private const MAX_LIST_SECONDS = 9;
+
+    private const SCORES_SECONDS = 6;
 
     private const MAX_FAKES_OPENED_ALONE = 5;
 
@@ -80,9 +85,29 @@ class Round extends Model
         return $best->map(fn (Answer $answer) => collect([$answer]))->push($others)->reverse()->push($truth)->filter->isNotEmpty()->values();
     }
 
+    /**
+     * @param  Collection<int, Answer>  $step
+     */
+    public function secondsFor(Collection $step): int
+    {
+        return match (true) {
+            $step->first()->is_truth => self::TRUTH_SECONDS,
+            $this->opensAlone($step) => self::LIE_SECONDS,
+            default => min(3 + $step->count(), self::MAX_LIST_SECONDS),
+        };
+    }
+
+    /**
+     * @param  Collection<int, Answer>  $step
+     */
+    public function opensAlone(Collection $step): bool
+    {
+        return $step->first()->is_truth || ($step->count() === 1 && $step->first()->picks->isNotEmpty());
+    }
+
     public function revealSeconds(): int
     {
-        return $this->revealSteps()->count() * self::REVEAL_STEP_SECONDS + self::RECAP_SECONDS + self::SCORES_SECONDS;
+        return $this->revealSteps()->sum($this->secondsFor(...)) + self::RECAP_SECONDS + self::SCORES_SECONDS;
     }
 
     public function multiplier(): int

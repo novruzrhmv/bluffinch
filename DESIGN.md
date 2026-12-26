@@ -212,7 +212,7 @@ Saturated toy colours on yellow, with one deep plum ink for all reading text.
 - **Headline** (400, 1.5rem, 1.25): subtitles inside panels, such as who wrote the answer.
 - **Button** (400, 1.125rem; 1.25rem on the primary): every button label. The room code, clock, ranks and scores use the same face at their own sizes.
 - **Points** (400, 1.25rem, 1): "+4" in gain brown.
-- **Prompt** (700, 1.25rem, 1.375; 1.5rem from 64rem): the fact. On the reveal stage it drops to 1rem so the egg gets the room.
+- **Prompt** (700, 1.25rem, 1.375; 1.5rem from 64rem): the fact. On the reveal stage it drops to 1.125rem, and to 1rem on short phones, so the egg gets the room.
 - **Choice** (800, 1.125rem, 1.25): options and score rows.
 - **Body** (700, 1.0625rem, 1.5): default text; hints and notes go down to 1rem.
 - **Label** (800, 0.875rem, 1): names under birds, cut with an ellipsis.
@@ -231,7 +231,7 @@ Lists sit 8px apart and sections about 20px. Below 700px of height the short var
 Stage scenes are drawn on a 390 by 430 board. Everything on it is sized in one board unit, so the scene grows and shrinks as a whole with the space it gets.
 
 ### Named Rules
-**The Twelve As Three Rule.** Above six players the same screen changes density: birds go from three to four columns (six while others are still writing), score rows get thinner, stage crowds stand in two rows, small lies pair up. Check every player list at 3 and at 12.
+**The Twelve As Three Rule.** Above six players the same screen changes density: birds go from three to four columns (six while others are still writing), score rows get thinner, the reveal panel shrinks its faces to six in a row, small lies pair up. Check every player list at 3 and at 12.
 
 ## Elevation & Depth
 
@@ -292,7 +292,9 @@ Twelve birds with four moods: idle, sly, shocked, happy. The mood tells the stat
 A white disc with a red ring that empties; a full ring is 60 seconds. It sits on the top edge of the fact and beats once a second in the last ten.
 
 ### The Reveal
-Each answer takes 5 seconds in two beats. For the first 2 the egg drops in and shakes on the plinth, the answer on a white label in front, the players who believed it below, and the panel asks who wrote it. Then it cracks: the author pops out, the top shell flies aside, the crowd is shocked and the points float up. For the truth, the egg turns gold with rays, the label turns cream and the crowd is happy. Smaller lies open together as a list first. A row of dots shows the steps; the last one is outlined red until its turn. Then who fooled whom for 9 seconds, then the scores.
+Everything answers three questions in the same order and the same place: is it true, who wrote it, who picked it. Each answer has two beats. For the first 2 seconds the egg drops in and shakes on the plinth, the answer on a white label in front, a white sign asks "True or a lie?", and the panel below shows who picked it, with a question mark under "Written by". Then the egg cracks and the sign slams in, always a word, an icon and a colour together: a berry **Lie** with a cross, or a teal **True** with a check. A lie is struck through in the fact, its author pops out, and the panel names them with the points beside their face. A lie takes 6 seconds. For the truth the egg turns gold with rays, one sentence under the fact says why it is so, and it stays 9 seconds.
+
+Lies nobody picked open together first, as a list. A row of dots shows the steps; the last one is outlined red until its turn. Then the answers for 12 seconds, truth and reason on top, then what you picked and whom you fooled, then every lie with the same "Written by" and "Picked by" pair. Then the scores. The player's own name is always the word "You" on berry.
 
 Bounce is the toy pop, `cubic-bezier(0.2, 1.6, 0.4, 1)`. With reduced motion the same beats switch without animation.
 

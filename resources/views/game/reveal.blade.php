@@ -10,10 +10,9 @@
 <div
     wire:ignore
     x-data="reveal({{ $round->revealSeconds() - $milliseconds / 1000 }}, @js([
-        'stepSeconds' => Round::REVEAL_STEP_SECONDS,
-        'authorAfterSeconds' => Round::AUTHOR_AFTER_SECONDS,
+        'steps' => $steps->map(fn ($answers) => ['lasts' => $round->secondsFor($answers), 'tune' => $isTruth($answers) ? 'truth' : 'fake']),
+        'verdictAfterSeconds' => Round::VERDICT_AFTER_SECONDS,
         'recapSeconds' => Round::RECAP_SECONDS,
-        'tunes' => $steps->map(fn ($answers) => $isTruth($answers) ? 'truth' : 'fake'),
     ]))"
     class="flex flex-1 flex-col"
 >
@@ -28,7 +27,7 @@
 
         <div aria-live="polite" class="flex flex-1 flex-col">
             @foreach ($steps as $step => $answers)
-                @php($isAlone = $isTruth($answers) || ($answers->count() === 1 && $answers->first()->picks->isNotEmpty()))
+                @php($isAlone = $round->opensAlone($answers))
 
                 <section x-show="view === {{ $step }}" x-cloak data-beat="0" x-bind:data-beat="beat" data-kind="{{ $isTruth($answers) ? 'truth' : ($isAlone ? 'fake' : 'rest') }}" class="scene">
                     @include($isAlone ? 'game.scene' : 'game.scene-rest', $isAlone ? ['answer' => $answers->first()] : [])
@@ -48,7 +47,7 @@
     <div x-show="view === 'recap' || view === 'scores'" x-cloak class="action-bar lg:mx-auto lg:w-full lg:max-w-2xl">
         <p x-data="countdown({{ $milliseconds }}, false)" x-text="@js($isLast ? __('Final result in :seconds') : __('Next round in :seconds')).replace(':seconds', left)" role="timer" class="mb-1.5 text-center tabular-nums"></p>
         <div class="grid grid-cols-2 gap-2">
-            @foreach (['recap' => __('Who fooled whom'), 'scores' => __('Scores')] as $view => $label)
+            @foreach (['recap' => __('The answers'), 'scores' => __('Scores')] as $view => $label)
                 <button type="button" x-on:click="stay('{{ $view }}')" x-bind:aria-pressed="view === '{{ $view }}'" class="btn px-3 text-base">{{ $label }}</button>
             @endforeach
         </div>

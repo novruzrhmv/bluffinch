@@ -247,6 +247,20 @@
         @apply size-[1.2em] shrink-0 fill-current;
     }
 
+    /* Says in one word whether an answer is a lie or the truth. */
+    .sign {
+        @apply flex w-fit items-center gap-[0.2em] rounded-[0.4em] bg-white px-[0.5em] pt-[0.12em] pb-[0.2em] font-display leading-tight font-normal text-ink shadow-[0_0.1em_0_rgb(120_40_0/0.35)];
+
+        &.is-verdict {
+            @apply bg-berry text-white;
+            transform: rotate(-4deg);
+        }
+
+        &.is-true {
+            @apply bg-lagoon;
+        }
+    }
+
     [data-sound][aria-pressed='true'] .sound-off,
     [data-sound][aria-pressed='false'] .sound-on {
         @apply hidden;
@@ -482,27 +496,35 @@
     }
 }
 
-/* The reveal. Beat 0 asks who wrote it while the fooled stand below; beat 1 cracks the egg. */
+/* The reveal. Beat 0 asks whether it is true and shows who picked it; beat 1 cracks the egg, and the sign answers. */
 @layer components {
     .scene {
         @apply mx-auto flex w-full flex-1 flex-col lg:max-w-3xl;
 
         .prompt {
-            @apply relative z-10 text-center text-base lg:text-xl;
+            @apply relative z-10 text-center text-lg leading-snug short:text-base lg:text-xl;
 
             mark {
                 @apply bg-white;
             }
         }
 
+        .stage {
+            @apply min-h-52;
+        }
+
+        .plinth {
+            @apply bottom-0;
+        }
+
         .board > .nest {
             --egg: calc(var(--u) * 262);
-            @apply bottom-[calc(var(--u)*132)];
+            @apply bottom-[calc(var(--u)*118)];
             left: calc(50% - var(--egg) / 2);
         }
 
         .verdict {
-            @apply sticky bottom-3 z-20 mb-4 min-h-28 shrink-0 px-5 pt-4 pb-6;
+            @apply sticky bottom-3 z-20 mb-4 shrink-0 px-4.5 pt-3.5 pb-6;
         }
 
         /* A tall phone has headroom to spare, so the egg takes it. */
@@ -535,7 +557,7 @@
         }
 
         .says {
-            @apply bottom-[calc(var(--u)*146)] left-[calc(var(--u)*85)] z-10 w-[calc(var(--u)*220)] rounded-2xl bg-white px-2.5 pt-2 pb-2.5 text-center leading-[1.12] font-extrabold text-balance break-words text-ink;
+            @apply bottom-[calc(var(--u)*128)] left-[calc(var(--u)*65)] z-10 w-[calc(var(--u)*260)] rounded-2xl bg-white px-2.5 pt-2 pb-2.5 text-center leading-[1.12] font-extrabold text-balance break-words text-ink;
             font-size: calc(var(--u) * var(--type));
             transform: rotate(-2deg);
             box-shadow:
@@ -543,29 +565,14 @@
                 0 9px 16px rgb(120 40 0 / 0.28);
         }
 
-        .crowd {
-            @apply inset-x-1.5 bottom-[calc(var(--u)*10)] z-20 grid justify-center;
-            grid-template-columns: repeat(var(--across), minmax(0, calc(var(--bird) * 1.25)));
+        .sign {
+            @apply inset-x-0 bottom-[calc(var(--u)*34)] z-20 mx-auto;
+            font-size: calc(var(--u) * 26);
 
-            li {
-                @apply relative grid justify-items-center;
+            &.is-verdict {
+                @apply bottom-[calc(var(--u)*22)];
+                font-size: calc(var(--u) * 50);
             }
-
-            .bird {
-                --size: var(--bird);
-            }
-
-            .tag {
-                @apply -mt-2;
-                font-size: max(0.8125rem, calc(var(--u) * 14));
-            }
-        }
-
-        .chip {
-            @apply absolute top-0 z-10 font-display text-3xl leading-none font-normal text-white opacity-0;
-            text-shadow:
-                0 2px 0 var(--color-berry),
-                0 0 6px var(--color-berry);
         }
 
         .shard {
@@ -593,9 +600,19 @@
             }
         }
 
+        /* A shocked or happy face would tell before the sign does. */
+        &[data-beat='0'] .verdict .face {
+            --mood: 0;
+        }
+
         &[data-beat='1'] {
             .whole {
                 opacity: 0;
+            }
+
+            &[data-kind='fake'] .prompt mark {
+                /* A crossed out lie cannot be remembered as the fact. */
+                @apply line-through decoration-berry decoration-3;
             }
 
             &:not([data-kind='truth']) {
@@ -611,10 +628,6 @@
                 .lid {
                     transform: translate(calc(var(--egg) * 0.43), calc(var(--egg) * -0.15)) rotate(48deg) scale(0.6);
                 }
-
-                .crowd .bird {
-                    --mood: 2;
-                }
             }
 
             &[data-kind='truth'] {
@@ -623,15 +636,15 @@
                     opacity: 1;
                 }
 
+                .sign {
+                    @apply bg-lagoon;
+                }
+
                 .says {
                     @apply bg-cream;
                     box-shadow:
                         0 4px 0 #d18b00,
                         0 9px 16px rgb(120 40 0 / 0.28);
-                }
-
-                .crowd .bird {
-                    --mood: 3;
                 }
             }
         }
@@ -741,8 +754,8 @@
             animation: burst 800ms ease-out;
         }
 
-        .chip {
-            animation: float-off 1.3s calc(750ms + var(--i) * 140ms) ease-out backwards;
+        .sign {
+            animation: slam 450ms 150ms cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
         }
     }
 }
@@ -873,23 +886,9 @@
     }
 }
 
-@keyframes float-off {
-    0% {
+@keyframes slam {
+    from {
         opacity: 0;
-        transform: translateY(20px) scale(0.5);
-    }
-
-    20% {
-        opacity: 1;
-        transform: translateY(-6px) scale(1.15);
-    }
-
-    65% {
-        opacity: 1;
-    }
-
-    100% {
-        opacity: 0;
-        transform: translateY(-120px);
+        transform: rotate(-4deg) scale(2.4);
     }
 }

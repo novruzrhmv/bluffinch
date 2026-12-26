@@ -335,8 +335,8 @@ describe('reveal', function () {
             return (int) now()->diffInSeconds($room->fresh()->phase_ends_at);
         };
 
-        expect($secondsAfter(['truth', 'truth', 'truth']))->toBe(26)
-            ->and($secondsAfter(['fake 1', 'fake 2', 'fake 0']))->toBe(36);
+        expect($secondsAfter(['truth', 'truth', 'truth']))->toBe(6 + 9 + 18)
+            ->and($secondsAfter(['fake 1', 'fake 2', 'fake 0']))->toBe(3 * 6 + 9 + 18);
     });
 });
 

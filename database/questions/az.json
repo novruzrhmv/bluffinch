@@ -1,210 +1,2011 @@
 [
     {
         "pack": "odd_laws",
-        "prompt": "İsveçrədə bu heyvandan yalnız birini saxlamaq qanunsuzdur: ____.",
-        "answer": "hind donuzu",
+        "prompt": "İngiltərədə 1872-ci ildən bəri pabda ____ olmaq qanunla qadağandır.",
+        "answer": "sərxoş",
         "aliases": [
-            "hind donuzları",
-            "dəniz donuzu",
-            "dəniz donuzcuğu",
-            "tutuquşu"
+            "kefli",
+            "içkili",
+            "sərxoş olmaq",
+            "piyan",
+            "məst",
+            "dəm",
+            "lül",
+            "lülqəmbər",
+            "sərxoş halda",
+            "keflənmiş"
         ],
         "decoys": [
-            "qunduz",
-            "sağsağan"
+            "ayaqyalın",
+            "yuxulu"
         ],
-        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212",
+        "explanation": "1872-ci ilin qanunu içki satılan yerdə sərxoş tutulanı cərimələyir, pab da elə o yerdir.",
+        "source_url": "https://www.legislation.gov.uk/ukpga/Vict/35-36/94/section/12",
         "approved": true
     },
     {
         "pack": "odd_laws",
-        "prompt": "1986-cı il Britaniya qanununun bir maddəsi şübhəli şəraitdə bununla davranmaqdan bəhs edir: ____.",
-        "answer": "balıq",
+        "prompt": "İngiltərədə hələ də qüvvədə olan orta əsr qanununa görə dənizdə tutulan hər ____ krala məxsusdur.",
+        "answer": "balina",
         "aliases": [
-            "balıqlar",
-            "qızılbalıq",
-            "somon",
-            "forel"
+            "balinalar",
+            "bir balina",
+            "kit",
+            "kitlər",
+            "nərə",
+            "nərə balığı",
+            "nərəbalığı",
+            "balina balası"
         ],
         "decoys": [
-            "pendir",
-            "çətir"
+            "suiti",
+            "xərçəng"
         ],
-        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32",
+        "explanation": "Elə həmin maddəyə görə nərə balıqları da kralındır.",
+        "source_url": "https://www.legislation.gov.uk/aep/Edw2cc1317/15/13",
         "approved": true
     },
     {
         "pack": "odd_laws",
-        "prompt": "1954-cü ildə Fransadakı bir şərab kəndinin meri bunların kəndə enməsini qadağan etdi: ____.",
-        "answer": "uçan boşqablar",
+        "prompt": "İngiltərə parlamentinə ____ ilə girmək 1313-cü ildən bəri qadağandır.",
+        "answer": "zireh",
         "aliases": [
-            "uçan boşqab",
-            "uçan nimçələr",
-            "ufo",
-            "nlo",
-            "yadplanetlilər",
-            "kosmik gəmilər"
+            "zirehlər",
+            "zirehli geyim",
+            "zireh geyimi",
+            "dəmir geyim",
+            "cəngavər zirehi",
+            "dəmir paltar",
+            "silah",
+            "qılınc",
+            "yaraq",
+            "zireh paltar"
         ],
         "decoys": [
-            "hava şarları",
-            "göyərçinlər"
+            "tac",
+            "maska"
         ],
-        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos",
+        "explanation": "Kral II Eduard istəyirdi ki, parlamentə hamı silahsız və dinc gəlsin.",
+        "source_url": "https://www.legislation.gov.uk/aep/Edw2/7/0",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Fransada prezident icazə versə, ____ ilə evlənmək olar.",
+        "answer": "ölü",
+        "aliases": [
+            "ölü adam",
+            "ölmüş adam",
+            "mərhum",
+            "meyit",
+            "rəhmətlik",
+            "ölmüş nişanlı",
+            "mərhum nişanlı",
+            "ölmüş sevgili"
+        ],
+        "decoys": [
+            "robot",
+            "heykəl"
+        ],
+        "explanation": "İldə 60-100 nəfər müraciət edir, təxminən yarısına icazə verilir.",
+        "source_url": "https://www.connexionfrance.com/magazine/did-you-know-marrying-a-dead-person-is-possible-in-france/721409",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Yaponiyada 2008-ci ildən qanuna görə orta yaşlı adamların ildə bir dəfə ____ ölçüsü yoxlanılır.",
+        "answer": "bel",
+        "aliases": [
+            "bel ölçüsü",
+            "bel dövrəsi",
+            "bel çevrəsi",
+            "qarın",
+            "qarın ölçüsü",
+            "göbək",
+            "beli",
+            "qarnı",
+            "bel qalınlığı"
+        ],
+        "decoys": [
+            "boyun",
+            "ayaq"
+        ],
+        "explanation": "Buna Metabo qanunu deyirlər: kökəldiyinə görə cərimə yoxdur, amma həkimə göndərə bilərlər.",
+        "source_url": "https://www.snopes.com/fact-check/the-metabo-law/",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Avstraliyanın Kvinslend ştatında dovşan saxlamaq qadağandır, amma ____ olsan, icazə ala bilərsən.",
+        "answer": "fokusçu",
+        "aliases": [
+            "fokusçular",
+            "sehrbaz",
+            "sehrbazlar",
+            "illüzionist",
+            "gözbağlayıcı",
+            "fokusnik",
+            "sirk artisti",
+            "sirkçi",
+            "sirk",
+            "alim",
+            "tədqiqatçı"
+        ],
+        "decoys": [
+            "aşpaz",
+            "fermer"
+        ],
+        "explanation": "Dovşan orada ziyanverici sayılır; icazə ancaq elm, nümayiş, sirk və fokus nömrələri üçün verilir.",
+        "source_url": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/animals/invasive/restricted/rabbit",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "ABŞ-ın Vaşinqton ştatında bir dairədə 1969-cu ildən ____ öldürmək qanunla qadağandır.",
+        "answer": "qar adamı",
+        "aliases": [
+            "qar adamları",
+            "yeti",
+            "biqfut",
+            "bigfut",
+            "bigfoot",
+            "saskvoç",
+            "böyükayaq",
+            "böyük ayaq",
+            "meşə adamı",
+            "tüklü nəhəng"
+        ],
+        "decoys": [
+            "ruh",
+            "müqəvva"
+        ],
+        "explanation": "Onu axtaran silahlı ovçular çoxalmışdı, yerlilər kiminsə güllələnəcəyindən qorxurdu.",
+        "source_url": "https://kuow.org/stories/did-you-know-why-you-shouldn-t-mess-with-bigfoot-in-washington-state",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Finlandiyada sürət həddini aşanın cəriməsi ____ əsasında hesablanır.",
+        "answer": "maaş",
+        "aliases": [
+            "gəlir",
+            "əmək haqqı",
+            "qazanc",
+            "aylıq gəlir",
+            "maaşı",
+            "gəliri",
+            "aylıq",
+            "məvacib",
+            "gündəlik gəlir"
+        ],
+        "decoys": [
+            "yaş",
+            "at gücü"
+        ],
+        "explanation": "Bir günlük cərimə gündəlik qazancın yarısı qədərdir, varlılar on minlərlə avro ödəyib.",
+        "source_url": "https://www.euronews.com/2023/01/04/finlands-progressive-punishment-when-it-comes-to-speeding-tickets",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Tacikistanda ailədən kənar adamlarla ____ qeyd etmək qanunla qadağandır.",
+        "answer": "ad günü",
+        "aliases": [
+            "doğum günü",
+            "ad günləri",
+            "ad günü şənliyi",
+            "doğum günü şənliyi",
+            "ad günü məclisi",
+            "öz ad günü",
+            "ad günü keçirmək"
+        ],
+        "decoys": [
+            "maaş günü",
+            "boşanma"
+        ],
+        "explanation": "2007-ci ilin qanunu israfçılığa qarşıdır; bir müğənni buna görə 500 dollar cərimələnib.",
+        "source_url": "https://www.rferl.org/a/tajikistan-hafizova-fined-birthday-parties/29751151.html",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Barbadosda hər kəsə, hətta uşaqlara belə ____ geyinmək qadağandır.",
+        "answer": "kamuflyaj",
+        "aliases": [
+            "kamuflyaj paltar",
+            "kamuflyaj geyim",
+            "kamuflyajlı paltar",
+            "kamuflaj",
+            "hərbi forma",
+            "əsgər paltarı",
+            "hərbi geyim",
+            "əsgər forması"
+        ],
+        "decoys": [
+            "pirat paltarı",
+            "çimərlik paltarı"
+        ],
+        "explanation": "Qadağa turistlərə də aiddir, Britaniya hökuməti səyahətçiləri bu barədə xəbərdar edir.",
+        "source_url": "https://www.gov.uk/foreign-travel-advice/barbados/safety-and-security",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Almaniyada bazar günləri ____ qanunla qadağandır.",
+        "answer": "qazon biçmək",
+        "aliases": [
+            "ot biçmək",
+            "çəmən biçmək",
+            "ot biçən işlətmək",
+            "otbiçən işlətmək",
+            "qazon qırxmaq",
+            "ot çalmaq",
+            "tozsoran çəkmək",
+            "maşın yumaq",
+            "paltaryuyan işlətmək",
+            "drel işlətmək",
+            "ot qırxmaq"
+        ],
+        "decoys": [
+            "velosiped sürmək",
+            "çörək bişirmək"
+        ],
+        "explanation": "Bazar günü qanunla sakitlik günüdür: səs-küylü alətlər bütün gün qadağandır.",
+        "source_url": "https://www.lingoda.com/blog/en/what-is-ruhezeit-in-germany/",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "İsveçrənin bir kantonunda 2009-cu ildən çılpaq halda ____ qadağandır, cəriməsi 200 frankdır.",
+        "answer": "dağda gəzmək",
+        "aliases": [
+            "gəzmək",
+            "dağ gəzintisi",
+            "dağ yürüşü",
+            "yürüş",
+            "piyada gəzmək",
+            "dağa çıxmaq",
+            "hayking",
+            "dağlarda gəzmək",
+            "təbiətdə gəzmək",
+            "gəzintiyə çıxmaq",
+            "yürüşə çıxmaq"
+        ],
+        "decoys": [
+            "xizək sürmək",
+            "inək sağmaq"
+        ],
+        "explanation": "Almaniyadan gələn çılpaq gəzənlər o qədər çoxalmışdı ki, yerlilər səsvermə ilə cərimə qoydu.",
+        "source_url": "https://www.swissinfo.ch/eng/life-aging/appenzell-clamps-down-on-nudist-hikers/7359072",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "2005-ci ildə Romada ____ heyvana əziyyət sayılıb qadağan edildi.",
+        "answer": "yumru akvarium",
+        "aliases": [
+            "girdə akvarium",
+            "dəyirmi akvarium",
+            "şar akvarium",
+            "kürə akvarium",
+            "yumru akvariumlar",
+            "balıq bankası",
+            "balıq qabı",
+            "yumru balıq qabı",
+            "banka akvarium",
+            "kürəşəkilli akvarium"
+        ],
+        "decoys": [
+            "it paltarı",
+            "pişik zınqırovu"
+        ],
+        "explanation": "Həmin qaydalar Romada iti müntəzəm gəzdirməyi də məcburi etdi.",
+        "source_url": "https://www.nbcnews.com/news/amp/wbna9814628",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "1924-cü ildə İslandiyanın paytaxtı Reykyavikdə evdə ____ saxlamaq qadağan edildi.",
+        "answer": "it",
+        "aliases": [
+            "itlər",
+            "köpək",
+            "küçük",
+            "it balası",
+            "ev iti",
+            "bir it"
+        ],
+        "decoys": [
+            "qoyun",
+            "tülkü"
+        ],
+        "explanation": "İtlərdən insana təhlükəli parazit qurd keçirdi; indi icazə alıb it saxlamaq olar.",
+        "source_url": "https://www.smithsonianmag.com/travel/illegal-in-iceland-180957521/",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Rusiyada 2011-ci ildə imzalanan qanuna qədər ____ rəsmən spirtli içki sayılmırdı.",
+        "answer": "pivə",
+        "aliases": [
+            "pivələr",
+            "piva",
+            "pivo",
+            "bira",
+            "arpa suyu",
+            "çəllək pivəsi"
+        ],
+        "decoys": [
+            "şərab",
+            "şampan"
+        ],
+        "explanation": "O vaxta qədər pivə adi ərzaq sayılırdı və araqdan sağlam içki kimi reklam olunurdu.",
+        "source_url": "https://www.pri.org/stories/2011-07-21/russian-president-signs-bill-classifying-beer-alcohol",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "2002-ci ildə Yunanıstanda ____ oynamaq tamamilə qadağan edildi, hətta evdə də.",
+        "answer": "kompüter oyunu",
+        "aliases": [
+            "kompüter oyunları",
+            "kompyuter oyunu",
+            "video oyun",
+            "video oyunlar",
+            "videooyun",
+            "elektron oyun",
+            "elektron oyunlar",
+            "konsol oyunu",
+            "playstation",
+            "pc oyunu",
+            "telefon oyunu"
+        ],
+        "decoys": [
+            "nərd",
+            "domino"
+        ],
+        "explanation": "Məqsəd qanunsuz qumarın qarşısını almaq idi, amma qanun telefondakı oyunları da tutdu.",
+        "source_url": "https://www.nbcnews.com/news/amp/wbna6249472",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Rumıniyada 2011-ci ildən ____ kimi işləyənlər də gəlir vergisi ödəməlidir.",
+        "answer": "cadugər",
+        "aliases": [
+            "cadugərlər",
+            "cadukar",
+            "falçı",
+            "falçılar",
+            "ifritə",
+            "münəccim",
+            "astroloq",
+            "sehrbaz",
+            "baxıcı",
+            "ekstrasens",
+            "falabaxan"
+        ],
+        "decoys": [
+            "dilənçi",
+            "küçə musiqiçisi"
+        ],
+        "explanation": "Hirslənən cadugərlər hökuməti pişik nəcisi və ölü itlə ovsunlamaqla hədələdi.",
+        "source_url": "https://www.nbcnews.com/news/amp/wbna40930813",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Parisdə 2013-cü ilə qədər qüvvədə olan köhnə qanun qadınlara ____ geyinməyi qadağan edirdi.",
+        "answer": "şalvar",
+        "aliases": [
+            "şalvarlar",
+            "cins",
+            "cins şalvar",
+            "cinz",
+            "kişi paltarı",
+            "kişi geyimi",
+            "şalvar geyinmək",
+            "kişi şalvarı"
+        ],
+        "decoys": [
+            "qırmızı ayaqqabı",
+            "frak"
+        ],
+        "explanation": "Qanun 1800-cü ildən qalmışdı, çoxdan heç kim əməl etmirdi, sadəcə ləğv edən olmamışdı.",
+        "source_url": "https://www.aljazeera.com/news/2013/2/5/paris-finally-says-oui-to-women-in-trousers",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "ABŞ-ın Minnesota ştatında ____ tutmaq yarışı keçirmək qanunla qadağandır.",
+        "answer": "yağlanmış donuz",
+        "aliases": [
+            "yağlı donuz",
+            "donuz",
+            "donuzlar",
+            "donuz balası",
+            "çoşqa",
+            "yağlanmış çoşqa",
+            "sürüşkən donuz",
+            "yağa bulanmış donuz",
+            "toyuq",
+            "hinduşka"
+        ],
+        "decoys": [
+            "çöl qazı",
+            "sabunlu keçi"
+        ],
+        "explanation": "Eyni qanun havaya atılan hinduşkanı tutmaq yarışını da qadağan edir.",
+        "source_url": "https://www.revisor.mn.gov/statutes/cite/343.36",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Romada məşhur İspan pilləkənlərində ____ 2019-cu ildən qadağandır, cəriməsi 400 avroya qədərdir.",
+        "answer": "oturmaq",
+        "aliases": [
+            "əyləşmək",
+            "oturub dincəlmək",
+            "dincəlmək",
+            "oturma",
+            "çökmək",
+            "yemək",
+            "yemək yemək",
+            "içmək",
+            "dondurma yemək",
+            "bir şey yemək"
+        ],
+        "decoys": [
+            "öpüşmək",
+            "selfi çəkmək"
+        ],
+        "explanation": "Polis pilləkənləri gəzir və oturan yorğun turistləri belə ayağa qaldırır.",
+        "source_url": "https://www.nbcnews.com/news/world/police-patrol-rome-s-spanish-steps-enforce-sitting-ban-n1040291",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "ABŞ-da peşəkar beysbolda oyundan əvvəl hər təzə topa qaydalara uyğun olsun deyə ____ sürtülür.",
+        "answer": "palçıq",
+        "aliases": [
+            "lil",
+            "torpaq",
+            "gil",
+            "palçıqlı su",
+            "xüsusi palçıq",
+            "çay palçığı",
+            "zığ",
+            "yaş torpaq",
+            "çamur"
+        ],
+        "decoys": [
+            "zeytun yağı",
+            "təbaşir"
+        ],
+        "explanation": "Təzə top parıldayır və əldən sürüşür; palçığın haradan gətirildiyi isə sirdir.",
+        "source_url": "https://baseballhall.org/discover/lena-blackburne-rubbing-mud-a-secret-of-the-game",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "İsveçrədə qanuna görə hər sakinin yaxınlıqda öz ____ yeri olmalıdır.",
+        "answer": "sığınacaq",
+        "aliases": [
+            "sığınacaqlar",
+            "bunker",
+            "bunkerlər",
+            "bomba sığınacağı",
+            "nüvə sığınacağı",
+            "atom sığınacağı",
+            "zirzəmi sığınacağı",
+            "daldalanacaq",
+            "yeraltı sığınacaq"
+        ],
+        "decoys": [
+            "qayıq",
+            "dayanacaq"
+        ],
+        "explanation": "Ölkədə təxminən 370 min sığınacaq var, yəni yer demək olar hamıya çatır.",
+        "source_url": "https://www.babs.admin.ch/en/shelters-for-the-population",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "2011-ci ildə Çində televiziyaya nəzarət qurumu ____ haqqında serialları qadağan etdi.",
+        "answer": "zamanda səyahət",
+        "aliases": [
+            "zaman səyahəti",
+            "zamanda səyahət etmək",
+            "keçmişə səyahət",
+            "zaman maşını",
+            "vaxtda səyahət",
+            "keçmişə qayıtmaq",
+            "zamanda yolçuluq",
+            "vaxt maşını",
+            "zaman səyahətçiləri"
+        ],
+        "decoys": [
+            "danışan heyvanlar",
+            "iş yerində eşq"
+        ],
+        "explanation": "Rəsmilərə görə, belə seriallar əfsanə uydurur və onlarda müsbət fikir, məna yoxdur.",
+        "source_url": "https://thediplomat.com/2011/04/china-bans-time-travel",
         "approved": true
     },
     {
         "pack": "animal_oddities",
-        "prompt": "Edinburq zooparkında yaşayan bu heyvan Norveç ordusunda general-mayordur: ____.",
-        "answer": "pinqvin",
+        "prompt": "Kambocada Maqava adlı siçovul ____ tapdığına görə qızıl medal alıb.",
+        "answer": "mina",
         "aliases": [
-            "kral pinqvini",
-            "kral pinqvin"
+            "minalar",
+            "mina tapmaq",
+            "piyada minası",
+            "basdırılmış mina",
+            "partlayıcı",
+            "partlayıcı maddə",
+            "bomba",
+            "minaları",
+            "mina axtarışı"
         ],
         "decoys": [
-            "morj",
-            "ağ ayı"
+            "ilan",
+            "qızıl"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav",
+        "explanation": "O qədər yüngül idi ki, minanın düz üstündən keçsə də, mina partlamırdı.",
+        "source_url": "https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-gold-medal/magawa",
         "approved": true
     },
     {
         "pack": "animal_oddities",
-        "prompt": "Arktika maralının gözündəki təbəqə qışda qızılı rəngdən bu rəngə keçir: ____.",
-        "answer": "mavi",
+        "prompt": "1948-ci ildə ABŞ-ın Aydaho ştatında 76 qunduzu ucqar bir dərəyə ____ ilə göndərdilər.",
+        "answer": "paraşüt",
         "aliases": [
-            "göy",
-            "tünd mavi",
-            "tünd göy",
-            "mavi rəng",
-            "göy rəng"
+            "paraşütlər",
+            "paraşütlə",
+            "təyyarə",
+            "təyyarə və paraşüt",
+            "təyyarədən atmaq",
+            "hava yolu",
+            "təyyarədən paraşüt"
         ],
         "decoys": [
-            "gümüşü",
-            "çəhrayı"
+            "qayıq",
+            "poçt arabası"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Reindeer",
+        "explanation": "Bu, başqa yollardan həm ucuz başa gəlirdi, həm də yolda daha az qunduz tələf olurdu.",
+        "source_url": "https://en.wikipedia.org/wiki/Beaver_drop",
         "approved": true
     },
     {
         "pack": "animal_oddities",
-        "prompt": "Vombatların nəcisi bu formada olur: ____.",
-        "answer": "kub",
+        "prompt": "Havayın məşhur ağ qumlu çimərlikləri əslində ____ ilə örtülüdür.",
+        "answer": "balıq nəcisi",
         "aliases": [
-            "kublar",
-            "kubik",
-            "zər",
-            "kvadrat"
+            "balıq peyini",
+            "balıq zılı",
+            "balıq ifrazatı",
+            "balıq poxu",
+            "balıq nəcisləri",
+            "balıq tullantısı",
+            "tutuquşu balığının nəcisi",
+            "nəcis",
+            "peyin",
+            "zıl",
+            "pox"
         ],
         "decoys": [
-            "ürək",
-            "ulduz"
+            "köpəkbalığı dişi",
+            "balina sümüyü"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Wombat",
+        "explanation": "Tutuquşu balığı ölü mərcanın üstündəki yosunu gəmirir, udduğu mərcan qırıntısını isə qum kimi çıxarır.",
+        "source_url": "https://oceanservice.noaa.gov/facts/sand.html",
         "approved": true
     },
     {
         "pack": "animal_oddities",
-        "prompt": "1932-ci ildə Avstraliya pulemyotlu əsgərləri bunlara qarşı göndərdi və iş yaxşı getmədi: ____.",
-        "answer": "emular",
+        "prompt": "Halı nə qədər pis olsa da, at üçün ____ fiziki cəhətdən mümkün deyil.",
+        "answer": "qusmaq",
         "aliases": [
-            "emu",
-            "emu quşları",
+            "qaytarmaq",
+            "öyümək",
+            "qusma",
+            "istifraq",
+            "istifraq etmək",
+            "geri qaytarmaq",
+            "ürəyi bulanıb qusmaq",
+            "qusa bilmək"
+        ],
+        "decoys": [
+            "asqırmaq",
+            "əsnəmək"
+        ],
+        "explanation": "Ona görə adi mədə pozğunluğu atda tez sancıya çevrilir, sancı isə atları ən çox öldürən dərdlərdəndir.",
+        "source_url": "https://en.wikipedia.org/wiki/Horse",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Ərincək, yəni tənbəl heyvan, ağacdan həftədə cəmi bir dəfə, o da ____ üçün düşür.",
+        "answer": "ayaqyoluna getmək",
+        "aliases": [
+            "ayaq yoluna getmək",
+            "ayaqyolu",
+            "tualetə getmək",
+            "tualet",
+            "tualetə",
+            "nəcis ifraz etmək",
+            "sıçmaq",
+            "işəmək",
+            "bayıra çıxmaq",
+            "hacət",
+            "təbii ehtiyac",
+            "ehtiyacını ödəmək",
+            "böyük iş görmək",
+            "peyinləmək",
+            "nəcisini ifraz etmək"
+        ],
+        "decoys": [
+            "çimmək",
+            "gərnəşmək"
+        ],
+        "explanation": "Çala qazır, işini görüb üstünü basdırır və hər dəfə eyni yerə gəlir. Niyə belə edir, hələ də sirdir.",
+        "source_url": "https://en.wikipedia.org/wiki/Sloth",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Cənubi Afrikada dəmiryolunda işləyən Cek adlı meymunun maaşının bir hissəsi ____ ilə ödənilirdi.",
+        "answer": "pivə",
+        "aliases": [
+            "yarım şüşə pivə",
+            "bir şüşə pivə",
+            "şüşə pivə",
+            "pivələr",
+            "piva",
+            "pivo",
+            "spirtli içki",
+            "içki",
+            "alkoqol"
+        ],
+        "decoys": [
+            "banan",
+            "tütün"
+        ],
+        "explanation": "Gündə 20 sent, həftədə də yarım şüşə pivə alırdı. Deyilənə görə, doqquz ildə bir dəfə də səhv etməyib.",
+        "source_url": "https://en.wikipedia.org/wiki/Jack_(baboon)",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Kəpənək yarpağın dadını dil ilə yox, ____ ilə yoxlayır.",
+        "answer": "ayaq",
+        "aliases": [
+            "ayaqlar",
+            "ayaqları",
+            "ayağı",
+            "pəncə",
+            "pəncələr",
+            "qıç",
+            "qıçlar",
+            "ayaqları ilə",
+            "ayaq ucu"
+        ],
+        "decoys": [
+            "qanad",
+            "göz"
+        ],
+        "explanation": "Ayaqlarındakı dad hüceyrələri deyir ki, yumurtadan çıxan tırtıllar bu yarpağı yeyə biləcək, ya yox.",
+        "source_url": "https://en.wikipedia.org/wiki/Butterfly",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Fransada bir əyləncə parkı altı qarğanı ____ üçün öyrədib.",
+        "answer": "zibil yığmaq",
+        "aliases": [
+            "zibil toplamaq",
+            "zibil yığışdırmaq",
+            "zibil götürmək",
+            "zibil daşımaq",
+            "zibilləri yığmaq",
+            "zibili qutuya atmaq",
+            "siqaret kötüyü yığmaq",
+            "siqaret kötüyü toplamaq",
+            "siqaret kötüklərini yığmaq",
+            "parkı təmizləmək",
+            "təmizlik etmək",
+            "təmizləmək",
+            "yeri süpürmək"
+        ],
+        "decoys": [
+            "bilet yoxlamaq",
+            "itmiş açar tapmaq"
+        ],
+        "explanation": "Quşlar siqaret kötüyünü və kağız qırığını xüsusi qutuya atır, qutu da əvəzində onlara yem verir.",
+        "source_url": "https://www.smithsonianmag.com/smart-news/french-theme-park-taught-crows-pick-trash-180969996/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Yapon alimləri inəkləri ____ kimi rəngləyib və görüblər ki, onları xeyli az milçək dişləyir.",
+        "answer": "zebr",
+        "aliases": [
+            "zebra",
+            "zebrlər",
+            "zebralar",
+            "zolaqlı",
+            "zolaq",
+            "ağ-qara zolaq",
+            "zolaqlı at",
+            "zebr kimi"
+        ],
+        "decoys": [
+            "pələng",
+            "panda"
+        ],
+        "explanation": "Ağ-qara zolaqlı inəklərin üstünə qonan mozalanların sayı təxminən yarıbayarı azalmışdı.",
+        "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0223447",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Braziliyada bir həbsxananı gözətçi itlərin əvəzinə ____ qoruyur.",
+        "answer": "qaz",
+        "aliases": [
+            "qazlar",
+            "qaz quşu",
+            "ev qazı",
+            "qaz sürüsü",
+            "qaz dəstəsi",
+            "ağ qaz"
+        ],
+        "decoys": [
             "dəvəquşu",
-            "dəvəquşular",
-            "dəvəquşuları",
-            "quşlar"
+            "lama"
         ],
-        "decoys": [
-            "kenqurular",
-            "dovşanlar"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Emu_War",
+        "explanation": "İşçilərin dediyinə görə, hay-küyçü qazlar o qədər sayıqdır ki, itdən də yaxşı gözətçidir.",
+        "source_url": "https://thestar.com.my/news/world/2023/12/20/brazilian-039geese-agents039-honk-in-case-of-prison-break",
         "approved": true
     },
     {
-        "pack": "small_histories",
-        "prompt": "Şotlandiyanın rəsmi milli heyvanı budur: ____.",
-        "answer": "təkbuynuz",
+        "pack": "animal_oddities",
+        "prompt": "Balıqlarla bir yerdə ova çıxan osminoq hərdən onlardan birinə ____ vurur.",
+        "answer": "yumruq",
         "aliases": [
-            "təkbuynuzlu at",
-            "təkbuynuzlu",
-            "unikorn",
-            "yunikorn"
+            "yumruqlar",
+            "yumruq vurmaq",
+            "yumruq atmaq",
+            "zərbə",
+            "zərbə vurmaq",
+            "şillə",
+            "qapaz",
+            "təpik",
+            "başına yumruq"
         ],
         "decoys": [
-            "dağ inəyi",
-            "kürən sincab"
+            "göz",
+            "zəng"
         ],
-        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal",
+        "explanation": "Balıq xoşuna gəlməyəndə osminoq bir qolunu qəfil irəli atıb düz onun başına ilişdirir.",
+        "source_url": "https://www.livescience.com/octopuses-punch-fish.html",
         "approved": true
     },
     {
-        "pack": "small_histories",
-        "prompt": "1518-ci ildə Strasburqda 400-ə qədər adam həftələrlə bunu etdi və səbəbini dəqiq bilən yoxdur: ____.",
-        "answer": "rəqs etmək",
+        "pack": "animal_oddities",
+        "prompt": "İsrailli alimlər qızıl balığı quruda ____ üçün öyrədiblər.",
+        "answer": "maşın sürmək",
         "aliases": [
-            "rəqs",
-            "rəqs etdi",
-            "rəqs etdilər",
-            "oynamaq"
+            "maşın idarə etmək",
+            "maşın sürməyi",
+            "avtomobil sürmək",
+            "avtomobil idarə etmək",
+            "robot maşın sürmək",
+            "robot sürmək",
+            "araba sürmək",
+            "sürücülük",
+            "sükan arxasına keçmək",
+            "maşın",
+            "sürmək"
+        ],
+        "decoys": [
+            "üzgəc üstə yerimək",
+            "skeytbord sürmək"
+        ],
+        "explanation": "Akvarium təkərlərin üstündədir: balıq hansı tərəfə üzürsə, kamera maşını ora döndərir.",
+        "source_url": "https://www.nbcnews.com/news/world/israeli-scientists-teach-goldfish-drive-robotic-car-land-rcna11734",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Alman alimləri siçovullara ____ oynamağı öyrədiblər, onlar da sevincdən atılıb-düşürdü.",
+        "answer": "gizlənqaç",
+        "aliases": [
+            "gizlənpaç",
+            "gizlən-qaç",
+            "gizlənqaç oyunu",
+            "gizlənpaç oyunu",
+            "gizlən-paç",
+            "gizlənmək",
+            "gizlənib tapmaq"
+        ],
+        "decoys": [
+            "nərd",
+            "futbol"
+        ],
+        "explanation": "Siçovullar insanın eşitmədiyi nazik səslə gülür, bəziləri də tapılan kimi qaçıb təzədən gizlənirdi.",
+        "source_url": "https://www.smithsonianmag.com/smart-news/rats-learned-play-hide-and-seek-help-study-brain-180973128/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Dəniz samurunun hər qoltuğunun altında yem gizlətmək üçün ____ var.",
+        "answer": "cib",
+        "aliases": [
+            "ciblər",
+            "cibi",
+            "dəri cibi",
+            "dəri cib",
+            "cibcik",
+            "kisə",
+            "dəri kisə",
+            "torba",
+            "dəri büküşü",
+            "boş dəri"
+        ],
+        "decoys": [
+            "qarmaq",
+            "sorucu"
+        ],
+        "explanation": "Bu cib boş dəri qatıdır. Suyun altında ovunu ora qoyur ki, əlləri yeni ov üçün boş qalsın.",
+        "source_url": "https://www.montereybayaquarium.org/animals/animals-a-to-z/sea-otter",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Siyənək balıqları qaranlıqda bir-biri ilə, görünür, ____ yolu ilə əlaqə saxlayır.",
+        "answer": "yel buraxmaq",
+        "aliases": [
+            "osurmaq",
+            "osturmaq",
+            "osuruq",
+            "qaz buraxmaq",
+            "qaz çıxarmaq",
+            "hava buraxmaq",
+            "yel",
+            "yel çıxarmaq",
+            "qabarcıq buraxmaq",
+            "arxadan qabarcıq buraxmaq",
+            "köpük buraxmaq"
         ],
         "decoys": [
             "fit çalmaq",
-            "geri-geri yerimək"
+            "qarnını parıldatmaq"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+        "explanation": "Arxa dəlikdən hava qabarcıqları buraxırlar, çıxan nazik səsi isə başqa balıqların çoxu eşitmir.",
+        "source_url": "https://www.newscientist.com/article/dn4343-fish-farting-may-not-just-be-hot-air/",
         "approved": true
     },
     {
-        "pack": "small_histories",
-        "prompt": "Ucuz zəngli saatlar yayılmazdan əvvəl Britaniyada fəhlələri pulla oyadan adamlar var idi. Onlardan biri pəncərələrə bunu atırdı: ____.",
-        "answer": "quru noxud",
+        "pack": "animal_oddities",
+        "prompt": "İngilis alimləri müəyyən ediblər ki, inəklər ____ dinləyəndə daha çox süd verir.",
+        "answer": "sakit musiqi",
         "aliases": [
-            "noxud",
-            "noxudlar",
-            "quru noxudlar"
+            "musiqi",
+            "aram musiqi",
+            "asta musiqi",
+            "yavaş musiqi",
+            "həzin musiqi",
+            "lirik musiqi",
+            "klassik musiqi",
+            "rahatladıcı musiqi",
+            "sakitləşdirici musiqi",
+            "mahnı",
+            "sakit mahnı",
+            "bethoven"
         ],
         "decoys": [
-            "yaş corab",
-            "ilbiz qabığı"
+            "quş səsi",
+            "nağıl"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Knocker-up",
+        "explanation": "Aram mahnılar inəkləri sakitləşdirir, hər inək gündə 3 faiz artıq süd verirdi. Gurultulu mahnı kömək etmədi.",
+        "source_url": "https://news.bbc.co.uk/2/hi/uk_news/1408434.stm",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Səudiyyə Ərəbistanında dəvələrin gözəllik müsabiqəsindən bəzi dəvələr ____ üstündə qovulub.",
+        "answer": "botoks",
+        "aliases": [
+            "botoks iynəsi",
+            "botoks vurdurmaq",
+            "botoks vurulması",
+            "filler",
+            "dolğu",
+            "dodaq dolğusu",
+            "plastik əməliyyat",
+            "estetik əməliyyat",
+            "estetik",
+            "iynə",
+            "üz dartdırma"
+        ],
+        "decoys": [
+            "süni kirpik",
+            "parik"
+        ],
+        "explanation": "Sahibləri dəvələrin başı və dodağı iri görünsün deyə onlara iynə vurdurmuşdu, bu isə qadağandır.",
+        "source_url": "https://www.theguardian.com/world/2021/dec/08/camels-enhanced-with-botox-barred-from-saudi-beauty-contest",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "İnsan və meymunlardan başqa çox az heyvanda ____ olur, onlardan biri koaladır.",
+        "answer": "barmaq izi",
+        "aliases": [
+            "barmaq izləri",
+            "barmaqizi",
+            "barmaq naxışı",
+            "barmaq izi naxışı",
+            "əl izi",
+            "barmaq xətləri",
+            "özünəməxsus barmaq izi"
+        ],
+        "decoys": [
+            "qaş",
+            "göbək"
+        ],
+        "explanation": "Bunu görən alim qorxurdu ki, müstəntiqlər koalanın izini insan izi ilə səhv sala bilər.",
+        "source_url": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "İki fizik maqnitlə ____ uçurduğuna görə məzəli elm mükafatı alıb.",
+        "answer": "qurbağa",
+        "aliases": [
+            "qurbağalar",
+            "diri qurbağa",
+            "canlı qurbağa",
+            "ağac qurbağası",
+            "quru qurbağası",
+            "balaca qurbağa",
+            "qurbağanı"
+        ],
+        "decoys": [
+            "tısbağa",
+            "qızıl balıq"
+        ],
+        "explanation": "Onlardan biri, Andre Geym, on il sonra qrafenə görə əsl Nobel mükafatını da aldı.",
+        "source_url": "https://www.improbable.com/ig/winners/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Bir vaxtlar amerikalı fermerlər toyuqlar bir-birini dimdikləməsin deyə onlara ____ taxırdılar.",
+        "answer": "eynək",
+        "aliases": [
+            "gözlük",
+            "eynəklər",
+            "qırmızı eynək",
+            "qırmızı şüşəli eynək",
+            "rəngli eynək",
+            "qara eynək",
+            "günəş eynəyi",
+            "toyuq eynəyi"
+        ],
+        "decoys": [
+            "ağızlıq",
+            "sırğa"
+        ],
+        "explanation": "Qırmızı şüşə qanı gözdən gizlədirdi, çünki toyuqlar qan görəndə lap quduzlaşır.",
+        "source_url": "https://www.vice.com/en/article/chickens-wore-sunglasses-indoors-before-it-was-cool/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "1975-ci ildə nüfuzlu fizika jurnalında çıxan bir məqalənin ikinci müəllifi ____ idi.",
+        "answer": "pişik",
+        "aliases": [
+            "pişiyi",
+            "siam pişiyi",
+            "siam pişik",
+            "ev pişiyi",
+            "öz pişiyi",
+            "müəllifin pişiyi",
+            "alimin pişiyi",
+            "pişik balası",
+            "çester"
+        ],
+        "decoys": [
+            "tutuquşu",
+            "qızıl balıq"
+        ],
+        "explanation": "Fizik mətni başdan-başa \"biz\" deyə yazmışdı, yenidən yazmaqdansa pişiyini müəllif kimi əlavə etdi.",
+        "source_url": "https://www.atlasobscura.com/articles/in-1975-a-cat-coauthored-a-physics-paper",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "ABŞ-da əlillərə kömək edən xidmət heyvanı kimi itdən başqa yalnız ____ rəsmən tanınır.",
+        "answer": "miniatür at",
+        "aliases": [
+            "mini at",
+            "at",
+            "atlar",
+            "cırtdan at",
+            "balaca at",
+            "kiçik at",
+            "xırda at",
+            "poni",
+            "miniatür atlar",
+            "minyatür at"
+        ],
+        "decoys": [
+            "meymun",
+            "tutuquşu"
+        ],
+        "explanation": "Belə atın hündürlüyü cəmi 60-85 santimetr olur və o, evi batırmamağa öyrədilməlidir.",
+        "source_url": "https://www.ada.gov/resources/service-animals-2010-requirements/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Bəzi xəstəxanalarda ölü toxumanı yesin deyə yaranın üstünə hələ də diri ____ qoyurlar.",
+        "answer": "qurd",
+        "aliases": [
+            "qurdlar",
+            "milçək qurdu",
+            "milçək qurdları",
+            "ağ qurd",
+            "steril qurd",
+            "sürfə",
+            "sürfələr",
+            "milçək sürfəsi",
+            "milçək sürfələri",
+            "milçək balası"
+        ],
+        "decoys": [
+            "qarışqa",
+            "ilbiz"
+        ],
+        "explanation": "Yaşıl milçəyin qurdları sağlam ətə dəymir, ölü toxumanı yeyib yaranı sarğıdan tez təmizləyir.",
+        "source_url": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/tissue-viability/maggot-therapy",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Keniyada fermerlər fillər əkini tapdalamasın deyə sahənin dövrəsinə ____ düzürlər.",
+        "answer": "arı pətəyi",
+        "aliases": [
+            "pətək",
+            "pətəklər",
+            "arı pətəkləri",
+            "arı",
+            "arılar",
+            "bal arısı",
+            "arı yuvası",
+            "arı qutusu",
+            "arı yeşiyi",
+            "arı ailəsi"
+        ],
+        "decoys": [
+            "güzgü",
+            "siçan tələsi"
+        ],
+        "explanation": "Fillər arı sancmasından qorxur. Məhsulun yetişən vaxtı pətəklər onların 86 faizini geri qaytarıb.",
+        "source_url": "https://www.biology.ox.ac.uk/node/4170326",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "İkinci Dünya müharibəsində amerikalı psixoloq göyərçinlərə ekranı dimdikləyərək ____ idarə etməyi öyrədirdi.",
+        "answer": "raket",
+        "aliases": [
+            "raketlər",
+            "raketi",
+            "idarəolunan raket",
+            "qanadlı raket",
+            "mərmi",
+            "bomba",
+            "bombalar",
+            "raket idarə etmək",
+            "raket sürmək"
+        ],
+        "decoys": [
+            "sualtı qayıq",
+            "teleqraf"
+        ],
+        "explanation": "Raketin burnunda üç göyərçin otururdu, onlar dimdiklədikcə başlarına bağlı məftillər raketi döndərirdi.",
+        "source_url": "https://www.smithsonianmag.com/smithsonian-institution/bf-skinners-pigeon-guided-rocket-53443995/",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Göyçay şivəsində \"həştərxan\" şəhər adı yox, ____ deməkdir.",
+        "answer": "hindtoyuğu",
+        "aliases": [
+            "hind toyuğu",
+            "hinduşka",
+            "hinduşqa",
+            "hindquşu",
+            "hind quşu",
+            "hind xoruzu",
+            "hindtoyuq",
+            "indyuk",
+            "hindtoyuğu quşu",
+            "hindi"
+        ],
+        "decoys": [
+            "qarpız",
+            "qara kürü"
+        ],
+        "explanation": "Ədəbi dildə isə həştərxan qıvrımtük quzu dərisinə və ondan tikilən papağa deyilir.",
+        "source_url": "https://obastan.com/soz/az/h%C9%99%C5%9Ft%C9%99rxan",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Qubada \"hacıbuğda\" əkən adam payızda tarladan ____ yığır.",
+        "answer": "qarğıdalı",
+        "aliases": [
+            "qarğıdalı dəni",
+            "qarğıdalı bitkisi",
+            "qarğıdalılar",
+            "peyğəmbəri",
+            "peyğəmbərbuğdası",
+            "məkə",
+            "məkəbuğda",
+            "məkəboğda",
+            "kukuruz",
+            "mısır",
+            "qarğıdalı qıçası"
+        ],
+        "decoys": [
+            "günəbaxan",
+            "noxud"
+        ],
+        "explanation": "Eyni bitkiyə Lənkəran tərəfdə \"məkəboğda\" deyirlər.",
+        "source_url": "https://obastan.com/soz/az/hac%C4%B1bu%C4%9Fda",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Bakı şivəsində \"bəğbəquzi\" quzu yox, ____ deməkdir.",
+        "answer": "qurbağa",
+        "aliases": [
+            "qurbağalar",
+            "göl qurbağası",
+            "quru qurbağası",
+            "su qurbağası",
+            "yaşıl qurbağa",
+            "qurbağa balası",
+            "lyaquşka",
+            "qurbaqa"
+        ],
+        "decoys": [
+            "kirpi",
+            "dovşan"
+        ],
+        "explanation": "Məsələn: \"Uşaqlar gölməçənin kənarında bəğbəquzi axtarırdılar.\"",
+        "source_url": "https://obastan.com/soz/az/b%C9%99%C4%9Fb%C9%99quzi",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Kəlbəcər şivəsində \"kişe\" kişi yox, ____ deməkdir.",
+        "answer": "qız uşağı",
+        "aliases": [
+            "qız",
+            "balaca qız",
+            "qız uşaq",
+            "qızcığaz",
+            "körpə qız",
+            "qız bala",
+            "qız balası",
+            "xırda qız",
+            "qız övladı",
+            "qızcıq",
+            "uşaq qız"
+        ],
+        "decoys": [
+            "qayınata",
+            "keçi"
+        ],
+        "explanation": "Məsələn: \"Balaca kişe həyətdə kəpənəklərin dalınca qaçırdı.\"",
+        "source_url": "https://obastan.com/soz/az/ki%C5%9Fe",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Gəncədə kiməsə \"babayoğurt\" deyirlərsə, deməli, onu ____ sayırlar.",
+        "answer": "yalançı pəhləvan",
+        "aliases": [
+            "saxta pəhləvan",
+            "yalançı qəhrəman",
+            "yalançı igid",
+            "lovğa",
+            "lovğa adam",
+            "özünü güclü göstərən",
+            "yalançı güclü",
+            "yalandan pəhləvan",
+            "saxta güləşçi",
+            "yalançı güləşçi"
+        ],
+        "decoys": [
+            "xəsis qoca",
+            "süd satan"
+        ],
+        "explanation": "Özünü güclü və cəsur göstərən, əslində isə hünərsiz olan adama belə deyirlər.",
+        "source_url": "https://obastan.com/soz/az/babayo%C4%9Furt",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "İşlənə-işlənə balacalaşıb az qala qurtaran ____ tikəsinə Meğri şivəsində \"löpix\" deyirlər.",
+        "answer": "sabun",
+        "aliases": [
+            "sabun qalığı",
+            "sabun parçası",
+            "sabun qırığı",
+            "sabun tikəsi",
+            "əl sabunu",
+            "paltar sabunu",
+            "sabın",
+            "ətirli sabun"
+        ],
+        "decoys": [
+            "silgi",
+            "təbaşir"
+        ],
+        "explanation": "Ədəbi dildə bunun ayrıca adı yoxdur, sadəcə \"sabun qalığı\" deyirik.",
+        "source_url": "https://obastan.com/soz/az/l%C3%B6pix",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Şəmkirdə \"enniyarpağa düşdüm\" deyən adam ____ altında qalıb.",
+        "answer": "iri damcılı yağış",
+        "aliases": [
+            "yağış",
+            "iri yağış",
+            "güclü yağış",
+            "bərk yağış",
+            "leysan",
+            "leysan yağışı",
+            "şıdırğı yağış",
+            "iri damcı",
+            "iri damcılar",
+            "damcı",
+            "yağmur",
+            "iridamcılı yağış"
+        ],
+        "decoys": [
+            "xırda dolu",
+            "sulu qar"
+        ],
+        "explanation": "Şəmkirdə deyirlər: enniyarpağa düşən adamın bircə quru yeri də qalmır.",
+        "source_url": "https://obastan.com/soz/az/enniyarpax",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Şərurda toya \"ağbaşdı\" çağırıblarsa, deməli, məclisə ____ lazımdır.",
+        "answer": "aşpaz",
+        "aliases": [
+            "aşbaz",
+            "aşçı",
+            "xörək bişirən",
+            "yemək bişirən",
+            "xörəkbişirən",
+            "povar",
+            "toy aşpazı",
+            "aşpaz qadın",
+            "kulinar",
+            "plov bişirən",
+            "aşpaz kişi"
+        ],
+        "decoys": [
+            "ağsaqqal",
+            "dəllək"
+        ],
+        "explanation": "Məsələn: \"Toyun plovunu bişirməyə kəndin ən mahir ağbaşdısını çağırmışdılar.\"",
+        "source_url": "https://obastan.com/soz/az/a%C4%9Fba%C5%9Fd%C4%B1",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Cəlilabad şivəsində \"ələmxortdadi\" uşaq üçün əldə düzəldilən ____ deməkdir.",
+        "answer": "gəlincik",
+        "aliases": [
+            "kukla",
+            "oyuncaq gəlincik",
+            "parça gəlincik",
+            "əl gəlinciyi",
+            "kukla oyuncaq",
+            "oyuncaq kukla",
+            "gəlin kukla",
+            "qukla",
+            "gəlinciklər",
+            "əldəqayırma gəlincik"
+        ],
+        "decoys": [
+            "yelləncək",
+            "çərpələng"
+        ],
+        "explanation": "Məsələn: \"Nənəm köhnə parçalardan uşaq üçün ələmxortdadi düzəltdi.\"",
+        "source_url": "https://obastan.com/soz/az/%C9%99l%C9%99mxortdadi",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Şuşada uşaqların \"cincilimparç\" dediyi şey bizim bildiyimiz ____ oyunudur.",
+        "answer": "gizlənpaç",
+        "aliases": [
+            "gizlənqaç",
+            "gizlən-qaç",
+            "gizlən-paç",
+            "gizlənbaç",
+            "gizlənpaç oyunu",
+            "gizlənqaç oyunu",
+            "gizlənmə oyunu",
+            "gizlənmək",
+            "qaçıb gizlənmək",
+            "gizlin-gizlin",
+            "pryatki",
+            "saklambaç"
+        ],
+        "decoys": [
+            "beşdaş",
+            "dirədöymə"
+        ],
+        "explanation": "Yəni bildiyimiz gizlənpaç: lüğət bu adı Şuşa şivəsindən yazıya alıb.",
+        "source_url": "https://obastan.com/soz/az/cincilimpar%C3%A7",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Süfrədə ____ adama Salyanda \"pisdəqarın\" deyirlər.",
+        "answer": "az yeyən",
+        "aliases": [
+            "azyeyən",
+            "iştahsız",
+            "iştahasız",
+            "az yemək yeyən",
+            "az-az yeyən",
+            "tez doyan",
+            "az yeyib doyan",
+            "iştahı olmayan",
+            "iştahası az olan",
+            "yeməyən",
+            "heç nə yeməyən"
+        ],
+        "decoys": [
+            "çox yeyən",
+            "gec gələn"
+        ],
+        "explanation": "Məsələn: \"Uşaq lap pisdəqarın çıxdı, nə qədər dil töksək də heç nə yemədi.\"",
+        "source_url": "https://obastan.com/soz/az/pisd%C9%99qar%C4%B1n",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Şəkidə hər xırda şey üçün ____ adama \"vaydaqəhər\" deyirlər.",
+        "answer": "narahat olan",
+        "aliases": [
+            "narahat",
+            "narahat qalan",
+            "narahatlıq keçirən",
+            "fikir edən",
+            "fikir eləyən",
+            "fikir çəkən",
+            "çox fikirləşən",
+            "dərd edən",
+            "dərd çəkən",
+            "təşvişə düşən",
+            "həyəcanlanan",
+            "nigaran qalan",
+            "nigaran olan",
+            "qayğılanan",
+            "ürəyinə salan"
+        ],
+        "decoys": [
+            "pul istəyən",
+            "and içən"
+        ],
+        "explanation": "Məsələn: \"Bu qədər vaydaqəhər olma, hər xırda şeyi ürəyinə salma.\"",
+        "source_url": "https://obastan.com/soz/az/vaydaq%C9%99h%C9%99r",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Ucarda \"suluğudan\" olmaq üçün həddən artıq çox ____ lazımdır.",
+        "answer": "yemək",
+        "aliases": [
+            "yemək yemək",
+            "çox yemək",
+            "doyunca yemək",
+            "həddən artıq yemək",
+            "yeyib doymaq",
+            "qarnını doldurmaq",
+            "qarın doldurmaq",
+            "tıxmaq",
+            "tıxınmaq",
+            "xörək yemək",
+            "yeyib-içmək"
+        ],
+        "decoys": [
+            "yatmaq",
+            "gülmək"
+        ],
+        "explanation": "Çox yeməkdən süstləşən, ağırlaşan, sanki məst olan adama belə deyirlər.",
+        "source_url": "https://obastan.com/soz/az/sulu%C4%9Fudan",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Gədəbəydə \"ağzıgöhçəx\" ağzı gözəl yox, ağzında ____ durmayan adam deməkdir.",
+        "answer": "sirr",
+        "aliases": [
+            "sir",
+            "sirlər",
+            "söz",
+            "gizli söz",
+            "gizlin söz",
+            "sirr-söz",
+            "xəbər",
+            "başqasının sirri",
+            "özgə sirri",
+            "eşitdiyi söz"
+        ],
+        "decoys": [
+            "diş",
+            "saqqız"
+        ],
+        "explanation": "Məsələn: \"Ona heç bir sirrini açma, ağzıgöhçəx adamdır, dərhal hamıya yayar.\"",
+        "source_url": "https://obastan.com/soz/az/a%C4%9Fz%C4%B1g%C3%B6h%C3%A7%C9%99x",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Salyan şivəsində \"milçəyçıxan vaxtı\" ____ deməkdir.",
+        "answer": "yazın ortası",
+        "aliases": [
+            "yazın ortaları",
+            "yaz ortası",
+            "baharın ortası",
+            "orta yaz",
+            "yazın ortasında",
+            "yaz",
+            "bahar",
+            "aprel",
+            "aprel ayı",
+            "yaz ayları",
+            "yaz vaxtı"
+        ],
+        "decoys": [
+            "günorta istisi",
+            "zibil günü"
+        ],
+        "explanation": "Havalar isinir, milçəklər üzə çıxır, ad da elə buradan yaranıb.",
+        "source_url": "https://obastan.com/soz/az/mil%C3%A7%C9%99y%C3%A7%C4%B1xan",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Qax toylarında \"balbacan\" bəyin yanında duran ____ deməkdir.",
+        "answer": "sağdış",
+        "aliases": [
+            "sağdışı",
+            "bəyin sağdışı",
+            "sağdış oğlan",
+            "bəyin dostu",
+            "bəyin yaxın dostu",
+            "bəyin yoldaşı"
+        ],
+        "decoys": [
+            "tamada",
+            "cangüdən"
+        ],
+        "explanation": "Yəni toyda bəyin sağ tərəfində duran yaxın dostu və ya qohumu.",
+        "source_url": "https://obastan.com/soz/az/balbacan",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Zəngilan şivəsində \"dızıdaylax\" gəzmək tamamilə ____ gəzmək deməkdir.",
+        "answer": "çılpaq",
+        "aliases": [
+            "lüt",
+            "lüt-üryan",
+            "lüt-çılpaq",
+            "lüt-madərzad",
+            "üryan",
+            "paltarsız",
+            "soyunmuş",
+            "çılpaq halda",
+            "lüt halda",
+            "anadangəlmə"
+        ],
+        "decoys": [
+            "ayaqyalın",
+            "dalı-dalı"
+        ],
+        "explanation": "Məsələn: \"Uşaqlar yayın istisində çay qırağında dızıdaylax qaçışırdılar.\"",
+        "source_url": "https://obastan.com/soz/az/d%C4%B1z%C4%B1daylax",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Lerik şivəsində \"məncərə\" pəncərənin qohumu yox, ____ deməkdir.",
+        "answer": "siçan",
+        "aliases": [
+            "siçanlar",
+            "ev siçanı",
+            "çöl siçanı",
+            "siçan balası",
+            "balaca siçan"
+        ],
+        "decoys": [
+            "nərdivan",
+            "arı"
+        ],
+        "explanation": "Məsələn: \"Taxıl anbarına məncərə doluşub, kisələri gəmirir.\"",
+        "source_url": "https://obastan.com/soz/az/m%C9%99nc%C9%99r%C9%99",
         "approved": true
     },
     {
         "pack": "small_histories",
-        "prompt": "İlk veb-kameralardan biri Kembric Universitetində buna baxırdı: ____.",
-        "answer": "qəhvədan",
+        "prompt": "XVIII əsrdə varlı ingilis mülkədarları bağlarında ____ kimi yaşamaq üçün pulla adam tuturdular.",
+        "answer": "zahid",
         "aliases": [
-            "qəhvə",
-            "qəhvə aparatı",
-            "qəhvə maşını",
-            "qəhvə dəmləyən",
+            "tərki-dünya",
+            "tərkidünya",
+            "guşənişin",
+            "dərviş",
+            "zahidlər",
+            "tək yaşayan zahid",
+            "bağ zahidi",
+            "münzəvi",
+            "abid",
+            "tərki-dünya zahid"
+        ],
+        "decoys": [
+            "müqəvva",
+            "falçı"
+        ],
+        "explanation": "Birini yeddi illiyə tutmuşdular, amma üç həftə sonra meyxanada görüb işdən qovdular.",
+        "source_url": "https://en.wikipedia.org/wiki/Garden_hermit",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Bazel salnaməsinə görə, 1474-cü ildə şəhərdə bir xoruzu ____ üstündə məhkəməyə veriblər.",
+        "answer": "yumurtlamaq",
+        "aliases": [
+            "yumurta qoymaq",
+            "yumurta",
+            "yumurtlama",
+            "yumurta vermək",
+            "yumurtladığı üçün",
+            "yumurta qoyduğuna görə",
+            "yumurtlamağa görə",
+            "yumurta doğmaq",
+            "yumurta salmaq"
+        ],
+        "decoys": [
+            "gecəyarı banlamaq",
+            "hakimi dimdikləmək"
+        ],
+        "explanation": "Camaat qorxurdu ki, yumurtadan əjdaha çıxar; yəqin o, xoruz tüklü xəstə toyuq idi.",
+        "source_url": "https://en.wikipedia.org/wiki/Animal_trial",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Qaçış zolağının 1818-ci ildə İngiltərədə qurulan ulu babası idman üçün yox, ____ üçün idi.",
+        "answer": "məhbusları cəzalandırmaq",
+        "aliases": [
+            "dustaqları cəzalandırmaq",
+            "məhkumları cəzalandırmaq",
+            "cəza",
+            "məhbuslar",
+            "dustaqlar",
+            "məhbuslara cəza",
+            "cəzalandırmaq",
+            "həbsxana cəzası",
+            "məhbusları yormaq",
+            "məhbusları işlətmək",
+            "işgəncə",
+            "məhbuslara işgəncə",
+            "cəza vermək",
+            "məhbuslara cəza vermək"
+        ],
+        "decoys": [
+            "atları məşq etdirmək",
+            "paltar qurutmaq"
+        ],
+        "explanation": "Məhbuslar pilləli çarxı saatlarla ayaqla fırladırdılar; çox vaxt o çarx heç nə işlətmirdi.",
+        "source_url": "https://en.wikipedia.org/wiki/Penal_treadmill",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Partlatmağı sevdiyimiz qabarcıqlı plyonkanı 1957-ci ildə əslində ____ düzəltmək istəyən iki mühəndis icad edib.",
+        "answer": "divar kağızı",
+        "aliases": [
+            "oboy",
+            "oboylar",
+            "plastik oboy",
+            "plastik divar kağızı",
+            "divar kağızları",
+            "üçölçülü divar kağızı",
+            "divar örtüyü",
+            "qabarıq oboy",
+            "qabarıq divar kağızı"
+        ],
+        "decoys": [
+            "yağış plaşı",
+            "su döşəyi"
+        ],
+        "explanation": "Divar kağızı kimi alınmadı, amma qabarcıqlı plyonka əşya bükməyə əla yaradı.",
+        "source_url": "https://en.wikipedia.org/wiki/Bubble_wrap",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1870-ci illərdə bir ingilis dulusçu içində kiçik çıxıntısı olan çay fincanı düzəltdi ki, içəndə ____ islanmasın.",
+        "answer": "bığ",
+        "aliases": [
+            "bığlar",
+            "bığı",
+            "bığın",
+            "kişinin bığı",
+            "bığın ucu",
+            "bığ mumu",
+            "bığ tükü",
+            "bığları"
+        ],
+        "decoys": [
+            "peçenye",
+            "qol"
+        ],
+        "explanation": "O vaxt kişilər bığı mumla dik saxlayırdı, isti çayın buxarı isə mumu əridib fincana tökürdü.",
+        "source_url": "https://en.wikipedia.org/wiki/Moustache_cup",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Telefonu icad edən Bell istəyirdi ki, dəstəyi götürən adam ilk söz kimi ____ desin.",
+        "answer": "ahoy",
+        "aliases": [
+            "ahoy-hoy",
+            "ahoy ahoy",
+            "axoy",
+            "ahoi",
+            "əhoy",
+            "exoy",
+            "hoy"
+        ],
+        "decoys": [
+            "kimsən",
+            "danış"
+        ],
+        "explanation": "Bu, dənizçilərin gəmini səsləmək üçün qışqırdığı sözdür; axırda Edisonun təklif etdiyi hello qaldı.",
+        "source_url": "https://en.wikipedia.org/wiki/Ahoy_(greeting)",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "eBay saytında satılan ilk mal xarab ____ olub.",
+        "answer": "lazer göstərici",
+        "aliases": [
+            "lazer",
+            "lazer ukazka",
+            "ukazka",
+            "lazer qələm",
+            "lazer çubuq",
+            "lazer göstəricisi",
+            "lazerli göstərici",
+            "lazer fənəri",
+            "lazer işığı",
+            "lazer göstərən"
+        ],
+        "decoys": [
+            "toster",
+            "çətir"
+        ],
+        "explanation": "14 dollar 83 sentə getdi; alan adam dedi ki, xarab lazer göstəricilərin kolleksiyasını yığır.",
+        "source_url": "https://en.wikipedia.org/wiki/AuctionWeb",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1865-ci il Britaniya qanununa görə, hər özügedən maşının qabağında əlində ____ tutan adam getməli idi.",
+        "answer": "qırmızı bayraq",
+        "aliases": [
+            "bayraq",
+            "qırmızı bayraqcıq",
+            "bayraqcıq",
+            "al bayraq",
+            "qırmızı parça",
+            "qırmızı əski",
+            "qırmızı dəsmal",
+            "xəbərdarlıq bayrağı"
+        ],
+        "decoys": [
+            "zınqırov",
+            "su vedrəsi"
+        ],
+        "explanation": "Şəhərdə sürət həddi saatda 2 mil, yəni 3 kilometrə yaxın idi; piyada rahat qabağa düşürdü.",
+        "source_url": "https://en.wikipedia.org/wiki/Locomotive_Acts",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1904-cü il Olimpiadasında marafonun finişinə birinci çatan idmançı yolun bir hissəsini ____ ilə gəlmişdi.",
+        "answer": "maşın",
+        "aliases": [
+            "avtomobil",
+            "maşında",
+            "maşınla",
+            "avtomobillə",
+            "minik maşını",
+            "maşına minib",
+            "yolüstü maşın",
+            "menecerinin maşını",
+            "məşqçisinin maşını"
+        ],
+        "decoys": [
+            "tramvay",
+            "at"
+        ],
+        "explanation": "9 mildən sonra taqətdən düşdü, növbəti 11 mili maşında getdi, sonra qaçıb finiş lentini qırdı.",
+        "source_url": "https://en.wikipedia.org/wiki/Fred_Lorz",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1900-1920-ci illərdə Olimpiya qızılı qazanmaq mümkün olan idman növlərindən biri ____ idi.",
+        "answer": "kəndir dartma",
+        "aliases": [
+            "kəndirdartma",
+            "kəndir çəkmə",
+            "kəndirçəkmə",
+            "ip dartma",
+            "ip çəkmə",
+            "kəndir dartmaq",
+            "kəndir çəkmək",
+            "ip dartmaq",
+            "kəndir yarışı",
+            "kəndir dartışması",
+            "kəndirdartışma"
+        ],
+        "decoys": [
+            "yastıq davası",
+            "kisədə qaçış"
+        ],
+        "explanation": "Yarışa ölkələr yox, klublar çıxırdı: 1908-ci ildə qızılı London polislərinin komandası aldı.",
+        "source_url": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1780-ci illərdə Prussiya kralı 400 köhnə əsgər tutmuşdu ki, küçə-küçə gəzib qaçaq ____ iyi axtarsınlar.",
+        "answer": "qəhvə",
+        "aliases": [
             "kofe",
-            "kofe aparatı"
+            "qovrulmuş qəhvə",
+            "qəhvə dənəsi",
+            "qəhvə dənələri",
+            "qaçaq qəhvə",
+            "qəhvə iyi",
+            "kofe iyi",
+            "qovrulan qəhvə"
         ],
         "decoys": [
-            "yatan professor",
-            "avtomobil dayanacağı"
+            "tütün",
+            "kolbasa"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
+        "explanation": "Qəhvəyə ağır vergi qoyulmuşdu ki, camaat pulunu yerli pivəyə xərcləsin.",
+        "source_url": "https://en.wikipedia.org/wiki/Coffee_sniffers",
         "approved": true
     },
     {
         "pack": "small_histories",
-        "prompt": "Bakı yaxınlığında, Xəzər dənizindəki neft şəhərciyinin bir hissəsi bunların üzərində qurulub: ____.",
-        "answer": "batırılmış gəmilər",
+        "prompt": "XVI əsrdə İngiltərədə ____ təmizləyən fəhlələrə yalnız gecələr işləməyə icazə verilirdi.",
+        "answer": "ayaqyolu",
         "aliases": [
-            "batmış gəmilər",
-            "gəmilər",
-            "gəmi",
-            "köhnə gəmilər"
+            "tualet",
+            "ayaqyolları",
+            "tualetlər",
+            "tualet quyusu",
+            "ayaqyolu quyusu",
+            "nəcis quyusu",
+            "kanalizasiya",
+            "nəcis",
+            "çirkab quyusu",
+            "hacətxana",
+            "ayaqyolu çalası",
+            "bədrəf",
+            "tualet çalası"
         ],
         "decoys": [
-            "nəhəng neft çəlləkləri",
-            "köhnə futbol meydançası"
+            "siçan tələsi",
+            "şərab zirzəmisi"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1",
+        "explanation": "Üstəlik onlar şəhərin yalnız ayrılmış məhəllələrində yaşaya bilərdilər.",
+        "source_url": "https://en.wikipedia.org/wiki/Gong_farmer",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1959-cu ildə ABŞ poçtu məktubları ____ ilə çatdırmağı sınaqdan keçirmişdi.",
+        "answer": "raket",
+        "aliases": [
+            "qanadlı raket",
+            "raketlə",
+            "hərbi raket",
+            "raketlər",
+            "raket poçtu",
+            "sualtı raket",
+            "döyüş raketi"
+        ],
+        "decoys": [
+            "paraşüt",
+            "çərpələng"
+        ],
+        "explanation": "Raketi sualtı qayıq atdı; içindəki məktublarla birgə 22 dəqiqəyə salamat yerə endi.",
+        "source_url": "https://en.wikipedia.org/wiki/Rocket_mail",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1880-ci illərdə Bakı bulvarını salmaq üçün İrandan gələn hər gəmi özü ilə ____ gətirməli idi.",
+        "answer": "münbit torpaq",
+        "aliases": [
+            "torpaq",
+            "məhsuldar torpaq",
+            "qara torpaq",
+            "qaratorpaq",
+            "bərəkətli torpaq",
+            "yaxşı torpaq",
+            "bağ torpağı",
+            "torpaq yükü",
+            "gübrəli torpaq",
+            "bir gəmi torpaq"
+        ],
+        "decoys": [
+            "ağac tingi",
+            "çay daşı"
+        ],
+        "explanation": "Sahildə bir dənə də ağac yox idi; torpaq limandan istifadə etməyin bir növ haqqı sayılırdı.",
+        "source_url": "https://en.wikipedia.org/wiki/Baku_Boulevard",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Suraxanıdakı Atəşgahın təbii alovu 1969-cu ildə sönüb, indi oradakı ocağı ____ ilə yandırırlar.",
+        "answer": "şəhər qazı",
+        "aliases": [
+            "qaz xətti",
+            "boru qazı",
+            "qaz borusu",
+            "təbii qaz",
+            "qaz",
+            "mavi yanacaq",
+            "kəmər qazı",
+            "qaz kəməri",
+            "məişət qazı",
+            "borudan gələn qaz",
+            "azəriqaz",
+            "şəhərin qazı",
+            "ev qazı"
+        ],
+        "decoys": [
+            "ağ neft",
+            "gizli şam"
+        ],
+        "explanation": "Ətrafda illərlə qaz çıxarılması alovu yerin altından bəsləyən təbii qazı tükətdi.",
+        "source_url": "https://en.wikipedia.org/wiki/Ateshgah_of_Baku",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Dağıstanda elə bir dağ kəndi var ki, orada demək olar hamı ____ ustasıdır.",
+        "answer": "kəndirbazlıq",
+        "aliases": [
+            "kəndirbaz",
+            "kəndirbazlar",
+            "kəndirdə gəzmək",
+            "kəndir üstündə gəzmək",
+            "kəndir üzərində gəzmək",
+            "ipdə gəzmək",
+            "ip üstündə gəzmək",
+            "kəndirdə yerimək",
+            "kanatda gəzmək",
+            "kəndirdə oynamaq",
+            "kəndirdə rəqs",
+            "kanatbazlıq"
+        ],
+        "decoys": [
+            "xəncər oynatmaq",
+            "odla oynamaq"
+        ],
+        "explanation": "Kəndin adı Tsovkradır; deyilənə görə, oğlanlar qonşu kəndin qızlarına gedən yolu qısaltmaq istəyib.",
+        "source_url": "https://theweek.com/captured/443906/tiny-russian-village-where-everyones-tightrope-walker",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1975-ci ildə bir amerikalı reklamçı ev heyvanı adı ilə adi ____ satıb milyonçu oldu.",
+        "answer": "daş",
+        "aliases": [
+            "daşlar",
+            "çay daşı",
+            "çaydaşı",
+            "qaya",
+            "çınqıl",
+            "adi daş",
+            "xırda daş",
+            "daş parçası",
+            "daşı",
+            "daş-kəsək",
+            "hamar daş"
+        ],
+        "decoys": [
+            "kartof",
+            "corab"
+        ],
+        "explanation": "Daşlar ev heyvanı qutusuna oxşayan deşikli, samanlı qutuda satılırdı; 1,5 milyona yaxını getdi.",
+        "source_url": "https://en.wikipedia.org/wiki/Pet_Rock",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "1920-ci illərdə Amerikada günlərlə ____ başında oturmaq dəbə minmişdi.",
+        "answer": "bayraq dirəyi",
+        "aliases": [
+            "dirək",
+            "bayraq dirəyinin",
+            "bayraq ağacı",
+            "sütun",
+            "şalban",
+            "hündür dirək",
+            "dirəyin",
+            "bayraq sütunu",
+            "elektrik dirəyi",
+            "teleqraf dirəyi",
+            "bayraq dirəkləri"
+        ],
+        "decoys": [
+            "ot tayası",
+            "su qülləsi"
+        ],
+        "explanation": "Dəbi bir kaskadyor salmışdı: ilk dəfə 13 saat oturdu, rekordu isə 49 gün oldu.",
+        "source_url": "https://en.wikipedia.org/wiki/Pole_sitting",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Hələ XX əsrdə də rəssamların işlətdiyi bir qəhvəyi boyanın əsas xammalı üyüdülmüş ____ idi.",
+        "answer": "mumiya",
+        "aliases": [
+            "mumiyalar",
+            "Misir mumiyası",
+            "Misir mumiyaları",
+            "mumiya tozu",
+            "qədim mumiya",
+            "insan mumiyası",
+            "mumiya əti",
+            "mumiyalanmış cəsəd",
+            "pişik mumiyası",
+            "mumiyalanmış meyit"
+        ],
+        "decoys": [
+            "tarakan",
+            "qəhvə dənəsi"
+        ],
+        "explanation": "Rəngin adı da mumiya qəhvəyisi idi; 1964-cü ildə Londondakı son satıcının mumiyası qurtarmışdı.",
+        "source_url": "https://en.wikipedia.org/wiki/Mummy_brown",
         "approved": true
     }
 ]

@@ -94,7 +94,7 @@ describe('reporting', function () {
         $phone->call('tick')->assertSee('Which one is true?')->assertSee('Report a player')->assertDontSee('Catch a liar');
 
         endPhase($ann);
-        $phone->call('tick')->assertSee('Who fooled whom')->assertSee('Report a player');
+        $phone->call('tick')->assertSee('Lies nobody picked')->assertSee('Report a player');
     });
 
     it('offers another public game at the end', function () {

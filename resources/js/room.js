@@ -64,10 +64,10 @@ document.addEventListener('alpine:init', () => {
     }));
 
     /**
-     * Walks every phone through the reveal on the server's clock: each answer in two beats, then who fooled whom, then the scores.
+     * Walks every phone through the reveal on the server's clock: each answer in two beats, then all of them together, then the scores.
      * A phone that comes back halfway opens at the same moment as the others.
      */
-    Alpine.data('reveal', (elapsed, { stepSeconds, authorAfterSeconds, recapSeconds, tunes }) => ({
+    Alpine.data('reveal', (elapsed, { steps, verdictAfterSeconds, recapSeconds }) => ({
         view: 0,
         beat: 0,
         chosen: false,
@@ -85,20 +85,26 @@ document.addEventListener('alpine:init', () => {
         },
 
         follow(startedAt, isLive = false) {
-            const seconds = (Date.now() - startedAt) / 1000;
-            const step = Math.floor(seconds / stepSeconds);
-            const recapAt = tunes.length * stepSeconds;
+            let seconds = (Date.now() - startedAt) / 1000;
 
-            if (step < tunes.length) {
-                const beat = seconds % stepSeconds < authorAfterSeconds ? 0 : 1;
+            for (const [step, { lasts, tune }] of steps.entries()) {
+                if (seconds < lasts) {
+                    const beat = seconds < verdictAfterSeconds ? 0 : 1;
 
-                if (isLive && beat === 1 && (this.view !== step || this.beat === 0)) {
-                    sounds.play(tunes[step]);
+                    if (isLive && beat === 1 && (this.view !== step || this.beat === 0)) {
+                        sounds.play(tune);
+                    }
+
+                    [this.view, this.beat] = [step, beat];
+
+                    return;
                 }
 
-                [this.view, this.beat] = [step, beat];
-            } else if (!this.chosen) {
-                this.show(seconds < recapAt + recapSeconds ? 'recap' : 'scores');
+                seconds -= lasts;
+            }
+
+            if (!this.chosen) {
+                this.show(seconds < recapSeconds ? 'recap' : 'scores');
             }
         },
 

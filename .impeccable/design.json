@@ -328,7 +328,7 @@
       },
       "prompt": {
         "displayName": "Prompt",
-        "purpose": "The fact; 1.5rem from 64rem, 1rem on the reveal stage."
+        "purpose": "The fact; 1.5rem from 64rem, 1.125rem on the reveal stage, 1rem there on short phones."
       },
       "body": {
         "displayName": "Body",
@@ -553,7 +553,7 @@
       },
       {
         "name": "The Twelve As Three Rule",
-        "body": "Above six players the same screen changes density: birds go from three to four columns (six while others are still writing), score rows get thinner, stage crowds stand in two rows, small lies pair up. Check every player list at 3 and at 12.",
+        "body": "Above six players the same screen changes density: birds go from three to four columns (six while others are still writing), score rows get thinner, the reveal panel shrinks its faces to six in a row, small lies pair up. Check every player list at 3 and at 12.",
         "section": "layout"
       },
       {

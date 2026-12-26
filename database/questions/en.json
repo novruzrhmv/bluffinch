@@ -1,992 +1,1998 @@
 [
     {
         "pack": "odd_laws",
-        "prompt": "In Switzerland, it is illegal to keep only one ____.",
-        "answer": "guinea pig",
-        "aliases": [
-            "guinea pigs",
-            "cavy",
-            "parrot",
-            "budgie"
-        ],
-        "decoys": [
-            "cuckoo clock",
-            "cow bell"
-        ],
-        "source_url": "https://www.swissinfo.ch/eng/science/don-t-let-your-guinea-pig-get-lonely/965212",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "One section of a 1986 British law is titled: Handling ____ in suspicious circumstances.",
-        "answer": "fish",
-        "aliases": [
-            "a fish",
-            "salmon",
-            "trout"
-        ],
-        "decoys": [
-            "cheese",
-            "umbrellas"
-        ],
-        "source_url": "https://www.legislation.gov.uk/ukpga/1986/62/section/32",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "In 1954, the mayor of a French wine village banned ____ from landing there.",
-        "answer": "flying saucers",
-        "aliases": [
-            "flying saucer",
-            "ufo",
-            "ufos",
-            "aliens",
-            "alien ships",
-            "spaceships",
-            "space ships"
-        ],
-        "decoys": [
-            "hot air balloons",
-            "pigeons"
-        ],
-        "source_url": "https://www.thelocal.fr/20161027/southern-french-town-upholds-ban-on-ufos",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "An 1847 British law punished shaking rugs in the street, except ____ shaken before 8am.",
-        "answer": "doormats",
-        "aliases": [
-            "doormat",
-            "door mats",
-            "door mat",
-            "welcome mats",
-            "welcome mat",
-            "front door mats",
-            "mats"
-        ],
-        "decoys": [
-            "bath towels",
-            "bedsheets"
-        ],
-        "source_url": "https://www.legislation.gov.uk/ukpga/Vict/10-11/89/section/28",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "Until 2016, a 1948 Japanese law banned ____ in nightclubs after midnight.",
-        "answer": "dancing",
-        "aliases": [
-            "dance",
-            "dances",
-            "boogying",
-            "boogieing",
-            "boogie",
-            "dancing after midnight",
-            "dancing to music"
-        ],
-        "decoys": [
-            "karaoke",
-            "whistling"
-        ],
-        "source_url": "https://www.thejournal.ie/dancing-after-midnight-japan-2167132-Jun2015/",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "Since 2009, Greece has banned visitors from wearing ____ at ancient monuments like the Acropolis.",
-        "answer": "high heels",
-        "aliases": [
-            "heels",
-            "high heel",
-            "high-heels",
-            "high-heeled shoes",
-            "high heel shoes",
-            "stilettos",
-            "stilettoes",
-            "stiletto heels",
-            "stiletto",
-            "spike heels"
-        ],
-        "decoys": [
-            "baseball caps",
-            "socks with sandals"
-        ],
-        "source_url": "https://huffingtonpost.co.uk/entry/uk-holidaymakers-warned-about-footwear-fines-abroad_uk_64d227cce4b03c1d73908dc8",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "Under a 2017 Sardinian law, tourists can be fined up to €3,000 for taking ____ home from the beach.",
-        "answer": "sand",
-        "aliases": [
-            "beach sand",
-            "white sand",
-            "pink sand",
-            "bags of sand",
-            "sand and shells",
-            "shells",
-            "seashells",
-            "sea shells",
-            "pebbles",
-            "stones",
-            "rocks",
-            "beach rocks"
-        ],
-        "decoys": [
-            "seawater",
-            "jellyfish"
-        ],
-        "source_url": "https://www.euronews.com/2021/06/05/tourists-fined-3-000-for-stealing-sand-shells-from-italian-beach",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "A since-repealed 1946 Western Australian law let inspectors stop cars suspected of carrying over 50 kg of ____.",
-        "answer": "potatoes",
-        "aliases": [
-            "potato",
-            "spuds",
-            "spud",
-            "taters",
-            "fresh potatoes"
-        ],
-        "decoys": [
-            "pumpkins",
-            "carrots"
-        ],
-        "source_url": "https://www.legislation.wa.gov.au/legislation/prod/filestore.nsf/FileURL/mrdoc_22620.htm/$FILE/Marketing%20of%20Potatoes%20Act%201946%20-%20%5B05-k0-01%5D.html",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "In 2005, Turkmenistan banned ____ at concerts, on TV and even at weddings.",
-        "answer": "lip-syncing",
-        "aliases": [
-            "lip-synching",
-            "lip syncing",
-            "lip synching",
-            "lipsyncing",
-            "lipsynching",
-            "lip-sync",
-            "lip sync",
-            "miming",
-            "playback",
-            "playback music",
-            "recorded music",
-            "backing tracks",
-            "singing to recordings",
-            "miming to recordings"
-        ],
-        "decoys": [
-            "air guitar",
-            "slow dancing"
-        ],
-        "source_url": "https://www.foxnews.com/story/turkmen-president-bans-lip-synching",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "Until 2018, Canada's Criminal Code made it a crime to publish crime ____.",
-        "answer": "comics",
-        "aliases": [
-            "comic",
-            "comic books",
-            "comic book",
-            "crime comics",
-            "comic strips",
-            "comic magazines",
-            "graphic novels",
-            "comic-books"
-        ],
-        "decoys": [
-            "board games",
-            "radio plays"
-        ],
-        "source_url": "https://globalnews.ca/news/3506330/criminal-code-changes-illegal-comics-duel-witchfraft",
-        "approved": true
-    },
-    {
-        "pack": "odd_laws",
-        "prompt": "A Florida law says no deed or neighbourhood covenant may ban homeowners from putting up ____.",
-        "answer": "clotheslines",
-        "aliases": [
-            "clothesline",
-            "clothes lines",
-            "clothes line",
-            "washing lines",
-            "washing line",
-            "drying lines",
-            "solar panels",
-            "solar collectors",
-            "solar water heaters",
-            "wind turbines",
-            "flags",
-            "american flags",
-            "us flags",
-            "flagpoles",
-            "hurricane shutters",
-            "satellite dishes",
-            "tv antennas",
-            "ev chargers",
-            "electric car chargers"
-        ],
-        "decoys": [
-            "garden gnomes",
-            "pink flamingos"
-        ],
-        "source_url": "https://m.flsenate.gov/Statutes/163.04",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "One of the major generals in the Norwegian Army is a ____ living in Edinburgh Zoo.",
-        "answer": "penguin",
-        "aliases": [
-            "king penguin"
-        ],
-        "decoys": [
-            "walrus",
-            "polar bear"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Nils_Olav",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "In winter, a layer inside an Arctic reindeer's eyes turns from gold to ____.",
-        "answer": "blue",
-        "aliases": [
-            "dark blue",
-            "deep blue"
-        ],
-        "decoys": [
-            "silver",
-            "pink"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Reindeer",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "Wombats are known for droppings shaped like ____.",
-        "answer": "cubes",
-        "aliases": [
-            "cube",
-            "a cube",
-            "dice",
-            "squares",
-            "blocks"
-        ],
-        "decoys": [
-            "doughnuts",
-            "hearts"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Wombat",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "In 1932, Australia sent soldiers with machine guns against ____. It did not go well.",
-        "answer": "emus",
-        "aliases": [
-            "emu",
-            "birds",
-            "big birds"
-        ],
-        "decoys": [
-            "kangaroos",
-            "rabbits"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Emu_War",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "Some sea otters ____ with a buddy while they sleep, which they may find comforting.",
-        "answer": "hold hands",
-        "aliases": [
-            "hold paws",
-            "holding hands",
-            "holding paws",
-            "hold each other's paws",
-            "hold each others paws",
-            "link paws",
-            "linking paws",
-            "join hands",
-            "join paws",
-            "clasp paws",
-            "clasp hands",
-            "grip paws",
-            "hand holding",
-            "paw holding",
-            "cuddle",
-            "snuggle",
-            "float together",
-            "raft up",
-            "raft together"
-        ],
-        "decoys": [
-            "sing duets",
-            "swap whiskers"
-        ],
-        "source_url": "https://seattleaquarium.org/animal/sea-otter",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "Tracked common swifts stayed in the air for up to ____ without landing once.",
-        "answer": "ten months",
-        "aliases": [
-            "10 months",
-            "ten month",
-            "10 month",
-            "about ten months",
-            "about 10 months",
-            "ten straight months",
-            "10 straight months",
-            "almost a year",
-            "nearly a year",
-            "most of a year"
-        ],
-        "decoys": [
-            "three weeks",
-            "four months"
-        ],
-        "source_url": "https://www.lunduniversity.lu.se/article/watch-bird-can-stay-ten-months-air-without-landing",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "In a lab study, bumblebees kept ____ again and again just for fun, with no reward.",
-        "answer": "rolling balls",
-        "aliases": [
-            "rolling wooden balls",
-            "rolling little balls",
-            "rolling tiny balls",
-            "rolling balls around",
-            "rolling a ball",
-            "rolling the balls",
-            "ball rolling",
-            "pushing balls",
-            "pushing balls around",
-            "rolling marbles",
-            "playing with balls",
-            "playing ball",
-            "playing"
-        ],
-        "decoys": [
-            "stacking pebbles",
-            "surfing raindrops"
-        ],
-        "source_url": "https://www.qmul.ac.uk/news/latest-news/2022/se/first-ever-study-shows-bumble-bees-play.html",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "Cambridge scientists trained sheep to recognise ____ from photos on a screen.",
-        "answer": "celebrity faces",
-        "aliases": [
-            "celebrities",
-            "faces of celebrities",
-            "celebrities' faces",
-            "celebrities faces",
-            "famous faces",
-            "famous people",
-            "famous people's faces",
-            "human faces",
-            "people's faces",
-            "peoples faces",
-            "faces",
-            "barack obama",
-            "obama",
-            "emma watson",
-            "jake gyllenhaal",
-            "fiona bruce",
-            "their handler",
-            "their handlers"
-        ],
-        "decoys": [
-            "famous paintings",
-            "company logos"
-        ],
-        "source_url": "https://www.cam.ac.uk/research/news/sheep-are-able-to-recognise-human-faces-from-photographs",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "The saiga, a steppe antelope, has a huge floppy nose that filters out ____ in summer.",
-        "answer": "dust",
-        "aliases": [
-            "the dust",
-            "dust particles",
-            "airborne dust",
-            "summer dust",
-            "dusty air",
-            "dust storms",
-            "sand",
-            "sand and dust",
-            "dirt",
-            "grit",
-            "particles"
-        ],
-        "decoys": [
-            "mosquitoes",
-            "bad smells"
-        ],
-        "source_url": "https://ptes.org/conservation-partnership/saiga-antelope-gallery/saiga-are-distinctive-thanks-to-their-bizarre-swollen-nose-which-filters-dust-in-summer-and-warms-air-in-winter/",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "In 2007, tardigrades became the first animals known to survive exposure to ____.",
-        "answer": "outer space",
-        "aliases": [
-            "space",
-            "open space",
-            "the vacuum of space",
-            "vacuum of space",
-            "space vacuum",
-            "the space vacuum",
-            "vacuum",
-            "a vacuum",
-            "outer-space",
-            "orbit",
-            "earth orbit",
-            "low earth orbit",
-            "cosmic radiation",
-            "space radiation"
-        ],
-        "decoys": [
-            "molten lava",
-            "jet exhaust"
-        ],
-        "source_url": "https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration/Research/Tiny_animals_survive_exposure_to_space",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "Hippos ooze a reddish fluid from their skin that works as both antibiotic and ____.",
-        "answer": "sunscreen",
-        "aliases": [
-            "sun screen",
-            "sun-screen",
-            "sunblock",
-            "sun block",
-            "sunblocker",
-            "sun cream",
-            "suncream",
-            "sun lotion",
-            "sun protection",
-            "uv protection",
-            "uv shield",
-            "uv blocker",
-            "uv filter"
-        ],
-        "decoys": [
-            "lip gloss",
-            "bubble bath"
-        ],
-        "source_url": "https://www.nature.com/news/2004/040524/full/news040524-7.html",
-        "approved": true
-    },
-    {
-        "pack": "animal_oddities",
-        "prompt": "Greenland sharks can live 272 years or more. Scientists found out by radiocarbon-dating their ____.",
-        "answer": "eye lenses",
-        "aliases": [
-            "eye lens",
-            "lenses",
-            "lens",
-            "eye lens nuclei",
-            "eye lens nucleus",
-            "lens nuclei",
-            "lens nucleus",
-            "eye lens proteins",
-            "eye proteins",
-            "the lenses of their eyes",
-            "eyes",
-            "eye",
-            "eyeballs",
-            "eye balls"
-        ],
-        "decoys": [
-            "tooth enamel",
-            "earwax"
-        ],
-        "source_url": "https://www.nationalgeographic.com/animals/article/greenland-sharks-animals-science-age",
-        "approved": true
-    },
-    {
-        "pack": "lost_words",
-        "prompt": "In English dialect, a 'gongoozler' is someone who ____.",
-        "answer": "stares idly at canal boats",
-        "aliases": [
-            "watches canal boats",
-            "watches boats on a canal",
-            "watches the boats go by",
-            "stares at boats",
-            "stares at canals",
-            "stares at activity on a canal",
-            "idly watches boats",
-            "watches canal locks",
-            "stares at things for ages",
-            "stares at anything for ages",
-            "stares at anything unusual",
-            "gawps at canal boats"
-        ],
-        "decoys": [
-            "plays the gong in a brass band",
-            "hoards free hotel soaps"
-        ],
-        "source_url": "https://www.oed.com/dictionary/gongoozler_n?tab=meaning_and_use",
-        "approved": true
-    },
-    {
-        "pack": "lost_words",
-        "prompt": "Long before Harry Potter, 'dumbledore' was an English dialect word for ____.",
-        "answer": "a bumblebee",
-        "aliases": [
-            "bumblebee",
-            "a bumble bee",
-            "bumble bee",
-            "a bee",
-            "bee",
-            "a humble-bee",
-            "a big bee",
-            "a cockchafer",
-            "cockchafer",
-            "a beetle",
-            "beetle",
-            "a may bug",
-            "a maybug",
-            "a dung beetle",
-            "a dandelion"
-        ],
-        "decoys": [
-            "a door that won't shut properly",
-            "a sleepy village vicar"
-        ],
-        "source_url": "https://www.merriam-webster.com/dictionary/dumbledore",
-        "approved": true
-    },
-    {
-        "pack": "lost_words",
-        "prompt": "In old Edinburgh, people yelled 'gardyloo!' just before ____.",
-        "answer": "emptying slops out of the window",
-        "aliases": [
-            "throwing dirty water out the window",
-            "throwing dirty water out of the window",
-            "throwing slops out the window",
-            "emptying slops into the street",
-            "tipping slops out the window",
-            "pouring dirty water out the window",
-            "emptying the chamber pot out the window",
-            "emptying a chamber pot",
-            "throwing waste out the window",
-            "throwing sewage into the street",
-            "throwing dirty water into the street",
-            "chucking the toilet out the window"
-        ],
-        "decoys": [
-            "firing the one o'clock gun",
-            "kissing a stranger at midnight"
-        ],
-        "source_url": "https://dsl.ac.uk/entry/snd/gardyloo",
-        "approved": true
-    },
-    {
-        "pack": "lost_words",
-        "prompt": "In Scots, to 'hurkle-durkle' is to ____.",
-        "answer": "lie in bed when you should be up",
-        "aliases": [
-            "stay in bed when you should be up",
-            "stay in bed too long",
-            "lie in bed too long",
-            "lounge in bed",
-            "laze in bed",
-            "have a lie-in",
-            "lie in",
-            "sleep in",
-            "lounge about when you should be up",
-            "lounge about instead of getting up",
-            "stay in bed instead of getting up",
-            "refuse to get out of bed",
-            "be idle",
-            "laze about"
-        ],
-        "decoys": [
-            "stumble home from the pub",
-            "argue with a seagull"
-        ],
-        "source_url": "https://dsl.ac.uk/entry/snd/hurkle_v1_n1",
-        "approved": true
-    },
-    {
-        "pack": "lost_words",
-        "prompt": "In Scots, to 'tartle' is to ____.",
-        "answer": "hesitate before recognising someone",
-        "aliases": [
-            "hesitate when recognising someone",
-            "hesitate to recognise someone",
-            "be unsure if you recognise someone",
-            "not be sure who someone is",
-            "struggle to recognise someone",
-            "half recognise someone",
-            "fail to place a face",
-            "be unsure who someone is",
-            "forget someone's name",
-            "forget a person's name",
-            "blank on someone's name",
-            "hesitate",
-            "dither",
-            "hesitate over a deal",
-            "boggle like a horse"
-        ],
-        "decoys": [
-            "giggle at a funeral",
-            "trip over your own feet"
-        ],
-        "source_url": "https://dsl.ac.uk/entry/snd/tartle_v1_n1",
-        "approved": true
-    },
-    {
-        "pack": "lost_words",
-        "prompt": "Scots has a verb, 'jirble', meaning to ____.",
-        "answer": "spill a drink by sloshing it",
-        "aliases": [
-            "spill a drink",
-            "spill your drink",
-            "slosh a drink and spill it",
-            "slosh a drink about",
-            "slosh liquid about",
-            "spill liquid by sloshing it",
-            "spill by shaking a glass",
-            "slop a drink",
-            "slop liquid",
-            "spill a little",
-            "pour unsteadily",
-            "pour in dribs and drabs",
-            "dribble a drink",
-            "tipple",
-            "sip a drink bit by bit"
-        ],
-        "decoys": [
-            "jiggle a stuck door handle",
-            "hum with your mouth full"
-        ],
-        "source_url": "https://dsl.ac.uk/entry/snd/jirble",
-        "approved": true
-    },
-    {
-        "pack": "lost_words",
-        "prompt": "'Pandiculation' is the proper word for ____.",
-        "answer": "stretching when sleepy or just woken",
-        "aliases": [
-            "stretching",
-            "a big stretch",
-            "stretching your limbs",
-            "stretching your body",
-            "stretching out",
-            "stretching after waking up",
-            "stretching when you wake up",
-            "stretching in the morning",
-            "stretching when tired",
-            "stretching when sleepy",
-            "stretching and yawning",
-            "yawning and stretching",
-            "stretching and stiffening"
-        ],
-        "decoys": [
-            "flipping pancakes too high",
-            "sniffing old library books"
-        ],
-        "source_url": "https://www.merriam-webster.com/medical/pandiculation",
-        "approved": true
-    },
-    {
-        "pack": "small_histories",
-        "prompt": "The official national animal of Scotland is the ____.",
-        "answer": "unicorn",
-        "aliases": [
-            "unicorns"
-        ],
-        "decoys": [
-            "highland cow",
-            "red squirrel"
-        ],
-        "source_url": "https://nts.org.uk/stories/the-unicorn-scotlands-national-animal",
-        "approved": true
-    },
-    {
-        "pack": "small_histories",
-        "prompt": "In 1518, up to 400 people in Strasbourg spent weeks ____, and nobody is sure why.",
-        "answer": "dancing",
-        "aliases": [
-            "dance",
-            "dancing in the street",
-            "dancing in the streets"
-        ],
-        "decoys": [
-            "whistling",
-            "walking backwards"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
-        "approved": true
-    },
-    {
-        "pack": "small_histories",
-        "prompt": "Before cheap alarm clocks, some people in Britain were paid to wake workers. One of them shot ____ at their windows.",
-        "answer": "dried peas",
-        "aliases": [
-            "peas",
-            "pea",
-            "dry peas"
-        ],
-        "decoys": [
-            "wet socks",
-            "snail shells"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Knocker-up",
-        "approved": true
-    },
-    {
-        "pack": "small_histories",
-        "prompt": "One of the first webcams, at the University of Cambridge, was pointed at a ____.",
-        "answer": "coffee pot",
-        "aliases": [
-            "coffeepot",
-            "coffee machine",
-            "coffee maker",
-            "pot of coffee"
-        ],
-        "decoys": [
-            "sleeping professor",
-            "parking space"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot",
-        "approved": true
-    },
-    {
-        "pack": "small_histories",
-        "prompt": "An oil town in the Caspian Sea near Baku was built partly on top of ____.",
-        "answer": "sunken ships",
-        "aliases": [
-            "ships",
-            "sunk ships",
-            "old ships",
-            "shipwrecks",
-            "wrecks"
-        ],
-        "decoys": [
-            "giant oil barrels",
-            "an old football pitch"
-        ],
-        "source_url": "https://en.wikipedia.org/wiki/Neft_Da%C5%9Flar%C4%B1",
-        "approved": true
-    },
-    {
-        "pack": "small_histories",
-        "prompt": "A Byzantine chronicler wrote that the first silkworm eggs were smuggled into Byzantium inside ____.",
-        "answer": "a walking stick",
-        "aliases": [
-            "walking stick",
-            "walking-stick",
-            "a walking-stick",
-            "walking sticks",
-            "walking cane",
-            "a cane",
-            "cane",
-            "canes",
-            "hollow cane",
-            "a hollow cane",
-            "bamboo cane",
-            "bamboo canes",
-            "hollow bamboo",
-            "staff",
-            "a staff",
-            "hollow staff",
-            "stick",
-            "a stick",
-            "hollow stick",
-            "a hollow walking stick"
-        ],
-        "decoys": [
-            "his boot heels",
-            "a hollow lute"
-        ],
-        "source_url": "https://www.historians.org/resource/legendary-silk-heists/",
-        "approved": true
-    },
-    {
-        "pack": "small_histories",
-        "prompt": "Herodotus wrote that the Persians debated their most serious decisions while ____.",
+        "prompt": "Under an 1872 law that is still in force, it is illegal in England to be ____ in a pub.",
         "answer": "drunk",
         "aliases": [
-            "while drunk",
-            "being drunk",
-            "tipsy",
+            "drunken",
             "intoxicated",
-            "inebriated",
-            "drinking",
-            "drinking wine",
-            "wine-drunk",
-            "full of wine",
-            "hammered",
-            "sloshed",
+            "tipsy",
             "wasted",
+            "hammered",
+            "inebriated",
             "plastered",
-            "under the influence",
-            "merry"
+            "sloshed",
+            "pissed",
+            "too drunk",
+            "being drunk",
+            "very drunk"
         ],
         "decoys": [
             "barefoot",
-            "blindfolded"
+            "asleep"
         ],
-        "source_url": "https://cts.perseids.org/read/greekLit/tlg0016/tlg001/perseus-eng2/1.133.2-1.133.4",
+        "explanation": "The Licensing Act 1872 fines anyone found drunk on licensed premises, and a pub is exactly that.",
+        "source_url": "https://www.legislation.gov.uk/ukpga/Vict/35-36/94/section/12",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Under a medieval English law that still stands, every ____ caught off the coast belongs to the king.",
+        "answer": "whale",
+        "aliases": [
+            "whales",
+            "a whale",
+            "sturgeon",
+            "sturgeons",
+            "great sturgeon",
+            "beached whale",
+            "whale and sturgeon",
+            "stranded whale"
+        ],
+        "decoys": [
+            "seal",
+            "octopus"
+        ],
+        "explanation": "The same line of the law hands the king every sturgeon as well.",
+        "source_url": "https://www.legislation.gov.uk/aep/Edw2cc1317/15/13",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "A law from 1313 still forbids anyone to enter the English Parliament wearing ____.",
+        "answer": "armour",
+        "aliases": [
+            "armor",
+            "a suit of armour",
+            "suit of armour",
+            "suit of armor",
+            "body armour",
+            "chainmail",
+            "chain mail",
+            "knight's armour",
+            "weapons",
+            "arms",
+            "a sword",
+            "swords"
+        ],
+        "decoys": [
+            "a crown",
+            "a mask"
+        ],
+        "explanation": "King Edward II wanted Parliament to meet in peace, so everyone had to come unarmed.",
+        "source_url": "https://www.legislation.gov.uk/aep/Edw2/7/0",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In France, with the president's approval, you can legally marry a ____.",
+        "answer": "dead person",
+        "aliases": [
+            "dead man",
+            "dead woman",
+            "corpse",
+            "dead partner",
+            "dead fiance",
+            "dead fiancee",
+            "deceased person",
+            "dead body",
+            "dead lover",
+            "late partner",
+            "dead boyfriend",
+            "dead girlfriend",
+            "deceased partner"
+        ],
+        "decoys": [
+            "robot",
+            "statue"
+        ],
+        "explanation": "Between 60 and 100 people ask each year and about half get a yes.",
+        "source_url": "https://www.connexionfrance.com/magazine/did-you-know-marrying-a-dead-person-is-possible-in-france/721409",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Since 2008, Japanese law has required middle-aged people's ____ to be measured once a year.",
+        "answer": "waistline",
+        "aliases": [
+            "waist",
+            "waists",
+            "waistlines",
+            "waist size",
+            "belly",
+            "stomach",
+            "tummy",
+            "waist measurement",
+            "waist circumference",
+            "girth",
+            "gut",
+            "belly size"
+        ],
+        "decoys": [
+            "neck",
+            "feet"
+        ],
+        "explanation": "It is called the Metabo Law. Nobody is fined for being fat, but they may be sent to a doctor.",
+        "source_url": "https://www.snopes.com/fact-check/the-metabo-law/",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In Queensland, Australia, pet rabbits are illegal, but a ____ can get a permit to keep one.",
+        "answer": "magician",
+        "aliases": [
+            "magicians",
+            "a magician",
+            "illusionist",
+            "conjurer",
+            "conjuror",
+            "wizard",
+            "stage magician",
+            "circus",
+            "a circus",
+            "circus performer",
+            "scientist",
+            "researcher",
+            "zoo"
+        ],
+        "decoys": [
+            "chef",
+            "farmer"
+        ],
+        "explanation": "Rabbits are a pest there. Permits are only for research, public display, magic acts and circuses.",
+        "source_url": "https://www.business.qld.gov.au/industries/farms-fishing-forestry/agriculture/biosecurity/animals/invasive/restricted/rabbit",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Since 1969, a county in Washington state has had a law against harming ____.",
+        "answer": "bigfoot",
+        "aliases": [
+            "sasquatch",
+            "a sasquatch",
+            "big foot",
+            "the bigfoot",
+            "a bigfoot",
+            "bigfoots",
+            "sasquatches",
+            "yeti",
+            "abominable snowman",
+            "giant hairy ape"
+        ],
+        "decoys": [
+            "ghosts",
+            "scarecrows"
+        ],
+        "explanation": "Armed monster hunters kept turning up, and locals feared somebody would get shot.",
+        "source_url": "https://kuow.org/stories/did-you-know-why-you-shouldn-t-mess-with-bigfoot-in-washington-state",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In Finland, the size of your speeding fine depends on your ____.",
+        "answer": "income",
+        "aliases": [
+            "salary",
+            "wage",
+            "wages",
+            "pay",
+            "earnings",
+            "daily income",
+            "disposable income",
+            "monthly income",
+            "paycheck",
+            "how much you earn"
+        ],
+        "decoys": [
+            "age",
+            "engine size"
+        ],
+        "explanation": "One day-fine is about half a day's pay, so rich drivers have paid tens of thousands of euros.",
+        "source_url": "https://www.euronews.com/2023/01/04/finlands-progressive-punishment-when-it-comes-to-speeding-tickets",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In Tajikistan, the law says you may only celebrate your ____ within the family circle.",
+        "answer": "birthday",
+        "aliases": [
+            "birthdays",
+            "birthday party",
+            "birthday parties",
+            "bday",
+            "b-day",
+            "own birthday",
+            "your birthday",
+            "a birthday"
+        ],
+        "decoys": [
+            "divorce",
+            "payday"
+        ],
+        "explanation": "The 2007 law was meant to stop families overspending on parties; a singer was fined about $500.",
+        "source_url": "https://www.rferl.org/a/tajikistan-hafizova-fined-birthday-parties/29751151.html",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In Barbados, it is illegal for anyone, even a child, to wear ____.",
+        "answer": "camouflage",
+        "aliases": [
+            "camo",
+            "camouflage clothing",
+            "camouflage clothes",
+            "camo clothes",
+            "army print",
+            "military print",
+            "camouflage print",
+            "army clothes",
+            "military clothing",
+            "camo pants",
+            "camouflage pattern"
+        ],
+        "decoys": [
+            "pirate costumes",
+            "fake beards"
+        ],
+        "explanation": "The ban covers tourists too, so the UK government warns travellers about it.",
+        "source_url": "https://www.gov.uk/foreign-travel-advice/barbados/safety-and-security",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In Germany, Sunday is a quiet day by law, so you can be fined if you ____.",
+        "answer": "mow the lawn",
+        "aliases": [
+            "mow your lawn",
+            "mow the grass",
+            "cut the grass",
+            "mowing the lawn",
+            "mow",
+            "use a lawnmower",
+            "cut the lawn",
+            "mow lawn",
+            "vacuum",
+            "hoover",
+            "wash your car",
+            "use a drill",
+            "use a leaf blower",
+            "run the washing machine",
+            "hammer"
+        ],
+        "decoys": [
+            "ride a bicycle",
+            "bake bread"
+        ],
+        "explanation": "Noisy machines such as lawnmowers are off limits all day on Sundays and public holidays.",
+        "source_url": "https://www.lingoda.com/blog/en/what-is-ruhezeit-in-germany/",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 2009, a Swiss canton voted to fine anyone caught ____ naked.",
+        "answer": "hiking",
+        "aliases": [
+            "hiking naked",
+            "walking",
+            "rambling",
+            "trekking",
+            "mountain hiking",
+            "hillwalking",
+            "nude hiking",
+            "going for a hike",
+            "walking in the mountains",
+            "mountain walking",
+            "hike"
+        ],
+        "decoys": [
+            "skiing",
+            "yodelling"
+        ],
+        "explanation": "So many nudist hikers were arriving, mostly from Germany, that locals voted for a 200-franc fine.",
+        "source_url": "https://www.swissinfo.ch/eng/life-aging/appenzell-clamps-down-on-nudist-hikers/7359072",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 2005, the city of Rome banned ____ after animal lovers called them cruel.",
+        "answer": "goldfish bowls",
+        "aliases": [
+            "goldfish bowl",
+            "fish bowls",
+            "fishbowls",
+            "fish bowl",
+            "round fish bowls",
+            "round aquariums",
+            "bowls for goldfish",
+            "goldfish in bowls",
+            "round fish tanks",
+            "spherical fish bowls",
+            "fishbowl"
+        ],
+        "decoys": [
+            "dog sweaters",
+            "cat bells"
+        ],
+        "explanation": "The same by-law made regular dog walks compulsory in Rome.",
+        "source_url": "https://www.nbcnews.com/news/amp/wbna9814628",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 1924, Iceland's capital Reykjavik made it illegal to keep ____ as pets.",
+        "answer": "dogs",
+        "aliases": [
+            "dog",
+            "a dog",
+            "puppies",
+            "puppy",
+            "hounds",
+            "pet dogs",
+            "doggos",
+            "sheepdogs"
+        ],
+        "decoys": [
+            "sheep",
+            "puffins"
+        ],
+        "explanation": "Dogs were passing a dangerous tapeworm to people. Today you can keep one with a permit.",
+        "source_url": "https://www.smithsonianmag.com/travel/illegal-in-iceland-180957521/",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Until a law signed in 2011, Russia did not officially count ____ as alcohol.",
+        "answer": "beer",
+        "aliases": [
+            "beers",
+            "a beer",
+            "lager",
+            "ale",
+            "light beer",
+            "pivo",
+            "draft beer"
+        ],
+        "decoys": [
+            "wine",
+            "champagne"
+        ],
+        "explanation": "Before that, beer legally counted as food and was even sold as a healthier choice than vodka.",
+        "source_url": "https://www.pri.org/stories/2011-07-21/russian-president-signs-bill-classifying-beer-alcohol",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 2002, Greece passed a law that banned all ____, even at home.",
+        "answer": "video games",
+        "aliases": [
+            "computer games",
+            "electronic games",
+            "videogames",
+            "video game",
+            "pc games",
+            "console games",
+            "gaming",
+            "arcade games",
+            "game boys",
+            "playstation",
+            "computer game",
+            "mobile games"
+        ],
+        "decoys": [
+            "card games",
+            "board games"
+        ],
+        "explanation": "It was meant to stop illegal gambling, but the wording even caught games on phones and home computers.",
+        "source_url": "https://www.nbcnews.com/news/amp/wbna6249472",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 2011, Romania changed its labour law so that ____ also had to pay income tax.",
+        "answer": "witches",
+        "aliases": [
+            "witch",
+            "a witch",
+            "fortune tellers",
+            "fortune teller",
+            "astrologers",
+            "astrologer",
+            "sorcerers",
+            "wizards",
+            "psychics",
+            "embalmers",
+            "valets",
+            "driving instructors",
+            "witchcraft"
+        ],
+        "decoys": [
+            "beggars",
+            "ghost hunters"
+        ],
+        "explanation": "Angry witches threatened to curse the government using cat poo and a dead dog.",
+        "source_url": "https://www.nbcnews.com/news/amp/wbna40930813",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Until 2013, an old law still banned women in Paris from wearing ____.",
+        "answer": "trousers",
+        "aliases": [
+            "pants",
+            "trouser",
+            "slacks",
+            "jeans",
+            "men's clothes",
+            "men's clothing",
+            "a pair of trousers",
+            "breeches",
+            "pantaloons"
+        ],
+        "decoys": [
+            "top hats",
+            "neckties"
+        ],
+        "explanation": "The rule dated from 1800 and was long ignored, but nobody had bothered to cancel it.",
+        "source_url": "https://www.aljazeera.com/news/2013/2/5/paris-finally-says-oui-to-women-in-trousers",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Minnesota law bans any contest where people try to catch a ____.",
+        "answer": "greased pig",
+        "aliases": [
+            "pig",
+            "oiled pig",
+            "a greased pig",
+            "greasy pig",
+            "piglet",
+            "greased piglet",
+            "hog",
+            "slippery pig",
+            "pigs",
+            "chicken",
+            "turkey",
+            "a chicken",
+            "a turkey"
+        ],
+        "decoys": [
+            "rolling cheese",
+            "wild goose"
+        ],
+        "explanation": "The same law bans 'turkey scrambles', where a turkey is thrown in the air for the crowd to grab.",
+        "source_url": "https://www.revisor.mn.gov/statutes/cite/343.36",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "Since 2019, you can be fined up to 400 euros for ____ on Rome's Spanish Steps.",
+        "answer": "sitting",
+        "aliases": [
+            "sitting down",
+            "sit",
+            "to sit",
+            "having a seat",
+            "taking a seat",
+            "resting",
+            "eating",
+            "drinking",
+            "eating and drinking",
+            "having lunch",
+            "eating ice cream",
+            "eating a sandwich"
+        ],
+        "decoys": [
+            "kissing",
+            "taking selfies"
+        ],
+        "explanation": "Police patrol the steps and ask even tired tourists to stand up.",
+        "source_url": "https://www.nbcnews.com/news/world/police-patrol-rome-s-spanish-steps-enforce-sitting-ban-n1040291",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "To meet the rules, every new ball in Major League Baseball is rubbed with ____ before the game.",
+        "answer": "mud",
+        "aliases": [
+            "dirt",
+            "rubbing mud",
+            "special mud",
+            "river mud",
+            "wet dirt",
+            "mud and water",
+            "dirt and water",
+            "clay",
+            "muck",
+            "soil",
+            "magic mud",
+            "new jersey mud"
+        ],
+        "decoys": [
+            "olive oil",
+            "chalk"
+        ],
+        "explanation": "The rules say the shine must come off so pitchers can grip the ball. Where the mud comes from is a secret.",
+        "source_url": "https://baseballhall.org/discover/lena-blackburne-rubbing-mud-a-secret-of-the-game",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "By law, Switzerland must have room for every single resident in a ____.",
+        "answer": "bunker",
+        "aliases": [
+            "shelter",
+            "nuclear bunker",
+            "fallout shelter",
+            "bomb shelter",
+            "nuclear shelter",
+            "air raid shelter",
+            "bunkers",
+            "underground shelter",
+            "atomic bunker",
+            "civil defence shelter",
+            "a bunker",
+            "shelters"
+        ],
+        "decoys": [
+            "lifeboat",
+            "choir"
+        ],
+        "explanation": "There are around 370,000 shelters, enough in principle for the whole population.",
+        "source_url": "https://www.babs.admin.ch/en/shelters-for-the-population",
+        "approved": true
+    },
+    {
+        "pack": "odd_laws",
+        "prompt": "In 2011, China's TV regulator decided to ban dramas about ____.",
+        "answer": "time travel",
+        "aliases": [
+            "time travelling",
+            "time traveling",
+            "time travellers",
+            "time travelers",
+            "travelling back in time",
+            "going back in time",
+            "time machines",
+            "time machine",
+            "travel to the past",
+            "travelling in time"
+        ],
+        "decoys": [
+            "talking animals",
+            "office romances"
+        ],
+        "explanation": "Officials said such shows 'lack positive thoughts and meaning' and casually make up myths.",
+        "source_url": "https://thediplomat.com/2011/04/china-bans-time-travel",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "A rat named Magawa was awarded a gold medal for ____ in Cambodia.",
+        "answer": "finding landmines",
+        "aliases": [
+            "sniffing out landmines",
+            "detecting landmines",
+            "landmines",
+            "mines",
+            "finding mines",
+            "mine detection",
+            "detecting mines",
+            "sniffing mines",
+            "sniffing landmines",
+            "sniffing out mines",
+            "clearing landmines",
+            "clearing mines",
+            "landmine detection",
+            "finding bombs",
+            "finding explosives",
+            "finding land mines"
+        ],
+        "decoys": [
+            "catching snakes",
+            "guarding a temple"
+        ],
+        "explanation": "He was light enough to walk right over a landmine without setting it off.",
+        "source_url": "https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-gold-medal/magawa",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "In 1948, the US state of Idaho moved 76 beavers to a remote valley by ____.",
+        "answer": "parachute",
+        "aliases": [
+            "parachutes",
+            "parachuting",
+            "parachuting them",
+            "parachute drop",
+            "air drop",
+            "airdrop",
+            "plane and parachute",
+            "dropping them from planes",
+            "dropping them from a plane",
+            "plane",
+            "airplane",
+            "aeroplane",
+            "skydiving"
+        ],
+        "decoys": [
+            "canoe",
+            "mail coach"
+        ],
+        "explanation": "It was cheaper than other ways of moving them, and fewer beavers died on the way.",
+        "source_url": "https://en.wikipedia.org/wiki/Beaver_drop",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "The white sand of Hawaii's famous beaches is actually ____.",
+        "answer": "fish poop",
+        "aliases": [
+            "parrotfish poop",
+            "parrot fish poop",
+            "poop",
+            "poo",
+            "fish poo",
+            "fish droppings",
+            "parrotfish droppings",
+            "droppings",
+            "fish excrement",
+            "excrement",
+            "fish feces",
+            "fish faeces",
+            "fish dung",
+            "fish waste",
+            "fish crap",
+            "fish shit"
+        ],
+        "decoys": [
+            "shark teeth",
+            "whale bones"
+        ],
+        "explanation": "Parrotfish scrape algae off dead coral, grind up the bits they swallow and pass them out as sand.",
+        "source_url": "https://oceanservice.noaa.gov/facts/sand.html",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "However sick it feels, a horse is physically unable to ____.",
+        "answer": "vomit",
+        "aliases": [
+            "throw up",
+            "be sick",
+            "puke",
+            "vomiting",
+            "throwing up",
+            "barf",
+            "spew",
+            "regurgitate",
+            "hurl",
+            "upchuck",
+            "to vomit"
+        ],
+        "decoys": [
+            "sneeze",
+            "yawn"
+        ],
+        "explanation": "So a simple stomach upset can quickly turn into colic, a leading cause of death in horses.",
+        "source_url": "https://en.wikipedia.org/wiki/Horse",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "A three-toed sloth climbs down from its tree about once a week, just to ____.",
+        "answer": "poop",
+        "aliases": [
+            "poo",
+            "defecate",
+            "go to the toilet",
+            "use the toilet",
+            "toilet",
+            "pee and poop",
+            "poop and pee",
+            "urinate and defecate",
+            "relieve itself",
+            "do its business",
+            "take a dump",
+            "crap",
+            "shit",
+            "pee",
+            "urinate",
+            "go to the bathroom",
+            "use the bathroom"
+        ],
+        "decoys": [
+            "wash its fur",
+            "stretch its legs"
+        ],
+        "explanation": "It digs a hole, covers it up and comes back to the same spot each time. Why is still a mystery.",
+        "source_url": "https://en.wikipedia.org/wiki/Sloth",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Jack the baboon worked the signals on a South African railway and was paid partly in ____.",
+        "answer": "beer",
+        "aliases": [
+            "half a bottle of beer",
+            "a bottle of beer",
+            "bottle of beer",
+            "beers",
+            "half a beer",
+            "ale",
+            "lager",
+            "alcohol",
+            "booze",
+            "bottles of beer"
+        ],
+        "decoys": [
+            "bananas",
+            "tobacco"
+        ],
+        "explanation": "He got twenty cents a day and half a bottle of beer a week, and reportedly never made a mistake.",
+        "source_url": "https://en.wikipedia.org/wiki/Jack_(baboon)",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Before laying eggs on a leaf, a butterfly tastes it with its ____.",
+        "answer": "feet",
+        "aliases": [
+            "foot",
+            "legs",
+            "leg",
+            "its feet",
+            "toes",
+            "tarsi",
+            "paws",
+            "back feet",
+            "front feet"
+        ],
+        "decoys": [
+            "wings",
+            "eyes"
+        ],
+        "explanation": "Taste sensors on its feet tell it whether its caterpillars will be able to eat that leaf.",
+        "source_url": "https://en.wikipedia.org/wiki/Butterfly",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "A theme park in France has taught six birds of the crow family to ____.",
+        "answer": "pick up litter",
+        "aliases": [
+            "collect litter",
+            "pick litter",
+            "pick up trash",
+            "collect trash",
+            "pick up rubbish",
+            "collect rubbish",
+            "pick up garbage",
+            "collect garbage",
+            "pick up cigarette butts",
+            "collect cigarette butts",
+            "pick up cigarettes",
+            "clean up",
+            "clean up litter",
+            "clean the park",
+            "tidy up",
+            "litter picking"
+        ],
+        "decoys": [
+            "check tickets",
+            "find lost keys"
+        ],
+        "explanation": "Each cigarette butt or scrap of paper they drop into a special box earns them a treat.",
+        "source_url": "https://www.smithsonianmag.com/smart-news/french-theme-park-taught-crows-pick-trash-180969996/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Japanese scientists painted cows to look like ____ and found that far fewer flies bit them.",
+        "answer": "zebras",
+        "aliases": [
+            "zebra",
+            "a zebra",
+            "zebra stripes",
+            "striped zebras",
+            "stripes",
+            "striped",
+            "black and white stripes"
+        ],
+        "decoys": [
+            "tigers",
+            "pandas"
+        ],
+        "explanation": "Cows with black-and-white stripes had about half as many biting flies landing on them.",
+        "source_url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0223447",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "A prison in Brazil swapped its guard dogs for ____, which now patrol the outer wall.",
+        "answer": "geese",
+        "aliases": [
+            "goose",
+            "a goose",
+            "gooses",
+            "a flock of geese",
+            "guard geese",
+            "ganders",
+            "white geese"
+        ],
+        "decoys": [
+            "ostriches",
+            "llamas"
+        ],
+        "explanation": "Staff say the honking birds are so watchful that they make even better guards than dogs.",
+        "source_url": "https://thestar.com.my/news/world/2023/12/20/brazilian-039geese-agents039-honk-in-case-of-prison-break",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Octopuses that hunt in a team with fish have been filmed ____ their partners.",
+        "answer": "punching",
+        "aliases": [
+            "punching them",
+            "punching fish",
+            "punching them in the head",
+            "punch",
+            "punches",
+            "hitting",
+            "hitting them",
+            "hitting fish",
+            "slapping",
+            "smacking",
+            "striking",
+            "whacking",
+            "thumping",
+            "boxing",
+            "beating"
+        ],
+        "decoys": [
+            "tickling",
+            "hugging"
+        ],
+        "explanation": "When a fish annoys it, the octopus lashes out with one arm in a swift, explosive jab to the head.",
+        "source_url": "https://www.livescience.com/octopuses-punch-fish.html",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Scientists in Israel have taught goldfish to ____ on dry land.",
+        "answer": "drive a car",
+        "aliases": [
+            "drive",
+            "driving",
+            "drive cars",
+            "drive a robot car",
+            "drive a robotic car",
+            "drive a vehicle",
+            "drive a robot",
+            "drive a tank",
+            "drive a tank on wheels",
+            "steer a car",
+            "steer a vehicle",
+            "navigate a vehicle",
+            "ride a car",
+            "car driving",
+            "maneuver a robotic car"
+        ],
+        "decoys": [
+            "walk on their fins",
+            "ride a skateboard"
+        ],
+        "explanation": "The fish tank sits on wheels, and a camera turns the car whichever way the fish swims.",
+        "source_url": "https://www.nbcnews.com/news/world/israeli-scientists-teach-goldfish-drive-robotic-car-land-rcna11734",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "German scientists taught rats to play ____ with them, and the rats jumped for joy.",
+        "answer": "hide and seek",
+        "aliases": [
+            "hide n seek",
+            "hide & seek",
+            "hide and go seek",
+            "hideandseek",
+            "hiding games",
+            "hide and seek games"
+        ],
+        "decoys": [
+            "football",
+            "dominoes"
+        ],
+        "explanation": "They giggled in squeaks too high for us to hear, and some ran off to hide again once found.",
+        "source_url": "https://www.smithsonianmag.com/smart-news/rats-learned-play-hide-and-seek-help-study-brain-180973128/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Sea otters have ____ under each forearm, where they stash food while they dive.",
+        "answer": "pockets",
+        "aliases": [
+            "pocket",
+            "a pocket",
+            "skin pockets",
+            "skin pocket",
+            "pockets of skin",
+            "pouches",
+            "pouch",
+            "skin pouches",
+            "loose skin",
+            "folds of skin",
+            "bags"
+        ],
+        "decoys": [
+            "suction cups",
+            "tiny hooks"
+        ],
+        "explanation": "The pockets are folds of loose skin, so their paws stay free to grab more food.",
+        "source_url": "https://www.montereybayaquarium.org/animals/animals-a-to-z/sea-otter",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Herring seem to keep in touch with each other after dark by ____.",
+        "answer": "farting",
+        "aliases": [
+            "fart",
+            "farts",
+            "breaking wind",
+            "passing gas",
+            "passing wind",
+            "releasing gas",
+            "flatulence",
+            "tooting",
+            "trumping",
+            "letting one rip",
+            "blowing bubbles",
+            "bubbles",
+            "anal bubbles",
+            "blowing bubbles from their anus",
+            "fast repetitive ticks"
+        ],
+        "decoys": [
+            "whistling",
+            "flashing their bellies"
+        ],
+        "explanation": "They let air out of their rear end as a stream of bubbles, with a high sound most fish cannot hear.",
+        "source_url": "https://www.newscientist.com/article/dn4343-fish-farting-may-not-just-be-hot-air/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "A British study found that dairy cows give more milk when ____ is played to them.",
+        "answer": "calm music",
+        "aliases": [
+            "relaxing music",
+            "slow music",
+            "soothing music",
+            "calming music",
+            "soft music",
+            "gentle music",
+            "quiet music",
+            "music",
+            "classical music",
+            "slow songs",
+            "beethoven",
+            "simon and garfunkel",
+            "ballads"
+        ],
+        "decoys": [
+            "birdsong",
+            "a bedtime story"
+        ],
+        "explanation": "Slow songs calm the herd, and each cow gave 3% more milk a day. Fast, rowdy songs did nothing.",
+        "source_url": "https://news.bbc.co.uk/2/hi/uk_news/1408434.stm",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Camels were thrown out of a Saudi beauty contest because their owners had given them ____.",
+        "answer": "botox",
+        "aliases": [
+            "botox injections",
+            "botox shots",
+            "botox and fillers",
+            "fillers",
+            "lip fillers",
+            "lip injections",
+            "cosmetic injections",
+            "cosmetic surgery",
+            "plastic surgery",
+            "facelifts",
+            "face lifts",
+            "a facelift"
+        ],
+        "decoys": [
+            "fake eyelashes",
+            "wigs"
+        ],
+        "explanation": "Breeders injected the camels' heads and lips to make them look bigger, which the rules forbid.",
+        "source_url": "https://www.theguardian.com/world/2021/dec/08/camels-enhanced-with-botox-barred-from-saudi-beauty-contest",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Apart from primates such as humans and apes, koalas are among the very few animals that have ____.",
+        "answer": "fingerprints",
+        "aliases": [
+            "fingerprint",
+            "finger prints",
+            "finger print",
+            "unique fingerprints",
+            "human-like fingerprints",
+            "prints",
+            "finger ridges",
+            "finger patterns"
+        ],
+        "decoys": [
+            "eyebrows",
+            "belly buttons"
+        ],
+        "explanation": "The scientist who spotted them worried that detectives could mix them up with human prints.",
+        "source_url": "https://www.pbs.org/wgbh/nova/article/koala-fingerprints",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Two physicists won a joke science prize for using magnets to make a ____ float in the air.",
+        "answer": "frog",
+        "aliases": [
+            "a frog",
+            "frogs",
+            "live frog",
+            "living frog",
+            "a live frog",
+            "tree frog",
+            "toad",
+            "small frog"
+        ],
+        "decoys": [
+            "hamster",
+            "goldfish"
+        ],
+        "explanation": "One of them, Andre Geim, went on to win a real Nobel prize ten years later, for graphene.",
+        "source_url": "https://www.improbable.com/ig/winners/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "American farmers once fitted millions of chickens with ____ to stop them pecking each other.",
+        "answer": "glasses",
+        "aliases": [
+            "eyeglasses",
+            "spectacles",
+            "specs",
+            "sunglasses",
+            "shades",
+            "red glasses",
+            "red sunglasses",
+            "tinted glasses",
+            "red-tinted glasses",
+            "rose-tinted glasses",
+            "goggles",
+            "eye protectors",
+            "a pair of glasses"
+        ],
+        "decoys": [
+            "tiny helmets",
+            "bow ties"
+        ],
+        "explanation": "Red lenses hid the sight of blood, which sends chickens into a frenzy.",
+        "source_url": "https://www.vice.com/en/article/chickens-wore-sunglasses-indoors-before-it-was-cool/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "A 1975 paper in a leading physics journal listed a ____ as its second author.",
+        "answer": "cat",
+        "aliases": [
+            "a cat",
+            "siamese cat",
+            "a siamese cat",
+            "pet cat",
+            "house cat",
+            "his cat",
+            "the author's cat",
+            "kitten",
+            "siamese",
+            "chester"
+        ],
+        "decoys": [
+            "parrot",
+            "goldfish"
+        ],
+        "explanation": "The physicist had written 'we' all through it, so rather than retype it he signed up his cat.",
+        "source_url": "https://www.atlasobscura.com/articles/in-1975-a-cat-coauthored-a-physics-paper",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Besides dogs, the only animal US disability rules accept as a trained helper is the ____.",
+        "answer": "miniature horse",
+        "aliases": [
+            "mini horse",
+            "horse",
+            "a horse",
+            "horses",
+            "miniature horses",
+            "small horse",
+            "tiny horse",
+            "dwarf horse",
+            "pony",
+            "ponies",
+            "a miniature horse",
+            "a pony"
+        ],
+        "decoys": [
+            "monkey",
+            "parrot"
+        ],
+        "explanation": "The horses are about 60 to 85 cm tall at the shoulder, and they have to be house-trained.",
+        "source_url": "https://www.ada.gov/resources/service-animals-2010-requirements/",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Some hospitals still put live ____ into a wound to eat away the dead flesh.",
+        "answer": "maggots",
+        "aliases": [
+            "maggot",
+            "fly maggots",
+            "sterile maggots",
+            "greenbottle maggots",
+            "bluebottle maggots",
+            "fly larvae",
+            "fly larva",
+            "larvae",
+            "larva",
+            "grubs",
+            "worms",
+            "baby flies"
+        ],
+        "decoys": [
+            "ants",
+            "snails"
+        ],
+        "explanation": "Greenbottle fly maggots leave healthy flesh alone and clean a wound faster than dressings do.",
+        "source_url": "https://www.chelwest.nhs.uk/your-visit/patient-leaflets/tissue-viability/maggot-therapy",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "Farmers in Kenya keep elephants out of their fields with fences made of ____.",
+        "answer": "beehives",
+        "aliases": [
+            "bee hives",
+            "beehive",
+            "bee hive",
+            "hives",
+            "live beehives",
+            "bees",
+            "live bees",
+            "honeybees",
+            "honey bees",
+            "bee boxes",
+            "bee nests"
+        ],
+        "decoys": [
+            "mirrors",
+            "mousetraps"
+        ],
+        "explanation": "Elephants fear being stung, and in peak season the hives turned back about 86% of them.",
+        "source_url": "https://www.biology.ox.ac.uk/node/4170326",
+        "approved": true
+    },
+    {
+        "pack": "animal_oddities",
+        "prompt": "During World War II, an American psychologist trained pigeons to ____ by pecking at a screen.",
+        "answer": "steer missiles",
+        "aliases": [
+            "guide missiles",
+            "steer a missile",
+            "guide a missile",
+            "aim missiles",
+            "pilot missiles",
+            "fly missiles",
+            "control missiles",
+            "direct missiles",
+            "drive missiles",
+            "missile guidance",
+            "guide bombs",
+            "steer bombs",
+            "aim bombs",
+            "guide a bomb",
+            "guide rockets",
+            "steer rockets"
+        ],
+        "decoys": [
+            "crack codes",
+            "send telegrams"
+        ],
+        "explanation": "Three pigeons sat in the nose cone, and cables on their heads turned the missile as they pecked.",
+        "source_url": "https://www.smithsonianmag.com/smithsonian-institution/bf-skinners-pigeon-guided-rocket-53443995/",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In Scots, a 'bubblyjock' is a ____.",
+        "answer": "turkey",
+        "aliases": [
+            "a turkey",
+            "turkey cock",
+            "a turkey cock",
+            "male turkey",
+            "turkeys",
+            "tom turkey",
+            "gobbler",
+            "turkey bird"
+        ],
+        "decoys": [
+            "bath toy",
+            "drunk sailor"
+        ],
+        "explanation": "A newspaper in 2002 wrote of a Scottish-bred bubbly jock weighing 64.5 pounds.",
+        "source_url": "https://dsl.ac.uk/entry/snd/bubblyjock",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "'Snickersnee' is an old word for a ____ used in a fight.",
+        "answer": "knife",
+        "aliases": [
+            "a knife",
+            "fighting knife",
+            "big knife",
+            "large knife",
+            "blade",
+            "dagger",
+            "knives",
+            "long knife",
+            "a blade"
+        ],
+        "decoys": [
+            "wet towel",
+            "dirty trick"
+        ],
+        "explanation": "It grew out of an older phrase, 'stick or snee', meaning to thrust or cut.",
+        "source_url": "https://www.dictionary.com/browse/snickersnee",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "A 'taradiddle' is an old English word for a small ____.",
+        "answer": "lie",
+        "aliases": [
+            "a lie",
+            "fib",
+            "a fib",
+            "white lie",
+            "little lie",
+            "small lie",
+            "untruth",
+            "falsehood",
+            "porky",
+            "lies",
+            "fibs",
+            "bluff"
+        ],
+        "decoys": [
+            "drum",
+            "bribe"
+        ],
+        "explanation": "Also used for pretentious nonsense. A handy word for this game.",
+        "source_url": "https://www.dictionary.com/browse/taradiddle",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "'Pilgarlic' is an old English word for a ____ man.",
+        "answer": "bald",
+        "aliases": [
+            "bald-headed",
+            "baldheaded",
+            "hairless",
+            "baldy",
+            "balding",
+            "bald head",
+            "a bald",
+            "completely bald"
+        ],
+        "decoys": [
+            "smelly",
+            "stingy"
+        ],
+        "explanation": "It means 'peeled garlic': the man's head was compared to a peeled garlic bulb.",
+        "source_url": "https://www.dictionary.com/browse/pilgarlic",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "To walk 'widdershins' round something is to walk ____.",
+        "answer": "anticlockwise",
+        "aliases": [
+            "anti-clockwise",
+            "counterclockwise",
+            "counter-clockwise",
+            "against the sun",
+            "the wrong way",
+            "the wrong way round",
+            "in the wrong direction",
+            "the wrong direction",
+            "against the clock",
+            "contrary to the sun"
+        ],
+        "decoys": [
+            "on tiptoe",
+            "arm in arm"
+        ],
+        "explanation": "That is, against the course of the sun, which was thought to bring bad luck.",
+        "source_url": "https://www.dictionary.com/browse/withershins",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "Anything 'jentacular' has to do with ____.",
+        "answer": "breakfast",
+        "aliases": [
+            "a breakfast",
+            "early breakfast",
+            "breakfast time",
+            "the morning meal",
+            "morning meal",
+            "breakfasts",
+            "brekkie",
+            "eating breakfast",
+            "an early breakfast"
+        ],
+        "decoys": [
+            "jelly",
+            "gentlemen"
+        ],
+        "explanation": "From Latin 'ientaculum', a breakfast eaten straight after getting up.",
+        "source_url": "https://www.wordnik.com/words/jentacular",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In old English dialect, to 'yex' is to ____.",
+        "answer": "hiccup",
+        "aliases": [
+            "hiccough",
+            "have hiccups",
+            "have the hiccups",
+            "get hiccups",
+            "get the hiccups",
+            "hic",
+            "burp",
+            "belch",
+            "hiccups"
+        ],
+        "decoys": [
+            "sneeze",
+            "nod"
+        ],
+        "explanation": "The word goes back to Old English, and has also been used for a burp.",
+        "source_url": "https://www.wordnik.com/words/yex",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In old Scots, 'curglaff' is the shock you feel when you ____.",
+        "answer": "plunge into cold water",
+        "aliases": [
+            "jump into cold water",
+            "get into cold water",
+            "enter cold water",
+            "dive into cold water",
+            "go into cold water",
+            "step into cold water",
+            "hit cold water",
+            "bathe in cold water",
+            "swim in cold water",
+            "jump in the sea",
+            "get in the sea",
+            "take a cold bath",
+            "take a cold shower",
+            "jump in cold water",
+            "jump in a cold lake"
+        ],
+        "decoys": [
+            "step on a slug",
+            "open the bill"
+        ],
+        "explanation": "An 1825 dictionary recorded it in Banffshire as the shock felt in bathing.",
+        "source_url": "https://dsl.ac.uk/entry/snd/curglaff",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "'Bumbershoot' is a jokey American word for ____.",
+        "answer": "an umbrella",
+        "aliases": [
+            "umbrella",
+            "umbrellas",
+            "the umbrella",
+            "a brolly",
+            "brolly",
+            "your umbrella"
+        ],
+        "decoys": [
+            "a bad shot",
+            "a backside"
+        ],
+        "explanation": "It mixes a silly version of 'umbrella' with the '-chute' of 'parachute'.",
+        "source_url": "https://www.dictionary.com/browse/bumbershoot",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "A 'quidnunc' is a person who always wants the latest ____.",
+        "answer": "gossip",
+        "aliases": [
+            "news",
+            "news and gossip",
+            "scandal",
+            "news and scandal",
+            "rumours",
+            "rumors",
+            "goss",
+            "the gossip",
+            "tittle-tattle",
+            "tea"
+        ],
+        "decoys": [
+            "fashion",
+            "discount"
+        ],
+        "explanation": "It is Latin for 'what now?', the busybody's favourite question.",
+        "source_url": "https://www.dictionary.com/browse/quidnunc",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In English dialect, a 'nesh' person is someone who always feels ____.",
+        "answer": "cold",
+        "aliases": [
+            "the cold",
+            "chilly",
+            "freezing",
+            "cold easily",
+            "sensitive to cold",
+            "sensitive to the cold",
+            "chilled",
+            "too cold",
+            "frozen",
+            "a chill"
+        ],
+        "decoys": [
+            "hungry",
+            "offended"
+        ],
+        "explanation": "From Old English 'hnesce'. The same word can also mean timid or cowardly.",
+        "source_url": "https://www.dictionary.com/browse/nesh",
+        "approved": true
+    },
+    {
+        "pack": "lost_words",
+        "prompt": "In Scots, to 'flype' a sock is to ____.",
+        "answer": "turn it inside out",
+        "aliases": [
+            "turn inside out",
+            "turn it outside in",
+            "fold it back",
+            "fold it over",
+            "fold it back on itself",
+            "roll it down",
+            "flip it inside out",
+            "put it inside out",
+            "reverse it",
+            "turn it partly inside out"
+        ],
+        "decoys": [
+            "lose its pair",
+            "darn the toe"
+        ],
+        "explanation": "An 1821 writer was so sick he felt 'turned inside out, like a flipit stockin'.",
+        "source_url": "https://dsl.ac.uk/entry/snd/flype_v1_n1",
         "approved": true
     },
     {
         "pack": "small_histories",
-        "prompt": "Marco Polo wrote of an oil spring, thought to be Baku's, whose oil was rubbed on camels to cure ____.",
-        "answer": "itch and scabs",
+        "prompt": "In the 18th century, rich English landowners paid men to live in their gardens as ____.",
+        "answer": "hermits",
         "aliases": [
-            "itch",
-            "itching",
-            "itchiness",
-            "itchy skin",
-            "scab",
-            "scabs",
-            "scabies",
-            "mange",
-            "the mange",
-            "itch or scab",
-            "itch and scab",
-            "skin disease",
-            "skin diseases",
-            "skin problems",
-            "skin conditions",
-            "rash",
-            "rashes",
-            "a rash",
-            "sores",
-            "skin sores"
+            "hermit",
+            "a hermit",
+            "ornamental hermits",
+            "garden hermits",
+            "garden hermit",
+            "recluses",
+            "wise hermits",
+            "live hermits",
+            "decorative hermits",
+            "ornamental hermit"
         ],
         "decoys": [
-            "bad breath",
-            "grumpy moods"
+            "scarecrows",
+            "fortune tellers"
         ],
-        "source_url": "https://en.wikipedia.org/wiki/Petroleum_industry_in_Azerbaijan",
+        "explanation": "One was hired for seven years and sacked after three weeks: he was found in the pub.",
+        "source_url": "https://en.wikipedia.org/wiki/Garden_hermit",
         "approved": true
     },
     {
         "pack": "small_histories",
-        "prompt": "Until the 1770s, people usually rubbed out their pencil mistakes using ____.",
-        "answer": "bread",
+        "prompt": "A Basel chronicle says that in 1474 the city put a rooster on trial for ____.",
+        "answer": "laying an egg",
         "aliases": [
-            "balled-up bread",
-            "balled up bread",
-            "a ball of bread",
-            "bread balls",
-            "breadcrumbs",
-            "bread crumbs",
-            "crumbs",
-            "bread dough",
-            "dough",
-            "stale bread",
-            "rolled-up bread",
-            "a bread roll",
-            "bread rolls",
-            "white bread"
+            "laying eggs",
+            "laying egg",
+            "an egg",
+            "egg laying",
+            "having laid an egg",
+            "lay an egg",
+            "it laid an egg",
+            "the egg",
+            "eggs",
+            "egg",
+            "laying"
         ],
         "decoys": [
-            "cheese",
-            "potato"
+            "crowing at midnight",
+            "biting a judge"
         ],
-        "source_url": "https://www.smithsonianmag.com/smart-news/happy-159th-birthday-modern-pencil-180962656/",
+        "explanation": "People feared a monster would hatch; it was probably a sick hen with a rooster's feathers.",
+        "source_url": "https://en.wikipedia.org/wiki/Animal_trial",
         "approved": true
     },
     {
         "pack": "small_histories",
-        "prompt": "In 18th-century Britain, you could rent ____ for an evening, just to show off at your dinner party.",
-        "answer": "a pineapple",
+        "prompt": "A treadmill introduced in England in 1818 was not for fitness but to ____.",
+        "answer": "punish prisoners",
         "aliases": [
-            "pineapple",
-            "pineapples",
-            "a pine",
-            "pines",
-            "ananas",
-            "pineapple fruit",
-            "exotic fruit",
-            "tropical fruit",
-            "fruit"
+            "punish convicts",
+            "punish criminals",
+            "punishing prisoners",
+            "punish inmates",
+            "keep prisoners busy",
+            "occupy convicts",
+            "punishment",
+            "prison punishment",
+            "torture prisoners",
+            "make prisoners work",
+            "hard labour",
+            "tire out prisoners",
+            "punish people",
+            "exhaust prisoners"
         ],
         "decoys": [
-            "a peacock",
-            "a parrot"
+            "train army horses",
+            "dry laundry"
         ],
-        "source_url": "https://foundlingmuseum.org.uk/?p=11279",
+        "explanation": "Convicts climbed the turning steps for hours, and often the wheel powered nothing at all.",
+        "source_url": "https://en.wikipedia.org/wiki/Penal_treadmill",
         "approved": true
     },
     {
         "pack": "small_histories",
-        "prompt": "In 1913, an Ohio couple sent their baby son to his grandmother by ____, for just 15 cents.",
-        "answer": "parcel post",
+        "prompt": "Bubble wrap was invented in 1957 by two engineers who were actually trying to make ____.",
+        "answer": "wallpaper",
         "aliases": [
-            "post",
-            "the post",
-            "by post",
-            "mail",
-            "the mail",
-            "by mail",
-            "us mail",
-            "u.s. mail",
-            "postal service",
-            "the postal service",
-            "post office",
-            "the post office",
-            "mail service",
-            "parcel",
-            "as a parcel",
-            "package",
-            "as a package",
-            "postage"
+            "plastic wallpaper",
+            "3d wallpaper",
+            "textured wallpaper",
+            "wall paper",
+            "wall covering",
+            "wallcovering",
+            "a wallpaper",
+            "new wallpaper",
+            "three-dimensional wallpaper",
+            "wallpapers"
         ],
         "decoys": [
-            "milk wagon",
-            "pneumatic tube"
+            "a raincoat",
+            "a waterbed"
         ],
-        "source_url": "https://www.smithsonianmag.com/smart-news/brief-history-children-sent-through-mail-180959372/",
+        "explanation": "As wallpaper it flopped, but the bubbly plastic turned out to be great for packing.",
+        "source_url": "https://en.wikipedia.org/wiki/Bubble_wrap",
         "approved": true
     },
     {
         "pack": "small_histories",
-        "prompt": "Russians who paid Peter the Great's 1698 beard tax were handed ____ to prove they had paid.",
-        "answer": "a token",
+        "prompt": "In the 1870s, a British potter invented a tea cup with a little ledge inside to keep your ____ dry.",
+        "answer": "moustache",
         "aliases": [
-            "token",
-            "tokens",
-            "beard token",
-            "a beard token",
-            "copper token",
-            "a copper token",
-            "silver token",
-            "a silver token",
-            "metal token",
-            "tax token",
-            "coin",
-            "a coin",
-            "a copper coin",
-            "medal",
-            "a medal",
-            "receipt",
-            "a receipt"
+            "mustache",
+            "moustaches",
+            "mustaches",
+            "whiskers",
+            "tash",
+            "tache",
+            "stache",
+            "facial hair",
+            "moustache wax",
+            "upper lip hair",
+            "handlebar moustache",
+            "a moustache"
         ],
         "decoys": [
-            "a stamped comb",
-            "a beard ribbon"
+            "biscuit",
+            "sleeve"
         ],
-        "source_url": "https://www.smithsonianmag.com/smart-news/why-tsar-peter-great-established-beard-tax-180964693/",
+        "explanation": "Men waxed their moustaches stiff, and steam from hot tea melted the wax into the cup.",
+        "source_url": "https://en.wikipedia.org/wiki/Moustache_cup",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Alexander Graham Bell wanted people to answer the telephone by saying ____.",
+        "answer": "ahoy",
+        "aliases": [
+            "ahoy ahoy",
+            "ahoy-hoy",
+            "a-hoy",
+            "ahoi",
+            "ahoy there",
+            "hoy",
+            "ahoyhoy"
+        ],
+        "decoys": [
+            "who goes there",
+            "speak now"
+        ],
+        "explanation": "It is a sailors' shout for hailing a ship; Thomas Edison's 'hello' caught on instead.",
+        "source_url": "https://en.wikipedia.org/wiki/Ahoy_(greeting)",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "The very first thing ever sold on eBay was a broken ____.",
+        "answer": "laser pointer",
+        "aliases": [
+            "laser",
+            "a laser pointer",
+            "laser pen",
+            "pointer",
+            "laser pointers",
+            "lazer pointer",
+            "laser light",
+            "laser pointer pen",
+            "laser toy"
+        ],
+        "decoys": [
+            "toaster",
+            "umbrella"
+        ],
+        "explanation": "It went for $14.83, and the buyer said he was a collector of broken laser pointers.",
+        "source_url": "https://en.wikipedia.org/wiki/AuctionWeb",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Under an 1865 British law, a man had to walk ahead of every powered road vehicle carrying ____.",
+        "answer": "a red flag",
+        "aliases": [
+            "red flag",
+            "flag",
+            "a flag",
+            "red flags",
+            "a red banner",
+            "red cloth",
+            "warning flag",
+            "the red flag"
+        ],
+        "decoys": [
+            "a hand bell",
+            "a bucket of water"
+        ],
+        "explanation": "The speed limit in towns was 2 mph, so staying 60 yards ahead on foot was easy.",
+        "source_url": "https://en.wikipedia.org/wiki/Locomotive_Acts",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "The first man across the line in the 1904 Olympic marathon had covered part of the route by ____.",
+        "answer": "car",
+        "aliases": [
+            "a car",
+            "automobile",
+            "motor car",
+            "motorcar",
+            "in a car",
+            "riding in a car",
+            "driving",
+            "hitchhiking",
+            "hitching a ride",
+            "a lift",
+            "getting a lift",
+            "by automobile",
+            "his manager's car",
+            "vehicle"
+        ],
+        "decoys": [
+            "tram",
+            "horse"
+        ],
+        "explanation": "Worn out after nine miles, he got a lift for eleven more, then ran in and broke the tape.",
+        "source_url": "https://en.wikipedia.org/wiki/Fred_Lorz",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "From 1900 to 1920, one of the sports you could win an Olympic gold medal in was ____.",
+        "answer": "tug of war",
+        "aliases": [
+            "tug o' war",
+            "rope pulling",
+            "rope pull",
+            "pulling a rope",
+            "tug of rope",
+            "tug war",
+            "rope tugging",
+            "the tug of war"
+        ],
+        "decoys": [
+            "pillow fighting",
+            "sack racing"
+        ],
+        "explanation": "Clubs entered, not countries: the 1908 gold went to a team of City of London policemen.",
+        "source_url": "https://en.wikipedia.org/wiki/Tug_of_war_at_the_Summer_Olympics",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "In the 1780s, Frederick the Great paid 400 old soldiers to walk the streets sniffing for illegal ____.",
+        "answer": "coffee",
+        "aliases": [
+            "roasted coffee",
+            "coffee roasting",
+            "smuggled coffee",
+            "coffee beans",
+            "coffee smell",
+            "roasting coffee",
+            "a coffee",
+            "illegal coffee",
+            "coffee smugglers",
+            "coffee drinkers"
+        ],
+        "decoys": [
+            "tobacco",
+            "sausages"
+        ],
+        "explanation": "Coffee was taxed heavily so that Prussians would spend their money on local beer instead.",
+        "source_url": "https://en.wikipedia.org/wiki/Coffee_sniffers",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "In Tudor England, the men whose job was to empty ____ were only allowed to work at night.",
+        "answer": "toilets",
+        "aliases": [
+            "privies",
+            "cesspits",
+            "cesspools",
+            "toilet",
+            "latrines",
+            "the toilets",
+            "outhouses",
+            "toilet pits",
+            "poo pits",
+            "human waste",
+            "excrement",
+            "poo",
+            "poop",
+            "sewage",
+            "loos",
+            "lavatories",
+            "privies and cesspits"
+        ],
+        "decoys": [
+            "rat traps",
+            "wine cellars"
+        ],
+        "explanation": "They were called gong farmers, and could also live only in certain parts of town.",
+        "source_url": "https://en.wikipedia.org/wiki/Gong_farmer",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "In 1959, the US Post Office tested a new way to deliver letters: by ____.",
+        "answer": "missile",
+        "aliases": [
+            "cruise missile",
+            "a cruise missile",
+            "rocket",
+            "a missile",
+            "a rocket",
+            "missiles",
+            "rockets",
+            "guided missile",
+            "rocket mail",
+            "missile mail",
+            "navy missile",
+            "submarine missile"
+        ],
+        "decoys": [
+            "parachute",
+            "kite"
+        ],
+        "explanation": "A submarine fired it with the mail on board, and it landed safely 22 minutes later.",
+        "source_url": "https://en.wikipedia.org/wiki/Rocket_mail",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "To plant the Baku Boulevard in the 1880s, every ship arriving from Iran had to bring a load of ____.",
+        "answer": "fertile soil",
+        "aliases": [
+            "soil",
+            "earth",
+            "dirt",
+            "good soil",
+            "black soil",
+            "fertile earth",
+            "topsoil",
+            "garden soil",
+            "ground",
+            "land",
+            "fertile land",
+            "rich soil"
+        ],
+        "decoys": [
+            "tree saplings",
+            "river stones"
+        ],
+        "explanation": "The shore had no trees at all; the soil was a kind of fee for using the harbour.",
+        "source_url": "https://en.wikipedia.org/wiki/Baku_Boulevard",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "The natural 'eternal flame' of Baku's Ateshgah fire temple went out in 1969 and now burns on ____.",
+        "answer": "city gas",
+        "aliases": [
+            "piped gas",
+            "mains gas",
+            "gas pipe",
+            "a gas pipe",
+            "gas from a pipe",
+            "gas main",
+            "gas pipeline",
+            "pipeline gas",
+            "gas from the city",
+            "town gas",
+            "household gas",
+            "gas line",
+            "gas",
+            "natural gas",
+            "gas from baku"
+        ],
+        "decoys": [
+            "lamp oil",
+            "a hidden candle"
+        ],
+        "explanation": "Decades of gas extraction around it used up the underground gas that fed the flame.",
+        "source_url": "https://en.wikipedia.org/wiki/Ateshgah_of_Baku",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "The mountain village of Tsovkra-1 in Dagestan is famous because nearly every villager can ____.",
+        "answer": "walk a tightrope",
+        "aliases": [
+            "walk the tightrope",
+            "tightrope walk",
+            "walk on a tightrope",
+            "tightrope walking",
+            "walk a rope",
+            "walk on a rope",
+            "rope walk",
+            "walk the wire",
+            "walk a wire",
+            "wire walking",
+            "walk a high wire",
+            "walk on ropes",
+            "balance on a rope",
+            "walk tightropes"
+        ],
+        "decoys": [
+            "juggle daggers",
+            "breathe fire"
+        ],
+        "explanation": "The favourite story: long ago the young men wanted a shortcut to the girls of the next village.",
+        "source_url": "https://theweek.com/captured/443906/tiny-russian-village-where-everyones-tightrope-walker",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "In 1975, an American adman became a millionaire by selling ordinary ____ as pets.",
+        "answer": "rocks",
+        "aliases": [
+            "stones",
+            "rock",
+            "stone",
+            "a rock",
+            "a stone",
+            "pet rocks",
+            "pet rock",
+            "pebbles",
+            "pebble",
+            "small rocks",
+            "beach stones",
+            "smooth stones"
+        ],
+        "decoys": [
+            "potatoes",
+            "socks"
+        ],
+        "explanation": "Each came in a box with air holes and straw, like a pet carrier; about 1.5 million sold.",
+        "source_url": "https://en.wikipedia.org/wiki/Pet_Rock",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "A fad of 1920s America was to spend days on end sitting on top of ____.",
+        "answer": "a flagpole",
+        "aliases": [
+            "flagpole",
+            "flagpoles",
+            "a pole",
+            "pole",
+            "poles",
+            "flag pole",
+            "a flag pole",
+            "a tall pole",
+            "flagstaff",
+            "a flagstaff",
+            "a mast",
+            "mast",
+            "a telegraph pole",
+            "the flagpole"
+        ],
+        "decoys": [
+            "a haystack",
+            "a water tower"
+        ],
+        "explanation": "A stuntman called Shipwreck Kelly began it with 13 hours; his record was 49 days.",
+        "source_url": "https://en.wikipedia.org/wiki/Pole_sitting",
+        "approved": true
+    },
+    {
+        "pack": "small_histories",
+        "prompt": "Well into the 20th century, a brown paint used by artists was made from ground-up ____.",
+        "answer": "mummies",
+        "aliases": [
+            "egyptian mummies",
+            "mummy",
+            "a mummy",
+            "ancient mummies",
+            "mummy flesh",
+            "dead egyptians",
+            "mummified bodies",
+            "human mummies",
+            "mummy dust",
+            "mummified people",
+            "mummified cats",
+            "egyptian mummy"
+        ],
+        "decoys": [
+            "cockroaches",
+            "coffee beans"
+        ],
+        "explanation": "It was called mummy brown; by 1964 its last seller in London had run out of mummies.",
+        "source_url": "https://en.wikipedia.org/wiki/Mummy_brown",
         "approved": true
     }
 ]

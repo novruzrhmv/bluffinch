@@ -55,11 +55,11 @@ what gave it away. Flat colour plates, cut-shape birds and fine pointer lines. I
 2. **Pick (20 s plus 3 s per answer).** All answers appear shuffled. Pick the one you believe. You cannot pick your own.
 3. **Tag (same timer, optional).** Name the friend you think wrote one of the answers. This is our twist:
    knowing your friends scores, not just knowing facts.
-4. **Reveal (5 s per step, then 9 s for who fooled whom and 7 s for the scores).** The fakes nobody believed appear together first.
-   Then up to 5 answers that fooled people open one at a time, the biggest lie last: first who believed it, then who wrote it.
-   The truth ends it.
+4. **Reveal (6 s per lie, 9 s for the truth, then 12 s for all the answers and 6 s for the scores).** The lies nobody picked appear
+   together first. Then up to 5 answers that fooled people open one at a time, the biggest lie last: first who picked it, then whether
+   it is true and who wrote it. The truth ends it, with one sentence that says why it is so.
 
-A full 12-player round takes at most about 2 min 50 s, so 6 rounds is about 17 minutes and 12 rounds about 34.
+A full 12-player round takes at most about 3 min 5 s, so 6 rounds is about 19 minutes and 12 rounds about 37.
 Phases end early when everyone has answered.
 
 **Scoring** (starting values, tune after playtest)

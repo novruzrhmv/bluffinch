@@ -38,7 +38,7 @@ main() {
     # Reverb exits and systemd starts it again on the new code. PHP-FPM needs no reload: OPcache checks file times.
     php artisan reverb:restart
 
-    echo "Deployed $(git rev-parse --short HEAD). Questions players can get: $(sqlite3 database/database.sqlite 'select count(*) from questions')"
+    echo "Deployed $(git rev-parse --short HEAD). Questions players can get: $(sqlite3 database/database.sqlite 'select count(*) from questions where retired_at is null')"
 }
 
 main "$@"

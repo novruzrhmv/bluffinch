@@ -1,13 +1,15 @@
 @php
     $isPair = $answers->count() > 6;
-    $isTight = $answers->count() > 4;
-    $areAllUnbelieved = $answers->every(fn ($answer) => $answer->picks->isEmpty());
+    $isTight = $answers->count() > 3;
+    $areAllUnpicked = $answers->every(fn ($answer) => $answer->picks->isEmpty());
 @endphp
 
 <x-prompt :text="$round->question->prompt" lang="{{ $room->locale }}" />
 
+<h2 class="title mt-5 text-center text-3xl">{{ $areAllUnpicked ? __('Lies nobody picked') : __('The smaller lies') }}</h2>
+
 <ul @class([
-    'arrive grid flex-1 content-center pb-3',
+    'arrive grid flex-1 content-center pb-4',
     'pt-6' => ! $isPair,
     'pt-4' => $isPair,
     'gap-7 [--egg:7rem] short:gap-4 short:[--egg:5rem]' => ! $isTight,
@@ -20,17 +22,18 @@
                 <x-art :name="['egg', 'egg2', 'egg3'][$loop->index % 3]" class="whole" />
             </x-nest>
             <span @class(['min-w-0 leading-tight', 'text-sm' => $isPair])>
-                <span class="block font-extrabold break-words" lang="{{ $room->locale }}">{{ $answer->shown($room->locale) }}</span>
-                <span x-bind:class="{ invisible: beat === 0 }" @class(['block text-berry', 'text-base' => ! $isPair, 'text-sm' => $isPair])>
-                    {{ $answer->player->nickname ?? __('Planted by us') }}@if ($answer->picks->isNotEmpty()). {{ __('Fooled :names.', ['names' => $answer->picks->pluck('player.nickname')->join(', ')]) }}@endif
-
+                <span class="block font-extrabold break-words" lang="{{ $room->locale }}">“{{ $answer->shown($room->locale) }}”</span>
+                <span x-bind:class="{ invisible: beat === 0 }" @class(['block', 'text-base' => ! $isPair, 'text-sm' => $isPair])>
+                    @if ($isPair)
+                        <span class="block truncate">{{ $answer->player->nickname ?? __('The game') }}</span>
+                    @else
+                        @include('game.by')
+                    @endif
+                    @if ($answer->picks->isNotEmpty())
+                        {{ __('Picked by :names.', ['names' => $answer->picks->pluck('player.nickname')->join(', ')]) }}
+                    @endif
                 </span>
             </span>
         </li>
     @endforeach
 </ul>
-
-<div class="panel verdict">
-    <h2 class="subtitle">{{ $areAllUnbelieved ? __('Nobody fell for these.') : __('The smaller lies') }}</h2>
-    <p>{{ $areAllUnbelieved ? __('No points for their authors.') : __('The best ones open next.') }}</p>
-</div>

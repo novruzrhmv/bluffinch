@@ -467,6 +467,7 @@ class Game
     {
         $questionIds = Question::query()
             ->where('locale', $room->locale)
+            ->whereNull('retired_at')
             ->when($room->pack, fn ($query, Pack $pack) => $query->where('pack', $pack))
             // Questions this room has not seen come first. Old ones return only when those run out.
             ->orderBy(Round::query()->selectRaw('count(*)')->whereColumn('question_id', 'questions.id')->whereBelongsTo($room))

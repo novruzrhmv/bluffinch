@@ -27,6 +27,7 @@ class QuestionFactory extends Factory
             'answer' => "truth {$number}",
             'aliases' => [],
             'decoys' => ["first decoy {$number}", "second decoy {$number}"],
+            'explanation' => "Reason {$number}.",
             'source_url' => 'https://example.com/source',
         ];
     }
